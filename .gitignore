@@ -1,0 +1,12 @@
+node_modules/
+.gradle/
+**/build/
+local.properties
+.env
+.env.*
+*.jks
+*.keystore
+index-original-backup.html
+index-before-glass-upgrade.html
+index-before-v2-link.html
+glass-v2-before-chat.css
