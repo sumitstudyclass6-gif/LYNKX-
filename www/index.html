@@ -106,8 +106,9 @@ input,textarea,select{box-shadow:inset 0 2px 6px rgba(0,0,0,.22),inset 0 1px 0 r
 const SUPABASE_URL='https://hvennafhhudrtorsjgnd.supabase.co';
 const SUPABASE_KEY='sb_publishable_EmsyUvOxjlTR-04YPkGttA_dj-RCdGt';
 const supabaseClient=window.supabase?.createClient
-  ? window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)
+  ? window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{flowType:'pkce',detectSessionInUrl:false,persistSession:true,autoRefreshToken:true}})
   : null;
+window.lynkxSupabase=supabaseClient;
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const U=('You (Demo)|demo.you|😎|#7c6cff,#ec4899|1|#000100|Exploring LYNKX ✨|me;Aarav Sen|aarav.s|🦊|#f97316,#ec4899|1|#000127|Night owl. Anime + lo-fi.|f;Mira Kapoor|mira.k|🌸|#ec4899,#a855f7|1|#000128|Trips, tea and sunsets 🌅|f;Kabir Rao|kabir.r|🎮|#22c55e,#06b6d4|0|#000129|Ranked grinder. GG always.|f;Zoya Khan|zoya.k|🦋|#38bdf8,#6366f1|1|#000130|Designer. Coffee first ☕|f;Dev Malhotra|dev.m|🚀|#f59e0b,#ef4444|1|#000131|Building cool things.|in;Ishita Nair|ishi.n|🎧|#8b5cf6,#ec4899|0|#000132|Music is life 🎶|in;Rohan Das|rohan.d|🏍️|#14b8a6,#3b82f6|1|#000133|Weekend rider.|out;Anaya Roy|anaya.r|🌙|#6366f1,#0ea5e9|1|#000134|New here, say hi!|n;Vihaan Shah|vihaan.s|⚡|#eab308,#f97316|0|#000135|Gamer + gym.|n;Sara Iyer|sara.i|🍜|#ef4444,#f59e0b|1|#000136|Foodie explorer 🍜|n;Neil Fernandes|neil.f|🎬|#64748b,#8b5cf6|0|#000137|Movies > everything.|n;Tara Bose|tara.b|🪐|#a855f7,#3b82f6|1|#000138|Stargazer ✨|n').split(';').map(s=>{const a=s.split('|');return{n:a[0],u:a[1],e:a[2],c:a[3],on:+a[4],id:a[5],b:a[6],r:a[7]}});
 let G=[{n:'🎮 Gaming Squad',d:'Ranked nights and chill matches',m:128,j:1},{n:'🌍 Night Explorers',d:'Late walks, city lights',m:64,j:1},{n:'🎬 Anime World',d:'Watch parties and takes',m:342,j:0},{n:'🧠 Chill Zone',d:'Lo-fi, thoughts, good vibes',m:89,j:0},{n:'🗺️ Weekend Crew',d:'Plans and meetups',m:23,j:1}];
@@ -277,7 +278,7 @@ if(!name)return er.textContent='Enter display name';
 if(!/^[a-z0-9_]{3,20}$/.test(user))return er.textContent='Username: 3-20 letters, numbers or underscore';
 try{
 er.textContent='Creating account...';
-const r=await supabaseClient.auth.signUp({email,password:p,options:{data:{display_name:name,username:user}}});
+const r=await supabaseClient.auth.signUp({email,password:p,options:{data:{display_name:name,username:user},emailRedirectTo:'lynkx://auth-callback'}});
 if(r.error)return er.textContent=r.error.message;
 er.textContent=r.data.session?'Account created!':'Account created. Check your email for confirmation.';
 }catch(e){er.textContent=e.message||'Signup failed';}
@@ -354,4 +355,4 @@ setInterval(()=>{const n=Date.now();let c=0;S.sm.forEach(m=>{if(m.st=='Scheduled
 document.addEventListener('pointerdown',e=>{const t=e.target;if(S.sp.fx===0||!t.closest||/CANVAS|INPUT|TEXTAREA|SELECT/.test(t.tagName)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const g=t.closest('.g,.bt,.ch,.nv span');if(!g)return;const r=g.getBoundingClientRect();g.style.setProperty('--lx',((e.clientX-r.left)/r.width*100)+'%');g.style.setProperty('--ly',((e.clientY-r.top)/r.height*100)+'%');const d=document.createElement('i'),s=Math.min(200,Math.max(r.width,r.height)*1.1);d.className='rpl';d.style.cssText='left:'+(e.clientX-s/2)+'px;top:'+(e.clientY-s/2)+'px;width:'+s+'px;height:'+s+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),650)},{passive:true});
 load();
 R();
-</script></body></html>
+</script><script src="auth-deeplink.bundle.js"></script></body></html>
