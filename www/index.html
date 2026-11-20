@@ -280,14 +280,14 @@ try{
 er.textContent='Creating account...';
 const r=await supabaseClient.auth.signUp({email,password:p,options:{data:{display_name:name,username:user},emailRedirectTo:'lynkx://auth-callback'}});
 if(r.error)return er.textContent=r.error.message;
-er.textContent=r.data.session?'Account created!':'Account created. Check your email for confirmation.';
+if(r.data.session){S.scr='world';S.hist=[];R();return;}er.textContent='Account created. Check your email for confirmation.';
 }catch(e){er.textContent=e.message||'Signup failed';}
 }else{
 try{
 er.textContent='Logging in...';
 const r=await supabaseClient.auth.signInWithPassword({email,password:p});
 if(r.error)return er.textContent=r.error.message;
-er.textContent='Login successful! Session connected.';
+S.scr='world';S.hist=[];R();return;
 }catch(e){er.textContent=e.message||'Login failed';}
 }
 },
