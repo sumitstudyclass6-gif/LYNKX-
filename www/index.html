@@ -120,6 +120,18 @@ ch:{w:[{u:1,t:'Good evening LYNKX world 🌍✨',tm:'9:12 PM'},{u:2,t:'Anyone up
 d1:[{u:1,t:'Yo! Free this weekend?',tm:'8:02 PM'},{u:0,t:'Yes! Thinking of a short trip 🧭',tm:'8:05 PM'}],d2:[{u:2,t:'Sent you the sunset photos 🌅',tm:'7:40 PM'},{u:2,t:'📷 Photo',tm:'7:41 PM',md:{k:'img',src:svg('#f97316','#ec4899','🌅')}},{u:2,t:'🎙️ Voice note',tm:'7:42 PM',md:{k:'vn',d:7}},{u:2,t:'👁️ View once',tm:'7:43 PM',md:{k:'img',vo:1,src:svg('#7c6cff','#ec4899','🫣')}}],d3:[{u:3,t:'GG yesterday, rematch? 🎮',tm:'6:10 PM'}],d4:[{u:4,t:'New design drop soon ✨',tm:'5:55 PM'}],g0:[{u:3,t:'Squad night at 10?',tm:'8:30 PM'}],g1:[{u:2,t:'Rooftop walk tonight 🌙',tm:'7:00 PM'}],g4:[{u:1,t:'Weekend plan: lake trip?',tm:'4:20 PM'}]},
 nf:[]};
 const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],E=['❤️','🔥','😂','👍'],GF=['🎉','😂','🔥','👏','🥳','😴','💜','🚀'],RP=['Haha love that 😂','Same here! 🔥','Let’s do it 🎮','Sounds perfect ✨','Tell me more 👀','On my way! 🚀'];
+async function syncRealProfile(){
+  const {data:{user},error:ue}=await supabaseClient.auth.getUser();
+  if(ue||!user)throw ue||Error("Login required");
+  const {data,error}=await supabaseClient.from("profiles").select("id,username,display_name,avatar_url,bio").eq("id",user.id).maybeSingle();
+  if(error)throw error;
+  const meta=user.user_metadata||{},p=data||{};
+  U[0].n=p.display_name||meta.display_name||(user.email||"You").split("@")[0];
+  U[0].u=(p.username||meta.username||("user_"+user.id.slice(0,8))).replace(/^@+/,"").toLowerCase();
+  U[0].id=user.id;
+  U[0].b=p.bio||"";
+  U[0].img=p.avatar_url||"";
+}
 const av=(i,s=44)=>{const u=U[i];return `<div class="av" style="width:${s}px;height:${s}px;font-size:${s*.5}px;background:${u.img?`url(${u.img}) center/cover`:`linear-gradient(135deg,${u.c})`}${i==0&&S.fr?`;box-shadow:0 0 0 3px ${S.fr}`:''}">${u.img?'':u.e}${u.on&&!u.hid&&!(i==0&&S.gh.on)?'<i class="dot"></i>':''}</div>`};
 const unr=()=>S.nf.filter(n=>!n.rd).length,TABS=['world','disc','grp','msg','me'];
 const isCh=()=>S.scr=='chat'||S.scr=='world';
@@ -309,14 +321,14 @@ try{
 er.textContent='Creating account...';
 const r=await supabaseClient.auth.signUp({email,password:p,options:{data:{display_name:name,username:user},emailRedirectTo:'lynkx://auth-callback'}});
 if(r.error)return er.textContent=r.error.message;
-if(r.data.session){KEY='lynkx2:'+r.data.session.user.id;load();await cloudXP(true);S.scr='world';S.hist=[];R();return;}er.textContent='Account created. Check your email for confirmation.';
+if(r.data.session){KEY='lynkx2:'+r.data.session.user.id;load();await syncRealProfile();await cloudXP(true);S.scr='world';S.hist=[];R();return;}er.textContent='Account created. Check your email for confirmation.';
 }catch(e){er.textContent=e.message||'Signup failed';}
 }else{
 try{
 er.textContent='Logging in...';
 const r=await supabaseClient.auth.signInWithPassword({email,password:p});
 if(r.error)return er.textContent=r.error.message;
-KEY='lynkx2:'+r.data.user.id;load();await cloudXP(true);S.scr='world';S.hist=[];R();return;
+KEY='lynkx2:'+r.data.user.id;load();await syncRealProfile();await cloudXP(true);S.scr='world';S.hist=[];R();return;
 }catch(e){er.textContent=e.message||'Login failed';}
 }
 },
@@ -384,4 +396,19 @@ setInterval(()=>{const n=Date.now();let c=0;S.sm.forEach(m=>{if(m.st=='Scheduled
 document.addEventListener('pointerdown',e=>{const t=e.target;if(S.sp.fx===0||!t.closest||/CANVAS|INPUT|TEXTAREA|SELECT/.test(t.tagName)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const g=t.closest('.g,.bt,.ch,.nv span');if(!g)return;const r=g.getBoundingClientRect();g.style.setProperty('--lx',((e.clientX-r.left)/r.width*100)+'%');g.style.setProperty('--ly',((e.clientY-r.top)/r.height*100)+'%');const d=document.createElement('i'),s=Math.min(200,Math.max(r.width,r.height)*1.1);d.className='rpl';d.style.cssText='left:'+(e.clientX-s/2)+'px;top:'+(e.clientY-s/2)+'px;width:'+s+'px;height:'+s+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),650)},{passive:true});
 load();
 R();
+(async()=>{
+  if(!supabaseClient)return;
+  try{
+    const {data,error}=await supabaseClient.auth.getSession();
+    if(error||!data.session)return;
+    KEY='lynkx2:'+data.session.user.id;
+    load();
+    await syncRealProfile();
+    S.scr='world';
+    S.hist=[];
+    R();
+  }catch(e){
+    console.error('Session restore failed:',e);
+  }
+})();
 </script><script src="auth-deeplink.bundle.js"></script></body></html>
