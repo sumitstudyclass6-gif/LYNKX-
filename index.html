@@ -101,7 +101,13 @@ input,textarea,select{box-shadow:inset 0 2px 6px rgba(0,0,0,.22),inset 0 1px 0 r
 .ov{animation:fo .25s}@keyframes fo{from{opacity:0}}.ov.cl{animation:fx .19s forwards}.sh.cl{animation:sx .19s cubic-bezier(.4,0,1,1) forwards}@keyframes fx{to{opacity:0}}@keyframes sx{to{transform:translateY(50px) scale(.97);opacity:0}}
 .fresh .bb{animation:hl 1.2s ease-out}@keyframes hl{from{box-shadow:0 0 0 2px rgba(167,139,250,.6),0 0 24px rgba(167,139,250,.45)}}.rpl{box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
 </style><link rel="stylesheet" href="glass-v2.css"></head><body><div class="bl b1"></div><div class="bl b2"></div><div class="bl b3"></div><div id="app"></div><div id="bn" class="g"></div><div id="ts" class="g"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL='https://ealyqgivbsajgkvjllo.supabase.co';
+const SUPABASE_KEY='sb_publishable_y7pU26P5rnBHG5nYNS8osg_rJ_j1rka';
+const supabaseClient=window.supabase?.createClient
+  ? window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)
+  : null;
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const U=('You (Demo)|demo.you|😎|#7c6cff,#ec4899|1|#000100|Exploring LYNKX ✨|me;Aarav Sen|aarav.s|🦊|#f97316,#ec4899|1|#000127|Night owl. Anime + lo-fi.|f;Mira Kapoor|mira.k|🌸|#ec4899,#a855f7|1|#000128|Trips, tea and sunsets 🌅|f;Kabir Rao|kabir.r|🎮|#22c55e,#06b6d4|0|#000129|Ranked grinder. GG always.|f;Zoya Khan|zoya.k|🦋|#38bdf8,#6366f1|1|#000130|Designer. Coffee first ☕|f;Dev Malhotra|dev.m|🚀|#f59e0b,#ef4444|1|#000131|Building cool things.|in;Ishita Nair|ishi.n|🎧|#8b5cf6,#ec4899|0|#000132|Music is life 🎶|in;Rohan Das|rohan.d|🏍️|#14b8a6,#3b82f6|1|#000133|Weekend rider.|out;Anaya Roy|anaya.r|🌙|#6366f1,#0ea5e9|1|#000134|New here, say hi!|n;Vihaan Shah|vihaan.s|⚡|#eab308,#f97316|0|#000135|Gamer + gym.|n;Sara Iyer|sara.i|🍜|#ef4444,#f59e0b|1|#000136|Foodie explorer 🍜|n;Neil Fernandes|neil.f|🎬|#64748b,#8b5cf6|0|#000137|Movies > everything.|n;Tara Bose|tara.b|🪐|#a855f7,#3b82f6|1|#000138|Stargazer ✨|n').split(';').map(s=>{const a=s.split('|');return{n:a[0],u:a[1],e:a[2],c:a[3],on:+a[4],id:a[5],b:a[6],r:a[7]}});
 let G=[{n:'🎮 Gaming Squad',d:'Ranked nights and chill matches',m:128,j:1},{n:'🌍 Night Explorers',d:'Late walks, city lights',m:64,j:1},{n:'🎬 Anime World',d:'Watch parties and takes',m:342,j:0},{n:'🧠 Chill Zone',d:'Lo-fi, thoughts, good vibes',m:89,j:0},{n:'🗺️ Weekend Crew',d:'Plans and meetups',m:23,j:1}];
@@ -127,7 +133,37 @@ function nav(){const t=[['world','🌍','World'],['disc','🔎','Discover'],['gr
 function btn(i){const r=U[i].r;return r=='n'?`<button class="bt" data-a="fr" data-v="${i}">＋ Add</button>`:r=='out'?`<button class="bt gh" data-a="fr" data-v="${i}">Requested ✓</button>`:r=='in'?`<span><button class="bt" data-a="acc" data-v="${i}">Accept</button> <button class="bt gh" data-a="rej" data-v="${i}">✕</button></span>`:r=='f'?`<button class="bt gh" data-a="dm" data-v="${i}">💬</button>`:''}
 function lst(){const q=S.q.toLowerCase().replace('#','');const a=U.map((u,i)=>i).filter(i=>i&&U[i].r!='blk').filter(i=>{const u=U[i];if(q)return(u.n+u.u+u.id).toLowerCase().replace('#','').includes(q);const c=S.chip;return c=='Online'?u.on&&!u.hid:c=='New'?i>=8:c=='Friends'?u.r=='f':c=='Requests'?(u.r=='in'||u.r=='out'):(u.r=='n'||u.r=='out')});
 return a.length?a.map(i=>`<div class="g row"><span data-a="user" data-v="${i}">${av(i)}</span><div class="fx" data-a="user" data-v="${i}"><b>${U[i].n}</b><br><small>@${U[i].u} · ${U[i].id} · ${i%4+1} mutual</small></div>${btn(i)}</div>`).join(''):'<p class="m" style="text-align:center;padding:30px">🫥 Nobody here yet</p>'}
-function fill(){const e=$('#lst');if(e)e.innerHTML=lst()}
+let REAL_PROFILES=[],REAL_BUSY=false,REAL_ERROR='',REAL_REQ=new Set(),REAL_SEQ=0;
+function realRows(){
+ if(!S.q.trim())return '<p class="m" style="text-align:center;padding:25px">Search username to find real users.</p>';
+ if(REAL_BUSY)return '<p class="m" style="text-align:center;padding:25px">🔎 Searching online…</p>';
+ if(REAL_ERROR)return '<p class="m" style="text-align:center;padding:25px">⚠️ '+esc(REAL_ERROR)+'</p>';
+ if(!REAL_PROFILES.length)return '<p class="m" style="text-align:center;padding:25px">No users found.</p>';
+ return REAL_PROFILES.map(u=>'<div class="g row"><span>👤</span><div class="fx"><b>'+esc(u.display_name||u.username||'User')+'</b><br><small>@'+esc(u.username||'')+'</small></div>'+(REAL_REQ.has(u.id)?'<button class="bt gh" disabled>Requested ✓</button>':'<button class="bt" data-a="rfr" data-v="'+esc(u.id)+'">＋ Add</button>')+'</div>').join('');
+}
+async function realSearch(q){
+ q=String(q||'').trim().replace(/^@/,'').toLowerCase();const seq=++REAL_SEQ;
+ REAL_PROFILES=[];REAL_ERROR='';
+ if(q.length<2){REAL_BUSY=false;fill();return}
+ REAL_BUSY=true;fill();
+ try{
+  const {data:{user}}=await supabaseClient.auth.getUser();
+  if(!user)throw Error('Please login first');
+  const {data,error}=await supabaseClient.from('profiles').select('id,username,display_name,bio').ilike('username',q+'%').neq('id',user.id).limit(20);
+  if(seq!==REAL_SEQ)return;if(error)throw error;REAL_PROFILES=data||[];
+ }catch(e){if(seq===REAL_SEQ)REAL_ERROR=e.message||'Search failed'}
+ if(seq===REAL_SEQ){REAL_BUSY=false;fill()}
+}
+async function realSend(id){
+ try{
+  const {data:{user},error:ue}=await supabaseClient.auth.getUser();
+  if(ue||!user){toast('Please login first');return}
+  const {error}=await supabaseClient.from('friend_requests').insert({sender_id:user.id,receiver_id:id,status:'pending'});
+  if(error){toast(error.message||'Request failed');return}
+  REAL_REQ.add(id);toast('Friend request sent ✓');fill();
+ }catch(e){toast(e.message||'Request failed')}
+}
+function fill(){const e=$('#lst');if(e)e.innerHTML=S.q.trim()?realRows():lst()}
 function chatB(){const k=ck(),ms=S.ch[k]||[];if(!ms.length&&S.typ!==k)return '<p class="m" style="text-align:center;padding:60px 10px">🫧 No messages yet. Say hi!</p>';return ms.map((m,i)=>{const me=!m.u,g=m.t.startsWith('gif:');const c=m.md?mh(m.md,i):g?`<div class="gif">${m.t.slice(4)}</div>`:esc(m.t);const rp=m.re!=null&&ms[m.re]?`<div class="rp">↩ ${U[ms[m.re].u].n.split(' ')[0]}: ${esc(ms[m.re].t.slice(0,28))}</div>`:'';const rx=Object.entries(m.rx||{}).map(([e,n])=>`<span class="rx" data-a="rx" data-v="${i}|${e}">${e} ${n}</span>`).join('');const ac=S.sel===i?`<div class="ac">${E.map(e=>`<b data-a="rx" data-v="${i}|${e}">${e}</b>`).join('')}<b data-a="rep" data-v="${i}">↩</b><b data-a="vsv" data-v="${i}">🔐</b>${me?`<b data-a="del" data-v="${i}">🗑</b>`:''}</div>`:'';
 return `<div class="mg ${me?'me':''}${m.fr&&Date.now()-m.fr<1200?' fresh':''}">${me?'':`<span data-a="user" data-v="${m.u}">${av(m.u,34)}</span>`}<div class="bw">${me?'':`<small>${U[m.u].n} · ${m.tm}</small><br>`}<div class="bb${S.pl==k+i?' pl':''}" data-a="sel" data-v="${i}">${rp}${c}</div>${rx?`<div class="rxs">${rx}</div>`:''}${ac}${me?`<br><small>${m.tm} ✓✓</small>`:''}</div></div>`}).join('')+(S.typ===k?'<div class="mg"><div class="bb ty"><i></i><i></i><i></i></div></div>':'')}
 function ibH(){const k=ck(),ms=S.ch[k]||[];return `<div class="ib ${S.scr=='world'?'up':''}">${S.rep!=null&&ms[S.rep]?`<div class="rpv g">↩ Replying to ${U[ms[S.rep].u].n.split(' ')[0]}: ${esc(ms[S.rep].t.slice(0,24))}<b data-a="xr" style="margin-left:auto;cursor:pointer">✕</b></div>`:''}${S.gp?`<div class="gpk g">${GF.map(e=>`<span data-a="gif" data-v="${e}">${e}</span>`).join('')}</div>`:''}<div class="g bar"><b data-a="at">＋</b><b data-a="gp">GIF</b><input id="ci" data-in="d" placeholder="Message…" value="${esc(S.draft)}" autocomplete="off"><b data-a="mic">🎙</b><b class="snd" data-a="send">➤</b></div></div>`}
@@ -146,7 +182,7 @@ function coinB(){return `<div class="coin ${S.cn.fl?'fl':''}">${S.cn.r?S.cn.r=='
 function tttB(){const w=S.t.w;return `<p class="cen"><b>${w=='X'?'🎉 You win! +30 XP':w=='O'?'🤖 Bot wins':w=='D'?'🤝 Draw':'Your turn (X)'}</b></p><div class="tt">${S.t.b.map((c,i)=>`<b data-a="tt" data-v="${i}" style="color:${c=='X'?'var(--a2)':'#f472b6'}">${c}</b>`).join('')}</div><div class="acts"><button class="bt" data-a="tr">Restart</button></div>`}
 function sosB(){return `<div class="g card cen"><span class="tag">NOT CONNECTED</span><div class="sos">SOS</div><h2>Emergency alerts unavailable</h2><p class="m">LYNKX is not connected to an emergency alert service. Contact local emergency services directly if you need urgent help.</p></div>`}
 function sheetH(){const x=xs();if(x)return x;return S.sh=='ng'?`<div class="ov"><div class="g sh"><h2 style="margin-top:0">✨ Create group</h2><input id="gn" placeholder="Group name"><textarea id="gd" rows="2" placeholder="Description"></textarea><div class="seg"><span class="${S.pv?'':'on'}" data-a="pv" data-v="0">🌐 Public</span><span class="${S.pv?'on':''}" data-a="pv" data-v="1">🔒 Private</span></div><button class="bt big" data-a="mk">Create</button></div></div>`:''}
-function authH(){const up=S.am=='up';return `<div class="au"><div class="logo g">🔗</div><h1 class="lg">LYNKX</h1><p class="m">Connect Beyond Limits.</p><div class="g card"><div class="seg"><span class="${up?'':'on'}" data-a="am" data-v="in">Login</span><span class="${up?'on':''}" data-a="am" data-v="up">Create account</span></div>${up?'<input id="a3" placeholder="Display name"><input id="a4" type="date">':''}<input id="a1" placeholder="${up?'Username':'Username or Login ID (#000127)'}" autocapitalize="off"><div class="pw"><input id="a2" type="password" placeholder="Password"><b data-a="eye">👁</b></div><div id="er" class="er"></div><button class="bt big" data-a="auth">${up?'Create account':'Login'}</button><div class="lk" data-a="fp">Forgot password?</div></div></div>`}
+function authH(){const up=S.am=="up";return `<div class="au"><div class="logo g">🔗</div><h1 class="lg">LYNKX</h1><p class="m">Connect Beyond Limits.</p><div class="g card"><div class="seg"><span class="${up?"":"on"}" data-a="am" data-v="in">Login</span><span class="${up?"on":""}" data-a="am" data-v="up">Create account</span></div>${up?'<input id="a3" placeholder="Display name"><input id="a5" placeholder="Username" autocapitalize="off">':''}<input id="a1" type="email" placeholder="Email address" autocomplete="email"><div class="pw"><input id="a2" type="password" placeholder="Password" autocomplete="${up?"new-password":"current-password"}"><b data-a="eye">👁</b></div><div id="er" class="er"></div><button class="bt big" data-a="auth">${up?"Create account":"Login"}</button><div class="lk" data-a="fp">Forgot password?</div></div></div>`}
 function body(){return{world:chatB,chat:chatB,disc:discB,grp:grpB,msg:msgB,me:meB,user:userB,nf:nfB,play:playB,rps:rpsB,coin:coinB,ttt:tttB,sos:sosB,hid:hidB,sch:schB,gh:ghB,cc:ccB,vlt:vltB,tl:tlB,set:setB,rxg:rxgB,feed:feedB,evt:evtB,gfl:gflB,sav:savB,cin:cinB,drw:drwB,sto:stoB}[S.scr]()}
 function R(){const a=$('#app');if(S.scr=='auth'){a.innerHTML=authH();return}const ch=isCh();a.innerHTML=hdr()+`<div class="mn ${ch?'ch '+ccc():''}${S.scr!=S.ls?' ent':''}" id="mn" style="${ch?ccs():''}">${body()}</div>`+(ch?ibH():'')+(TABS.includes(S.scr)?nav():'')+sheetH();const m=$('#mn');if(ch)m.scrollTop=m.scrollHeight;if(S.scr=='drw')dwInit();S.ls=S.scr;document.documentElement.dataset.lite=S.sp.fx===0?'1':'';save()}
 function P(){const m=$('#mn');if(m&&isCh()){m.innerHTML=body();m.scrollTop=m.scrollHeight}else R()}
@@ -228,16 +264,39 @@ return `<div class='g card cen'><span data-a='${sx>=0?'os':'avv'}' data-v='${sx>
 const A={
 tab(v){snd('nav');S.scr=v;S.hist=[];S.sel=null;S.rep=null;S.gp=0;R()},go(v){S.hist.push(S.scr);S.scr=v;R()},back(){S.vt.lk=1;S.pi='';S.scr=S.hist.pop()||'world';R()},
 th(v){S.theme=v||(S.theme=='dark'?'light':'dark');document.documentElement.dataset.theme=S.theme;R()},ac(v){document.documentElement.style.setProperty('--a',v)},
-am(v){S.am=v;R()},eye(){const e=$('#a2');e.type=e.type=='password'?'text':'password'},fp(){toast('Password reset will be available after online setup')},
+am(v){S.am=v;R()},eye(){const e=$('#a2');e.type=e.type=='password'?'text':'password'},async fp(){const e=$('#a1').value.trim();if(!e)return toast('Enter your email first');const r=await supabaseClient.auth.resetPasswordForEmail(e);toast(r.error?r.error.message:'Password reset email sent')},
 demo(){toast('Online authentication is not connected yet')},
-auth(){const a=$('#a1').value.trim(),p=$('#a2').value,er=$('#er');if(!a)return er.textContent='Enter your username or Login ID';if(p.length<(S.am=='up'?6:4))return er.textContent='Password is too short';if(S.am=='up'&&(!$('#a3').value.trim()||!$('#a4').value))return er.textContent='Fill display name and date of birth';er.textContent="Online authentication is not connected yet"},
+async auth(){
+const email=$('#a1').value.trim().toLowerCase(),p=$('#a2').value,er=$('#er');
+if(!supabaseClient)return er.textContent='Connection unavailable. Check internet.';
+if(!email||!email.includes('@'))return er.textContent='Enter a valid email';
+if(p.length<6)return er.textContent='Password must be at least 6 characters';
+if(S.am=='up'){
+const name=$('#a3').value.trim(),user=$('#a5').value.trim().toLowerCase();
+if(!name)return er.textContent='Enter display name';
+if(!/^[a-z0-9_]{3,20}$/.test(user))return er.textContent='Username: 3-20 letters, numbers or underscore';
+try{
+er.textContent='Creating account...';
+const r=await supabaseClient.auth.signUp({email,password:p,options:{data:{display_name:name,username:user}}});
+if(r.error)return er.textContent=r.error.message;
+er.textContent=r.data.session?'Account created!':'Account created. Check your email for confirmation.';
+}catch(e){er.textContent=e.message||'Signup failed';}
+}else{
+try{
+er.textContent='Logging in...';
+const r=await supabaseClient.auth.signInWithPassword({email,password:p});
+if(r.error)return er.textContent=r.error.message;
+er.textContent='Login successful! Session connected.';
+}catch(e){er.textContent=e.message||'Login failed';}
+}
+},
 out(){S.scr='auth';S.hist=[];R()},
 sel(v){const m=S.ch[ck()][+v],k=m&&m.t&&!m.md?egk(m.t):null,n=Date.now();if(k&&S.sp.eg!==0&&S.lt&&S.lt[0]==v&&n-S.lt[1]<350){S.lt=0;S.sel=null;P();return egame(k)}S.lt=[v,n];S.sel=S.sel==+v?null:+v;P()},rx(v){const[i,e]=v.split('|'),m=S.ch[ck()][i];m.rx=m.rx||{};m.rx[e]=(m.rx[e]||0)+1;S.sel=null;P()},
 rep(v){S.rep=+v;S.sel=null;R();$('#ci').focus()},xr(){S.rep=null;R()},del(v){S.ch[ck()].splice(+v,1);S.sel=null;P()},gp(){S.gp=!S.gp;R()},
 send(){const v=S.draft.trim();if(!v)return;snd('send');add(ck(),0,v,S.rep);S.draft='';S.rep=null;xp(2);R();$('#ci').focus()},
 gif(v){add(ck(),0,'gif:'+v);S.gp=0;R()},
 chip(v){S.chip=v;S.q='';R()},user(v){open(['user',v])},
-fr(v){const u=U[v];if(!u)return;u.r=u.r=='n'?'out':'n';toast(u.r=='out'?'Friend request sent (offline)':'Request cancelled');R()},acc(v){U[v].r='f';xp(10);push({k:'Friends',ic:'🎉',sn:'frok',t:'You and '+U[v].n+' are now friends',to:['user',v]})},rej(v){U[v].r='n';R()},
+rfr(v){realSend(v)},fr(v){const u=U[v];if(!u)return;u.r=u.r=='n'?'out':'n';toast(u.r=='out'?'Friend request sent (offline)':'Request cancelled');R()},acc(v){U[v].r='f';xp(10);push({k:'Friends',ic:'🎉',sn:'frok',t:'You and '+U[v].n+' are now friends',to:['user',v]})},rej(v){U[v].r='n';R()},
 dm(v){S.ck='d'+v;S.un[S.ck]=0;if(!S.ch[S.ck])S.ch[S.ck]=[];S.hist.push(S.scr);S.scr='chat';R()},
 blk(v){U[v].r='blk';toast('🚫 User blocked');A.back()},rpt(){toast('Reporting unavailable: online moderation is not connected')},cp(v){try{navigator.clipboard.writeText(v)}catch(e){}toast('📋 Copied '+v)},
 gt(v){S.gt=v;R()},og(v){S.ck='g'+v;S.un[S.ck]=0;S.hist.push('grp');S.scr='chat';R()},jg(v){G[v].j=1;G[v].m++;toast('Joined '+G[v].n);xp(5);R()},
@@ -289,7 +348,7 @@ st0(){S.ns={k:'img',pr:'Friends',bg:BG[0]};S.sh='st';R()},ast(){A.st0();S.ns.k='
 pub(){toast('Publishing stories will be available after online storage setup')},
 os(v){if(+v<0)return A.st0();openS(+v)},sn(){S.sv!=null&&(S.sv+1<S.st.length?openS(S.sv+1):A.sx2())},sp(){openS(Math.max(0,S.sv-1))},sx2(){clearTimeout(A.stm);S.sv=null;R()},sdl(){S.st.splice(S.sv,1);toast('Story deleted');if(S.sv>=S.st.length)A.sx2();else openS(S.sv)},vl(){S.vl=!S.vl;R()},sr2(v){toast(v+' sent to '+U[S.st[S.sv].u].n.split(' ')[0])}};
 document.addEventListener('click',e=>{const bn=e.target.closest('#bn');if(bn&&bn._n){bn.classList.remove('s');const t=bn._n.to;if(t)open(t);return}if(e.target.classList&&e.target.classList.contains('ov'))return A.sh();const t=e.target.closest('[data-a]');if(t&&A[t.dataset.a]){snd(AS[t.dataset.a]??'tap');A[t.dataset.a](t.dataset.v)}});
-document.addEventListener('input',e=>{const i=e.target.dataset.in;if(i=='d')S.draft=e.target.value;if(i=='vol'){S.vol=e.target.value/100;save();snd('tap')}if(i=='dcol')S.dw.c=e.target.value;if(i=='dbgc'){S.dw.bg=e.target.value;const cv=$('#cv');if(cv)cv.style.background=e.target.value}if(i=='gq'){S.gq=e.target.value;const x=$('#gl');if(x)x.innerHTML=gfl()}if(i=='vq'){S.vq=e.target.value;const x=$('#vl');if(x)x.innerHTML=vl()}if(i=='sx'){S.ns.t=e.target.value;const p=$('#sp');if(p)p.textContent=e.target.value||'Your text…'}if(i=='q'){S.q=e.target.value;fill()}});
+document.addEventListener('input',e=>{const i=e.target.dataset.in;if(i=='d')S.draft=e.target.value;if(i=='vol'){S.vol=e.target.value/100;save();snd('tap')}if(i=='dcol')S.dw.c=e.target.value;if(i=='dbgc'){S.dw.bg=e.target.value;const cv=$('#cv');if(cv)cv.style.background=e.target.value}if(i=='gq'){S.gq=e.target.value;const x=$('#gl');if(x)x.innerHTML=gfl()}if(i=='vq'){S.vq=e.target.value;const x=$('#vl');if(x)x.innerHTML=vl()}if(i=='sx'){S.ns.t=e.target.value;const p=$('#sp');if(p)p.textContent=e.target.value||'Your text…'}if(i=='q'){S.q=e.target.value;REAL_PROFILES=[];fill();realSearch(S.q)}});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.dataset.in=='d')A.send()});
 setInterval(()=>{const n=Date.now();let c=0;S.sm.forEach(m=>{if(m.st=='Scheduled'&&m.at<=n){m.st='Sent';add('d'+m.to,0,m.t);c=1;push({k:'Messages',ic:'⏰',sn:'deliv',t:'Scheduled message sent to '+U[m.to].n.split(' ')[0],to:['chat','d'+m.to]})}});if(S.gh.on&&S.gh.until&&S.gh.until<=n){S.gh.on=0;c=1;toast('👻 Ghost Mode ended')}if(S.ci&&S.ci.end<=n){S.ci=null;c=1;toast('Local check-in expired; no alert was sent')}const ci=$('#cit');if(ci&&S.ci)ci.textContent=cd(S.ci.end-n);const e=$('#gt');if(e&&S.gh.on)e.textContent=S.gh.until?cd(S.gh.until-n):'Until you turn it off';if(c&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))R()},1000);
 document.addEventListener('pointerdown',e=>{const t=e.target;if(S.sp.fx===0||!t.closest||/CANVAS|INPUT|TEXTAREA|SELECT/.test(t.tagName)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const g=t.closest('.g,.bt,.ch,.nv span');if(!g)return;const r=g.getBoundingClientRect();g.style.setProperty('--lx',((e.clientX-r.left)/r.width*100)+'%');g.style.setProperty('--ly',((e.clientY-r.top)/r.height*100)+'%');const d=document.createElement('i'),s=Math.min(200,Math.max(r.width,r.height)*1.1);d.className='rpl';d.style.cssText='left:'+(e.clientX-s/2)+'px;top:'+(e.clientY-s/2)+'px;width:'+s+'px;height:'+s+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),650)},{passive:true});
