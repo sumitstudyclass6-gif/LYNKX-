@@ -160,7 +160,7 @@ async function cloudXP(loadCloud=false){
  }catch(e){console.warn('LYNKX XP cloud sync:',e.message)}
 }
 function xp(n){const l0=S.xp/200|0;S.xp+=n;save();cloudXP();snd((S.xp/200|0)>l0?'lvl':'xp');toast('+'+n+' XP ⚡');if(!S.hu&&S.xp>=500){S.hu=1;S.anim=1;snd('unlock');push({k:'Games',ic:'🔓',sn:'none',t:'Hidden Features unlocked! Open Profile → Hidden Features',to:['hid']})}}
-function hdr(){const tab=TABS.includes(S.scr),k=ck();const ct=S.scr=='chat'?(k[0]=='d'?U[+k.slice(1)].n:G[+k.slice(1)].n):'';const Ti={world:'🌍 World',disc:'🔎 Discover',grp:'👥 Groups',msg:'💬 Messages',me:'👤 Profile',nf:'🔔 Notifications',play:'🎮 Play',rps:'✊ Rock Paper Scissors',coin:'🪙 Coin Toss',ttt:'❌ Tic-Tac-Toe',sos:'🚨 SOS',hid:'🔓 Hidden Features',sch:'⏰ Time Message',gh:'👻 Ghost Mode',cc:'🎨 Chat Customizer',vlt:'🔐 Secret Vault',tl:'🗓️ Memory Timeline',set:'⚙️ Settings',user:'Profile',rxg:'⚡ Reaction Game',feed:'📰 Community',evt:'📅 Events',gfl:'🎞️ GIF Library',sav:'📌 Saved',cin:'⏱️ Check-in',drw:'🎨 Draw Studio',sto:'💾 Storage & Media',chat:ct}[S.scr];
+function hdr(){const tab=TABS.includes(S.scr),k=ck();const ct=S.scr=='chat'?(S.realPeer?(S.realPeer.display_name||S.realPeer.username):(k[0]=='d'?U[+k.slice(1)].n:G[+k.slice(1)].n)):'';const Ti={world:'🌍 World',disc:'🔎 Discover',grp:'👥 Groups',msg:'💬 Messages',me:'👤 Profile',nf:'🔔 Notifications',play:'🎮 Play',rps:'✊ Rock Paper Scissors',coin:'🪙 Coin Toss',ttt:'❌ Tic-Tac-Toe',sos:'🚨 SOS',hid:'🔓 Hidden Features',sch:'⏰ Time Message',gh:'👻 Ghost Mode',cc:'🎨 Chat Customizer',vlt:'🔐 Secret Vault',tl:'🗓️ Memory Timeline',set:'⚙️ Settings',user:'Profile',rxg:'⚡ Reaction Game',feed:'📰 Community',evt:'📅 Events',gfl:'🎞️ GIF Library',sav:'📌 Saved',cin:'⏱️ Check-in',drw:'🎨 Draw Studio',sto:'💾 Storage & Media',chat:ct}[S.scr];
 return `<div class="hd">${tab?'':'<b class="ib2 g" data-a="back">‹</b>'}<div class="fx"><h1>${Ti}</h1>${S.scr=='world'?'<small>Online count unavailable</small>':''}</div>${tab?`<b class="ib2 g" data-a="th">${S.theme=='dark'?'☀️':'🌙'}</b>`:''}${S.scr=='chat'?'<b class="ib2 g" data-a="cm">⋮</b>':''}<b class="ib2 g" data-a="go" data-v="nf">🔔${unr()?`<em>${unr()}</em>`:''}</b></div>`}
 function nav(){const t=[['world','🌍','World'],['disc','🔎','Discover'],['grp','👥','Groups'],['msg','💬','Chats'],['me','👤','Me']],un=Object.values(S.un).reduce((a,b)=>a+b,0);const ix=t.findIndex(x=>x[0]==S.scr),pv=S.nvp==null?ix:S.nvp;S.nvp=ix;return `<div class="nv g" style="--i:${ix};--p:${pv}"><i class="ind"></i>${t.map(([k,i,l])=>`<span class="${S.scr==k?'on':''}" data-a="tab" data-v="${k}"><i>${i}</i><small>${l}</small>${k=='msg'&&un?`<em>${un}</em>`:''}</span>`).join('')}</div>`}
 function btn(i){const r=U[i].r;return r=='n'?`<button class="bt" data-a="fr" data-v="${i}">＋ Add</button>`:r=='out'?`<button class="bt gh" data-a="fr" data-v="${i}">Requested ✓</button>`:r=='in'?`<span><button class="bt" data-a="acc" data-v="${i}">Accept</button> <button class="bt gh" data-a="rej" data-v="${i}">✕</button></span>`:r=='f'?`<button class="bt gh" data-a="dm" data-v="${i}">💬</button>`:''}
@@ -205,14 +205,107 @@ async function realSend(id){
   REAL_REQ.add(id);toast('Friend request sent ✓');fill();
  }catch(e){toast(e.message||'Request failed')}
 }
+
+let REAL_FRIENDS=[],REAL_INCOMING=[],REAL_MESSAGES=[],REAL_CHANNEL=null,REAL_PEER_ID=null;
+async function loadRealInbox(){
+ try{
+  const {data:{user},error:ue}=await supabaseClient.auth.getUser();
+  if(ue||!user)return;
+  const [ar,ir]=await Promise.all([
+   supabaseClient.from('friend_requests').select('id,sender_id,receiver_id').eq('status','accepted').or('sender_id.eq.'+user.id+',receiver_id.eq.'+user.id),
+   supabaseClient.from('friend_requests').select('id,sender_id,receiver_id').eq('receiver_id',user.id).eq('status','pending')
+  ]);
+  if(ar.error)throw ar.error;if(ir.error)throw ir.error;
+  const ids=[...(ar.data||[]).map(x=>x.sender_id===user.id?x.receiver_id:x.sender_id),...(ir.data||[]).map(x=>x.sender_id)];
+  const unique=[...new Set(ids)];let profiles=[];
+  if(unique.length){const r=await supabaseClient.from('profiles').select('id,username,display_name,avatar_url,bio').in('id',unique);if(r.error)throw r.error;profiles=r.data||[]}
+  const map=new Map(profiles.map(p=>[p.id,p]));
+  REAL_FRIENDS=(ar.data||[]).map(x=>map.get(x.sender_id===user.id?x.receiver_id:x.sender_id)).filter(Boolean);
+  REAL_INCOMING=(ir.data||[]).map(x=>({...x,profile:map.get(x.sender_id)})).filter(x=>x.profile);
+  if(S.scr==='msg')R();
+ }catch(e){toast('Inbox: '+(e.message||'Load failed'))}
+}
+async function openRealDM(id){
+ const peer=REAL_FRIENDS.find(x=>x.id===id);
+ if(!peer)return toast('Friend not found. Refresh Messages.');
+ S.realPeer=peer;S.scr='chat';S.hist.push('msg');S.draft='';
+ await loadRealMessages();R();subscribeRealMessages(id);
+}
+async function loadRealMessages(){
+ if(!S.realPeer)return;
+ try{
+  const {data:{user},error:ue}=await supabaseClient.auth.getUser();
+  if(ue||!user)throw Error('Please login again');
+  const peer=S.realPeer.id;
+  const [a,b]=await Promise.all([
+   supabaseClient.from('messages').select('id,sender_id,receiver_id,body,created_at').eq('sender_id',user.id).eq('receiver_id',peer).order('created_at'),
+   supabaseClient.from('messages').select('id,sender_id,receiver_id,body,created_at').eq('sender_id',peer).eq('receiver_id',user.id).order('created_at')
+  ]);
+  if(a.error)throw a.error;if(b.error)throw b.error;
+  if(!S.realPeer||S.realPeer.id!==peer)return;
+  REAL_MESSAGES=[...(a.data||[]),...(b.data||[])].sort((x,y)=>new Date(x.created_at)-new Date(y.created_at));
+  if(S.scr==='chat'&&S.realPeer?.id===peer)P();
+ }catch(e){toast('Messages: '+(e.message||'Load failed'))}
+}
+function subscribeRealMessages(peer){
+ if(REAL_CHANNEL)supabaseClient.removeChannel(REAL_CHANNEL);
+ REAL_PEER_ID=peer;
+ REAL_CHANNEL=supabaseClient.channel('lynkx-dm-'+peer+'-'+Date.now())
+ .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},p=>{
+  const m=p.new;
+  if(REAL_PEER_ID===peer&&(m.sender_id===peer||m.receiver_id===peer))loadRealMessages();
+ }).subscribe();
+}
+async function sendRealMessage(){
+ const body=S.draft.trim();if(!body||!S.realPeer)return;
+ try{
+  const {data:{user},error:ue}=await supabaseClient.auth.getUser();
+  if(ue||!user)throw Error('Please login again');
+  const {error}=await supabaseClient.from('messages').insert({sender_id:user.id,receiver_id:S.realPeer.id,body});
+  if(error)throw error;
+  S.draft='';await loadRealMessages();R();$('#ci')?.focus();
+ }catch(e){toast('Send failed: '+(e.message||'Try again'))}
+}
+async function acceptReal(id){
+ try{
+  const {data:{user},error:ue}=await supabaseClient.auth.getUser();
+  if(ue||!user)throw Error('Please login');
+  const {error}=await supabaseClient.from('friend_requests').update({status:'accepted'}).eq('id',+id).eq('receiver_id',user.id);
+  if(error)throw error;toast('Friend request accepted ✓');await loadRealInbox();
+ }catch(e){toast(e.message||'Accept failed')}
+}
+async function rejectReal(id){
+ try{
+  const {data:{user},error:ue}=await supabaseClient.auth.getUser();
+  if(ue||!user)throw Error('Please login');
+  const {error}=await supabaseClient.from('friend_requests').update({status:'rejected'}).eq('id',+id).eq('receiver_id',user.id);
+  if(error)throw error;toast('Request declined');await loadRealInbox();
+ }catch(e){toast(e.message||'Decline failed')}
+}
 function fill(){const e=$('#lst');if(e)e.innerHTML=S.q.trim()?realRows():lst()}
-function chatB(){const k=ck(),ms=S.ch[k]||[];if(!ms.length&&S.typ!==k)return '<p class="m" style="text-align:center;padding:60px 10px">🫧 No messages yet. Say hi!</p>';return ms.map((m,i)=>{const me=!m.u,g=m.t.startsWith('gif:');const c=m.md?mh(m.md,i):g?`<div class="gif">${m.t.slice(4)}</div>`:esc(m.t);const rp=m.re!=null&&ms[m.re]?`<div class="rp">↩ ${U[ms[m.re].u].n.split(' ')[0]}: ${esc(ms[m.re].t.slice(0,28))}</div>`:'';const rx=Object.entries(m.rx||{}).map(([e,n])=>`<span class="rx" data-a="rx" data-v="${i}|${e}">${e} ${n}</span>`).join('');const ac=S.sel===i?`<div class="ac">${E.map(e=>`<b data-a="rx" data-v="${i}|${e}">${e}</b>`).join('')}<b data-a="rep" data-v="${i}">↩</b><b data-a="vsv" data-v="${i}">🔐</b>${me?`<b data-a="del" data-v="${i}">🗑</b>`:''}</div>`:'';
-return `<div class="mg ${me?'me':''}${m.fr&&Date.now()-m.fr<1200?' fresh':''}">${me?'':`<span data-a="user" data-v="${m.u}">${av(m.u,34)}</span>`}<div class="bw">${me?'':`<small>${U[m.u].n} · ${m.tm}</small><br>`}<div class="bb${S.pl==k+i?' pl':''}" data-a="sel" data-v="${i}">${rp}${c}</div>${rx?`<div class="rxs">${rx}</div>`:''}${ac}${me?`<br><small>${m.tm} ✓✓</small>`:''}</div></div>`}).join('')+(S.typ===k?'<div class="mg"><div class="bb ty"><i></i><i></i><i></i></div></div>':'')}
-function ibH(){const k=ck(),ms=S.ch[k]||[];return `<div class="ib ${S.scr=='world'?'up':''}">${S.rep!=null&&ms[S.rep]?`<div class="rpv g">↩ Replying to ${U[ms[S.rep].u].n.split(' ')[0]}: ${esc(ms[S.rep].t.slice(0,24))}<b data-a="xr" style="margin-left:auto;cursor:pointer">✕</b></div>`:''}${S.gp?`<div class="gpk g">${GF.map(e=>`<span data-a="gif" data-v="${e}">${e}</span>`).join('')}</div>`:''}<div class="g bar"><b data-a="at">＋</b><b data-a="gp">GIF</b><input id="ci" data-in="d" placeholder="Message…" value="${esc(S.draft)}" autocomplete="off"><b data-a="mic">🎙</b><b class="snd" data-a="send">➤</b></div></div>`}
+function chatB(){
+ if(S.realPeer)return REAL_MESSAGES.length?REAL_MESSAGES.map(m=>{
+  const me=m.sender_id===U[0].id;
+  const tm=new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  return '<div class="mg '+(me?'me':'')+'"><div class="bw"><div class="bb">'+esc(m.body)+'</div><br><small>'+tm+'</small></div></div>';
+ }).join(''):'<p class="m" style="text-align:center;padding:60px 10px">🫧 No messages yet. Say hi!</p>';
+ const k=ck(),ms=S.ch[k]||[];
+ if(!ms.length&&S.typ!==k)return '<p class="m" style="text-align:center;padding:60px 10px">🫧 No messages yet. Say hi!</p>';
+ return ms.map((m,i)=>{const me=!m.u,g=m.t.startsWith('gif:');const c=m.md?mh(m.md,i):g?`<div class="gif">${m.t.slice(4)}</div>`:esc(m.t);const rp=m.re!=null&&ms[m.re]?`<div class="rp">↩ ${U[ms[m.re].u].n.split(' ')[0]}: ${esc(ms[m.re].t.slice(0,28))}</div>`:'';const rx=Object.entries(m.rx||{}).map(([e,n])=>`<span class="rx" data-a="rx" data-v="${i}|${e}">${e} ${n}</span>`).join('');const ac=S.sel===i?`<div class="ac">${E.map(e=>`<b data-a="rx" data-v="${i}|${e}">${e}</b>`).join('')}<b data-a="rep" data-v="${i}">↩</b><b data-a="vsv" data-v="${i}">🔐</b>${me?`<b data-a="del" data-v="${i}">🗑</b>`:''}</div>`:'';return `<div class="mg ${me?'me':''}${m.fr&&Date.now()-m.fr<1200?' fresh':''}">${me?'':`<span data-a="user" data-v="${m.u}">${av(m.u,34)}</span>`}<div class="bw">${me?'':`<small>${U[m.u].n} · ${m.tm}</small><br>`}<div class="bb${S.pl==k+i?' pl':''}" data-a="sel" data-v="${i}">${rp}${c}</div>${rx?`<div class="rxs">${rx}</div>`:''}${ac}${me?`<br><small>${m.tm} ✓✓</small>`:''}</div></div>`}).join('')+(S.typ===k?'<div class="mg"><div class="bb ty"><i></i><i></i><i></i></div></div>':'');
+}
+function ibH(){
+ if(S.realPeer)return '<div class="ib"><div class="g bar"><input id="ci" data-in="d" placeholder="Message…" value="'+esc(S.draft)+'" autocomplete="off"><b class="snd" data-a="send">➤</b></div></div>';
+ const k=ck(),ms=S.ch[k]||[];
+ return `<div class="ib ${S.scr=='world'?'up':''}">${S.rep!=null&&ms[S.rep]?`<div class="rpv g">↩ Replying to ${U[ms[S.rep].u].n.split(' ')[0]}: ${esc(ms[S.rep].t.slice(0,24))}<b data-a="xr" style="margin-left:auto;cursor:pointer">✕</b></div>`:''}${S.gp?`<div class="gpk g">${GF.map(e=>`<span data-a="gif" data-v="${e}">${e}</span>`).join('')}</div>`:''}<div class="g bar"><b data-a="at">＋</b><b data-a="gp">GIF</b><input id="ci" data-in="d" placeholder="Message…" value="${esc(S.draft)}" autocomplete="off"><b data-a="mic">🎙</b><b class="snd" data-a="send">➤</b></div></div>`;
+}
+
 function discB(){return stB()+`<div class="g sr"><span>🔎</span><input data-in="q" placeholder="Search name, @username or #ID" value="${esc(S.q)}"></div><div class="chips">${[['Suggested','✨'],['Online','🟢'],['New','🆕'],['Friends','🤝'],['Requests','📨']].map(([c,e])=>`<span class="ch ${S.chip==c?'on':''}" data-a="chip" data-v="${c}">${e} ${c}</span>`).join('')}</div><div id="lst">${lst()}</div>`}
 function grpB(){const mine=S.gt=='my';return `<div style="display:flex;gap:8px"><div class="seg fx"><span class="${mine?'on':''}" data-a="gt" data-v="my">My Groups</span><span class="${mine?'':'on'}" data-a="gt" data-v="all">Discover</span></div><button class="bt" style="height:40px" data-a="sh" data-v="ng">＋ New</button></div>`+G.map((g,i)=>(g.j==mine||(!mine&&!g.j))?`<div class="g row"><div class="fx"><b>${g.n}</b><br><small>${esc(g.d)}</small><br><small>👥 ${g.m} members${g.pv?' · 🔒 Private':' · 🌐 Public'}</small></div>${g.j?`<button class="bt" data-a="og" data-v="${i}">Open</button>`:`<button class="bt" data-a="jg" data-v="${i}">Join</button>`}</div>`:'').join('')}
-function msgB(){const f=U.map((u,i)=>i).filter(i=>i&&U[i].r=='f').sort((a,b)=>(!!S.pin['d'+b]*2+!!S.fav[b])-(!!S.pin['d'+a]*2+!!S.fav[a]));return stB()+f.map(i=>{const m=(S.ch['d'+i]||[]).slice(-1)[0],n=S.un['d'+i];return `<div class="g row" data-a="dm" data-v="${i}">${av(i,48)}<div class="fx"><b>${U[i].n}${S.fav[i]?' ⭐':''}${S.mu['d'+i]?' 🔕':''}</b><br><small>${m?esc(m.t.startsWith('gif:')?'🎞️ GIF':m.t.slice(0,34)):'Say hi 👋'}</small></div>${n?`<span style="background:var(--a);color:#fff;border-radius:10px;padding:2px 8px;font-size:12px">${n}</span>`:''}</div>`}).join('')}
-function meB(){const lv=1+(S.xp/200|0),p=S.xp%200/2;return `<div class="g card cen"><span data-a="sh" data-v="ep" style="cursor:pointer">${av(0,84)}</span><small>Tap photo to change</small><h2>${U[0].n}</h2><p class="m">@${U[0].u} · ${U[0].id} <span data-a="cp" data-v="${U[0].id}" style="cursor:pointer">📋</span></p><span class="ch on">${S.stt}</span><p>${U[0].b}</p><p class="m">Joined Nov 2026 · ${U.filter((u,i)=>i&&u.r=='f').length} friends</p><div style="width:100%;text-align:left"><small>Level ${lv} · ${S.xp} XP</small><div class="xp"><i style="width:${p}%"></i></div></div></div>
+function msgB(){
+ const requests=REAL_INCOMING.map(x=>'<div class="g row"><div class="fx"><b>👤 '+esc(x.profile.display_name||x.profile.username)+'</b><br><small>@'+esc(x.profile.username||'')+' · Friend request</small></div><button class="bt" data-a="acceptReal" data-v="'+x.id+'">Accept</button><button class="bt gh" data-a="rejectReal" data-v="'+x.id+'">Decline</button></div>').join('');
+ const friends=REAL_FRIENDS.map(x=>'<div class="g row" data-a="dmReal" data-v="'+x.id+'"><span>👤</span><div class="fx"><b>'+esc(x.display_name||x.username||'User')+'</b><br><small>@'+esc(x.username||'')+'</small></div><span>💬</span></div>').join('');
+ return stB()+(requests?'<h3>Friend requests</h3>'+requests:'')+'<h3>Friends</h3>'+(friends||'<p class="m" style="padding:20px">No online friends yet. Find people in Discover.</p>');
+}function meB(){const lv=1+(S.xp/200|0),p=S.xp%200/2;return `<div class="g card cen"><span data-a="sh" data-v="ep" style="cursor:pointer">${av(0,84)}</span><small>Tap photo to change</small><h2>${U[0].n}</h2><p class="m">@${U[0].u} · ${U[0].id} <span data-a="cp" data-v="${U[0].id}" style="cursor:pointer">📋</span></p><span class="ch on">${S.stt}</span><p>${U[0].b}</p><p class="m">Joined Nov 2026 · ${U.filter((u,i)=>i&&u.r=='f').length} friends</p><div style="width:100%;text-align:left"><small>Level ${lv} · ${S.xp} XP</small><div class="xp"><i style="width:${p}%"></i></div></div></div>
 ${idnB()}<div class="g card"><div class="seg"><span class="${S.theme=='dark'?'on':''}" data-a="th" data-v="dark">🌙 Dark</span><span class="${S.theme=='light'?'on':''}" data-a="th" data-v="light">☀️ Light</span></div><small>Accent</small><div class="dots">${['#7c6cff','#ec4899','#22c55e','#f59e0b'].map(c=>`<i style="background:${c}" data-a="ac" data-v="${c}"></i>`).join('')}</div></div>
 <div class="g card"><div class="row2" data-a="go" data-v="hid"><span>🔓 Hidden Features</span><span>${S.hu?'Unlocked':'🔒 '+S.xp+'/500 XP'} ›</span></div><div class="row2" data-a="go" data-v="set"><span>⚙️ Settings & Safety</span><span>›</span></div><div class="row2" data-a="sh" data-v="ep"><span>🖼️ Edit profile & photo</span><span>›</span></div><div class="row2" data-a="st0"><span>🌟 Add story</span><span>›</span></div><div class="row2" data-a="go" data-v="nf"><span>🔔 Notifications</span><span>${unr()||''} ›</span></div><div class="row2" data-a="go" data-v="play"><span>🎮 Play</span><span>›</span></div><div class="row2" data-a="go" data-v="sos"><span>🚨 Emergency SOS</span><span>›</span></div><div class="row2" data-a="out"><span>↪ Logout</span></div></div>
 <div class="g card"><small>More from LYNKX</small>${['⏱️ Check-in Timer','🎨 Draw Studio','📰 Feed','🎙️ Voice Rooms','🗺️ Friends Map','🧭 Trips','📅 Events','🎞️ GIF Library','📌 Saved','🛡️ Safety Center','⚙️ Full Settings'].filter(x=>!/Safety|Full Settings/.test(x)).map(x=>{const k={Feed:'feed',Events:'evt','GIF Library':'gfl',Saved:'sav','Check-in Timer':'cin','Draw Studio':'drw'}[x.replace(/^\S+\s/,'')];return k?`<div class="row2" data-a="go" data-v="${k}"><span>${x}</span><span>›</span></div>`:`<div class="row2 dis">${x}<span>Soon</span></div>`}).join('')}</div>`}
@@ -304,7 +397,7 @@ function idnB(){const fc=U.filter((u,i)=>i&&u.r=='f').length,bd=[['🌱','Newcom
 function userB(){const i=S.pu,u=U[i];if(u.r=='blk')return `<div class='g card cen'>${av(i,86)}<h2>${u.n}</h2><p class='m'>You blocked this user. They cannot message you.</p><button class='bt big' data-a='unb' data-v='${i}'>Unblock</button></div>`;const sx=S.st.findIndex(s=>s.u==i),fr=u.r=='f',mf=U.map((x,j)=>j).filter(j=>j&&j!=i&&U[j].r=='f'&&(i+j)%3),dm=fr||!u.dmf;
 return `<div class='g card cen'><span data-a='${sx>=0?'os':'avv'}' data-v='${sx>=0?sx:i}' style='cursor:pointer'><span class='rg2 ${sx>=0&&!S.st[sx].seen?'':'sn'}'><div>${av(i,86)}</div></span></span><h2>${u.n}</h2><p class='m'>@${u.u} · ${u.id} <span data-a='cp' data-v='${u.id}' style='cursor:pointer'>📋</span></p><span class='ch on'>${u.hid?'⚪ Status hidden':u.on?(i%3?'🟢 Online':'🎮 Gaming'):'⚪ Last seen 2h ago'}</span><p>${esc(u.b)}</p><p class='m'>Joined Mar 2026 · ${6+i*7} friends · ${mf.length} mutual · Lv ${1+i%6}${sx>=0?' · 🌟 Active story':''}</p><div class='acts'>${btn(i)}${fr?'':dm?`<button class='bt gh' data-a='dm' data-v='${i}'>💬 Message</button>`:`<button class='bt gh' style='opacity:.5' data-a='dmx'>🔒 Friends only</button>`}</div></div><div class='g card'><small>Favorite games</small><div class='chips'>${[FG[(i*3)%8],FG[(i*5+1)%8],FG[(i+4)%8]].filter((x,j,a)=>a.indexOf(x)==j).map(x=>`<span class='ch'>${x}</span>`).join('')}</div><small>Mutual friends</small>${u.hf?`<p class='m'>🔒 Friend list is private</p>`:`<div class='chips' style='gap:10px'>${mf.slice(0,5).map(j=>`<span data-a='user' data-v='${j}'>${av(j,40)}</span>`).join('')||'<span class="m">None yet</span>'}</div>`}</div><div class='g card'>${fr?`<div class='row2' data-a='fav' data-v='${i}'><span>⭐ Favorite friend</span><i class='sw ${S.fav[i]?'on':''}'></i></div><div class='row2' data-a='mf' data-v='${i}'><span>🔕 Mute friend</span><i class='sw ${S.mu['d'+i]?'on':''}'></i></div><div class='row2' data-a='rmf' data-v='${i}'><span style='color:#f87171'>💔 Remove friend</span></div>`:''}<div class='row2' data-a='cp' data-v='${u.id}'><span>📋 Copy ID ${u.id}</span></div><div class='row2' data-a='blk' data-v='${i}'><span>🚫 Block user</span></div><div class='row2' data-a='rpt' data-v='${i}'><span>🚩 Report (confidential)</span></div></div>`}
 const A={
-tab(v){snd('nav');S.scr=v;S.hist=[];S.sel=null;S.rep=null;S.gp=0;R()},go(v){S.hist.push(S.scr);S.scr=v;R()},back(){S.vt.lk=1;S.pi='';S.scr=S.hist.pop()||'world';R()},
+tab(v){snd('nav');S.realPeer=null;if(REAL_CHANNEL){supabaseClient.removeChannel(REAL_CHANNEL);REAL_CHANNEL=null;REAL_PEER_ID=null}S.scr=v;S.hist=[];S.sel=null;S.rep=null;S.gp=0;R();if(v==='msg')loadRealInbox()},go(v){S.hist.push(S.scr);S.scr=v;R()},back(){S.vt.lk=1;S.pi='';S.scr=S.hist.pop()||'world';R()},
 th(v){S.theme=v||(S.theme=='dark'?'light':'dark');document.documentElement.dataset.theme=S.theme;R()},ac(v){document.documentElement.style.setProperty('--a',v)},
 am(v){S.am=v;R()},eye(){const e=$('#a2');e.type=e.type=='password'?'text':'password'},async fp(){const e=$('#a1').value.trim();if(!e)return toast('Enter your email first');const r=await supabaseClient.auth.resetPasswordForEmail(e);toast(r.error?r.error.message:'Password reset email sent')},
 demo(){toast('Online authentication is not connected yet')},
@@ -335,11 +428,11 @@ KEY='lynkx2:'+r.data.user.id;load();await syncRealProfile();await cloudXP(true);
 async out(){if(supabaseClient)await supabaseClient.auth.signOut();location.reload()},
 sel(v){const m=S.ch[ck()][+v],k=m&&m.t&&!m.md?egk(m.t):null,n=Date.now();if(k&&S.sp.eg!==0&&S.lt&&S.lt[0]==v&&n-S.lt[1]<350){S.lt=0;S.sel=null;P();return egame(k)}S.lt=[v,n];S.sel=S.sel==+v?null:+v;P()},rx(v){const[i,e]=v.split('|'),m=S.ch[ck()][i];m.rx=m.rx||{};m.rx[e]=(m.rx[e]||0)+1;S.sel=null;P()},
 rep(v){S.rep=+v;S.sel=null;R();$('#ci').focus()},xr(){S.rep=null;R()},del(v){S.ch[ck()].splice(+v,1);S.sel=null;P()},gp(){S.gp=!S.gp;R()},
-send(){const v=S.draft.trim();if(!v)return;snd('send');add(ck(),0,v,S.rep);S.draft='';S.rep=null;xp(2);R();$('#ci').focus()},
+send(){if(S.realPeer){sendRealMessage();return}const v=S.draft.trim();if(!v)return;snd('send');add(ck(),0,v,S.rep);S.draft='';S.rep=null;xp(2);R();$('#ci').focus()},
 gif(v){add(ck(),0,'gif:'+v);S.gp=0;R()},
 chip(v){S.chip=v;S.q='';R()},user(v){open(['user',v])},
 rfr(v){realSend(v)},fr(v){const u=U[v];if(!u)return;u.r=u.r=='n'?'out':'n';toast(u.r=='out'?'Friend request sent (offline)':'Request cancelled');R()},acc(v){U[v].r='f';xp(10);push({k:'Friends',ic:'🎉',sn:'frok',t:'You and '+U[v].n+' are now friends',to:['user',v]})},rej(v){U[v].r='n';R()},
-dm(v){S.ck='d'+v;S.un[S.ck]=0;if(!S.ch[S.ck])S.ch[S.ck]=[];S.hist.push(S.scr);S.scr='chat';R()},
+dm(v){S.realPeer=null;S.ck='d'+v;S.un[S.ck]=0;if(!S.ch[S.ck])S.ch[S.ck]=[];S.hist.push(S.scr);S.scr='chat';R()},dmReal(v){openRealDM(v)},acceptReal(v){acceptReal(v)},rejectReal(v){rejectReal(v)},
 blk(v){U[v].r='blk';toast('🚫 User blocked');A.back()},rpt(){toast('Reporting unavailable: online moderation is not connected')},cp(v){try{navigator.clipboard.writeText(v)}catch(e){}toast('📋 Copied '+v)},
 gt(v){S.gt=v;R()},og(v){S.ck='g'+v;S.un[S.ck]=0;S.hist.push('grp');S.scr='chat';R()},jg(v){G[v].j=1;G[v].m++;toast('Joined '+G[v].n);xp(5);R()},
 sh(v){clearInterval(A.vt);S.pp=0;const o=!v&&document.querySelector('.ov .sh');if(o&&o.classList){o.classList.add('cl');document.querySelector('.ov').classList.add('cl');setTimeout(()=>{S.sh=null;S.tmp=undefined;R()},190);return}S.sh=v||null;S.tmp=undefined;R()},pv(v){S.pv=+v;R()},
