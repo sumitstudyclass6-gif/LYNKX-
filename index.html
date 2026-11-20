@@ -127,7 +127,27 @@ function ck(){return S.scr=='world'?'w':S.ck}
 function toast(t){const e=$('#ts');e.textContent=t;e.classList.add('s');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('s'),2000)}
 function banner(n){const b=$('#bn');b.innerHTML=`<span style="font-size:24px">${n.ic}</span><div class="fx"><b>LYNKX</b><br><small>${esc(n.t)}</small></div>`;b._n=n;b.classList.add('s');clearTimeout(banner.h);banner.h=setTimeout(()=>b.classList.remove('s'),3800)}
 function push(n){const x={rd:0,tm:'now',...n};S.nf.unshift(x);if(S.sp['n'+x.k]!==0){banner(x);snd(x.sn||'notif')}if(!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))R()}
-function xp(n){const l0=S.xp/200|0;S.xp+=n;snd((S.xp/200|0)>l0?'lvl':'xp');toast('+'+n+' XP ⚡');if(!S.hu&&S.xp>=500){S.hu=1;S.anim=1;snd('unlock');push({k:'Games',ic:'🔓',sn:'none',t:'Hidden Features unlocked! Open Profile → Hidden Features',to:['hid']})}}
+async function cloudXP(loadCloud=false){
+ try{
+  if(!supabaseClient)return;
+  const {data:{user},error:ue}=await supabaseClient.auth.getUser();
+  if(ue||!user)return;
+  if(loadCloud){
+   const {data,error}=await supabaseClient.from('user_stats').select('xp').eq('user_id',user.id).maybeSingle();
+   if(error)throw error;
+   if(data){S.xp=data.xp;save();R()}
+   else{
+    S.xp=0;save();R();
+    const {error:ie}=await supabaseClient.from('user_stats').insert({user_id:user.id,xp:0});
+    if(ie)throw ie;
+   }
+  }else{
+   const {error}=await supabaseClient.from('user_stats').upsert({user_id:user.id,xp:S.xp,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+   if(error)throw error;
+  }
+ }catch(e){console.warn('LYNKX XP cloud sync:',e.message)}
+}
+function xp(n){const l0=S.xp/200|0;S.xp+=n;save();cloudXP();snd((S.xp/200|0)>l0?'lvl':'xp');toast('+'+n+' XP ⚡');if(!S.hu&&S.xp>=500){S.hu=1;S.anim=1;snd('unlock');push({k:'Games',ic:'🔓',sn:'none',t:'Hidden Features unlocked! Open Profile → Hidden Features',to:['hid']})}}
 function hdr(){const tab=TABS.includes(S.scr),k=ck();const ct=S.scr=='chat'?(k[0]=='d'?U[+k.slice(1)].n:G[+k.slice(1)].n):'';const Ti={world:'🌍 World',disc:'🔎 Discover',grp:'👥 Groups',msg:'💬 Messages',me:'👤 Profile',nf:'🔔 Notifications',play:'🎮 Play',rps:'✊ Rock Paper Scissors',coin:'🪙 Coin Toss',ttt:'❌ Tic-Tac-Toe',sos:'🚨 SOS',hid:'🔓 Hidden Features',sch:'⏰ Time Message',gh:'👻 Ghost Mode',cc:'🎨 Chat Customizer',vlt:'🔐 Secret Vault',tl:'🗓️ Memory Timeline',set:'⚙️ Settings',user:'Profile',rxg:'⚡ Reaction Game',feed:'📰 Community',evt:'📅 Events',gfl:'🎞️ GIF Library',sav:'📌 Saved',cin:'⏱️ Check-in',drw:'🎨 Draw Studio',sto:'💾 Storage & Media',chat:ct}[S.scr];
 return `<div class="hd">${tab?'':'<b class="ib2 g" data-a="back">‹</b>'}<div class="fx"><h1>${Ti}</h1>${S.scr=='world'?'<small>Online count unavailable</small>':''}</div>${tab?`<b class="ib2 g" data-a="th">${S.theme=='dark'?'☀️':'🌙'}</b>`:''}${S.scr=='chat'?'<b class="ib2 g" data-a="cm">⋮</b>':''}<b class="ib2 g" data-a="go" data-v="nf">🔔${unr()?`<em>${unr()}</em>`:''}</b></div>`}
 function nav(){const t=[['world','🌍','World'],['disc','🔎','Discover'],['grp','👥','Groups'],['msg','💬','Chats'],['me','👤','Me']],un=Object.values(S.un).reduce((a,b)=>a+b,0);const ix=t.findIndex(x=>x[0]==S.scr),pv=S.nvp==null?ix:S.nvp;S.nvp=ix;return `<div class="nv g" style="--i:${ix};--p:${pv}"><i class="ind"></i>${t.map(([k,i,l])=>`<span class="${S.scr==k?'on':''}" data-a="tab" data-v="${k}"><i>${i}</i><small>${l}</small>${k=='msg'&&un?`<em>${un}</em>`:''}</span>`).join('')}</div>`}
@@ -140,18 +160,27 @@ function realRows(){
  if(REAL_BUSY)return '<p class="m" style="text-align:center;padding:25px">🔎 Searching online…</p>';
  if(REAL_ERROR)return '<p class="m" style="text-align:center;padding:25px">⚠️ '+esc(REAL_ERROR)+'</p>';
  if(!REAL_PROFILES.length)return '<p class="m" style="text-align:center;padding:25px">No users found.</p>';
- return REAL_PROFILES.map(u=>'<div class="g row"><span>👤</span><div class="fx"><b>'+esc(u.display_name||u.username||'User')+'</b><br><small>@'+esc(u.username||'')+'</small></div>'+(REAL_REQ.has(u.id)?'<button class="bt gh" disabled>Requested ✓</button>':'<button class="bt" data-a="rfr" data-v="'+esc(u.id)+'">＋ Add</button>')+'</div>').join('');
+ return REAL_PROFILES.map(u=>'<div class="g row"><span>👤</span><div class="fx"><b>'+esc(u.display_name||u.username||'User')+'</b><br><small>@'+esc(String(u.username||'').replace(/^@+/,''))+'</small></div>'+(REAL_REQ.has(u.id)?'<button class="bt gh" disabled>Requested ✓</button>':'<button class="bt" data-a="rfr" data-v="'+esc(u.id)+'">＋ Add</button>')+'</div>').join('');
 }
 async function realSearch(q){
- q=String(q||'').trim().replace(/^@/,'').toLowerCase();const seq=++REAL_SEQ;
+ q=String(q||'').trim().replace(/^@+/,'').toLowerCase();
+ const seq=++REAL_SEQ;
  REAL_PROFILES=[];REAL_ERROR='';
  if(q.length<2){REAL_BUSY=false;fill();return}
  REAL_BUSY=true;fill();
  try{
-  const {data:{user}}=await supabaseClient.auth.getUser();
-  if(!user)throw Error('Please login first');
-  const {data,error}=await supabaseClient.from('profiles').select('id,username,display_name,bio').ilike('username',q+'%').neq('id',user.id).limit(20);
-  if(seq!==REAL_SEQ)return;if(error)throw error;REAL_PROFILES=data||[];
+  if(!supabaseClient)throw Error('Backend not connected');
+  const {data:{user},error:ue}=await supabaseClient.auth.getUser();
+  if(ue||!user)throw Error('Please login first');
+  const [byUser,byName]=await Promise.all([
+   supabaseClient.from('profiles').select('id,username,display_name,bio').ilike('username',q+'%').neq('id',user.id).limit(20),
+   supabaseClient.from('profiles').select('id,username,display_name,bio').ilike('display_name','%'+q+'%').neq('id',user.id).limit(20)
+  ]);
+  if(seq!==REAL_SEQ)return;
+  if(byUser.error)throw byUser.error;
+  if(byName.error)throw byName.error;
+  const all=[...(byUser.data||[]),...(byName.data||[])];
+  REAL_PROFILES=[...new Map(all.map(u=>[u.id,u])).values()].slice(0,30);
  }catch(e){if(seq===REAL_SEQ)REAL_ERROR=e.message||'Search failed'}
  if(seq===REAL_SEQ){REAL_BUSY=false;fill()}
 }
@@ -212,7 +241,7 @@ if(s=='vw'){const m=S.vw;return `<div class="fv"><b class="ib2 g" data-a="sh" st
 if(s=='vr'){const v=S.vr;return o(h('🎙️ Voice note')+`<div class="cen"><div class="sos" style="width:96px;height:96px;font-size:34px;margin:8px;${v.st=='rec'?'':'animation:none;background:var(--a);box-shadow:none'}" data-a="vs">${v.st=='rec'?'⏹':'🎙'}</div><b>${dd(v.t)}</b><small>${v.st=='rec'?'Recording… tap to stop (simulated)':'Preview · tap mic to re-record'}</small></div><div class="vn${S.pp?' pl':''}" style="margin:10px 0"><b data-a="vpp">${S.pp?'⏸':'▶'}</b><div class="wf">${wf(v.t)}</div></div><div class="acts"><button class="bt gh" data-a="sh">Discard</button><button class="bt" data-a="vsd">Send ➤</button></div>`)}
 if(s=='st'){const n=S.ns;return o(h('🌟 Add story')+`<div class="seg">${[['img','🖼️ Photo'],['vid','🎥 Video'],['txt','✍️ Text']].map(([k,l])=>`<span class="${n.k==k?'on':''}" data-a="nk" data-v="${k}">${l}</span>`).join('')}</div>${n.k=='txt'?`<div class="mv" id="sp" style="width:100%;height:120px;background:${n.bg};font-weight:700;padding:10px;text-align:center;color:#fff">${esc(n.t||'Your text…')}</div><textarea rows="2" placeholder="Write something…" data-in="sx" style="margin-top:8px">${esc(n.t||'')}</textarea><div class="dots">${BG.map((b,i)=>`<i style="background:${b}" data-a="nb" data-v="${i}"></i>`).join('')}</div>`:n.src?(n.k=='img'?`<img class="mi" src="${n.src}" style="max-width:100%">`:`<div class="mv" style="width:100%"><video src="${n.src}" muted></video><b>▶</b><small>${dd(n.d)}</small></div>`):`<div class="at"><div data-a="np" style="grid-column:1/-1;font-size:15px">${n.k=='vid'?'🎥 Choose video (max 30s)':'🖼️ Choose photo'}</div></div>`}<input id="sc" placeholder="Caption (optional)" style="margin-top:8px"><div class="seg">${['Friends','Everyone'].map(p=>`<span class="${n.pr==p?'on':''}" data-a="npr" data-v="${p}">${p=='Friends'?'👥':'🌐'} ${p}</span>`).join('')}</div><button class="bt big" data-a="pub">Publish · expires in 24h</button>`)}
 return ''}
-const KEY='lynkx2',WP=[['Default',''],['Aurora','linear-gradient(160deg,#1e1b4b99,#7c3aed55,#0ea5e955)'],['Sunset','linear-gradient(160deg,#7c2d1288,#be185d88)'],['Forest','linear-gradient(160deg,#052e1699,#0f766e88)'],['Peach','linear-gradient(160deg,#fed7aa99,#fbcfe888)']],AC=[['#7c6cff','#38bdf8'],['#ec4899','#f59e0b'],['#22c55e','#06b6d4'],['#ef4444','#f97316']];
+let KEY='lynkx2:guest',WP=[['Default',''],['Aurora','linear-gradient(160deg,#1e1b4b99,#7c3aed55,#0ea5e955)'],['Sunset','linear-gradient(160deg,#7c2d1288,#be185d88)'],['Forest','linear-gradient(160deg,#052e1699,#0f766e88)'],['Peach','linear-gradient(160deg,#fed7aa99,#fbcfe888)']],AC=[['#7c6cff','#38bdf8'],['#ec4899','#f59e0b'],['#22c55e','#06b6d4'],['#ef4444','#f97316']];
 const dl=ms=>new Date(ms-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16),cd=ms=>{const s=Math.max(0,ms/1e3|0);return (s/3600|0)+'h '+String(s%3600/60|0).padStart(2,'0')+'m '+String(s%60).padStart(2,'0')+'s'};
 function save(){try{localStorage.setItem(KEY,JSON.stringify({xp:S.xp,vol:S.vol,fav:S.fav,fr:S.fr,stt:S.stt,fg:S.fg,mu:S.mu,pin:S.pin,rl:U.map(u=>u.r),sc:S.sc,ac:S.ac,fd:S.fd,ev:S.ev,gf:S.gf,sav:S.sav,hu:S.hu,sm:S.sm,gh:S.gh,cc:S.cc,vt:S.vt,mm:S.mm,sp:S.sp,dl:S.dl,th:S.theme,nm:U[0].n,bi:U[0].b,im:U[0].img}))}catch(e){}}
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k of['xp','hu','sm','gh','cc','vt','mm','sp','dl','fd','ev','gf','sav','sc','ac','vol','fav','fr','stt','fg','mu','pin'])if(d[k]!==undefined)S[k]=d[k];if(d.th){S.theme=d.th;document.documentElement.dataset.theme=d.th}if(d.rl)d.rl.forEach((r,i)=>{if(U[i]&&i)U[i].r=r});if(d.nm)U[0].n=d.nm;if(d.bi)U[0].b=d.bi;if(d.im)U[0].img=d.im;S.vt.lk=1}catch(e){}}
@@ -273,25 +302,25 @@ if(!supabaseClient)return er.textContent='Connection unavailable. Check internet
 if(!email||!email.includes('@'))return er.textContent='Enter a valid email';
 if(p.length<6)return er.textContent='Password must be at least 6 characters';
 if(S.am=='up'){
-const name=$('#a3').value.trim(),user=$('#a5').value.trim().toLowerCase();
+const name=$('#a3').value.trim(),user=$('#a5').value.trim().replace(/^@+/,'').toLowerCase();
 if(!name)return er.textContent='Enter display name';
 if(!/^[a-z0-9_]{3,20}$/.test(user))return er.textContent='Username: 3-20 letters, numbers or underscore';
 try{
 er.textContent='Creating account...';
 const r=await supabaseClient.auth.signUp({email,password:p,options:{data:{display_name:name,username:user},emailRedirectTo:'lynkx://auth-callback'}});
 if(r.error)return er.textContent=r.error.message;
-if(r.data.session){S.scr='world';S.hist=[];R();return;}er.textContent='Account created. Check your email for confirmation.';
+if(r.data.session){KEY='lynkx2:'+r.data.session.user.id;load();await cloudXP(true);S.scr='world';S.hist=[];R();return;}er.textContent='Account created. Check your email for confirmation.';
 }catch(e){er.textContent=e.message||'Signup failed';}
 }else{
 try{
 er.textContent='Logging in...';
 const r=await supabaseClient.auth.signInWithPassword({email,password:p});
 if(r.error)return er.textContent=r.error.message;
-S.scr='world';S.hist=[];R();return;
+KEY='lynkx2:'+r.data.user.id;load();await cloudXP(true);S.scr='world';S.hist=[];R();return;
 }catch(e){er.textContent=e.message||'Login failed';}
 }
 },
-out(){S.scr='auth';S.hist=[];R()},
+async out(){if(supabaseClient)await supabaseClient.auth.signOut();location.reload()},
 sel(v){const m=S.ch[ck()][+v],k=m&&m.t&&!m.md?egk(m.t):null,n=Date.now();if(k&&S.sp.eg!==0&&S.lt&&S.lt[0]==v&&n-S.lt[1]<350){S.lt=0;S.sel=null;P();return egame(k)}S.lt=[v,n];S.sel=S.sel==+v?null:+v;P()},rx(v){const[i,e]=v.split('|'),m=S.ch[ck()][i];m.rx=m.rx||{};m.rx[e]=(m.rx[e]||0)+1;S.sel=null;P()},
 rep(v){S.rep=+v;S.sel=null;R();$('#ci').focus()},xr(){S.rep=null;R()},del(v){S.ch[ck()].splice(+v,1);S.sel=null;P()},gp(){S.gp=!S.gp;R()},
 send(){const v=S.draft.trim();if(!v)return;snd('send');add(ck(),0,v,S.rep);S.draft='';S.rep=null;xp(2);R();$('#ci').focus()},
