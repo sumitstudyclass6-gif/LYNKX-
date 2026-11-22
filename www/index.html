@@ -255,13 +255,26 @@ async function realSearch(q){
  if(seq===REAL_SEQ){REAL_BUSY=false;fill()}
 }
 async function realSend(id){
- try{
-  const {data:{user},error:ue}=await supabaseClient.auth.getUser();
-  if(ue||!user){toast('Please login first');return}
-  const {error}=await supabaseClient.from('friend_requests').insert({sender_id:user.id,receiver_id:id,status:'pending'});
-  if(error){toast(error.message||'Request failed');return}
-  REAL_REQ.add(id);toast('Friend request sent ✓');fill();
- }catch(e){toast(e.message||'Request failed')}
+try{
+const {data:{user},error:ue}=await supabaseClient.auth.getUser();
+if(ue||!user){toast('Please login first');return}
+if(user.id===id)return toast('You cannot add yourself');
+if(REAL_FRIENDS.some(x=>x.id===id))return toast('Already friends');
+if(REAL_REQ.has(id))return toast('Request already sent');
+const [a,b]=await Promise.all([
+supabaseClient.from('friend_requests').select('id').eq('sender_id',user.id).eq('receiver_id',id).eq('status','pending').limit(1),
+supabaseClient.from('friend_requests').select('id').eq('sender_id',id).eq('receiver_id',user.id).eq('status','pending').limit(1)
+]);
+if(a.error)throw a.error;
+if(b.error)throw b.error;
+if((a.data||[]).length||(b.data||[]).length){
+REAL_REQ.add(id);
+return toast('A pending request already exists');
+}
+const {error}=await supabaseClient.from('friend_requests').insert({sender_id:user.id,receiver_id:id,status:'pending'});
+if(error){toast(error.message||'Request failed');return}
+REAL_REQ.add(id);toast('Friend request sent ✓');fill();
+}catch(e){toast(e.message||'Request failed')}
 }
 
 async function loadStories(){try{const {data:{user},error:ue}=await supabaseClient.auth.getUser();if(ue||!user)return;const {data,error}=await supabaseClient.from('stories').select('id,user_id,media_url,media_type,caption,privacy,bg,created_at,expires_at').gt('expires_at',new Date().toISOString()).order('created_at',{ascending:false}).limit(100);if(error)throw error;const rows=data||[],ids=[...new Set(rows.map(x=>x.user_id))];let profiles=[];if(ids.length){const p=await supabaseClient.from('profiles').select('id,username,display_name,avatar_url,bio').in('id',ids);if(p.error)throw p.error;profiles=p.data||[]}const pm=new Map(profiles.map(p=>[p.id,p])),ix=new Map();for(const p of profiles){let i=U.findIndex(x=>x.id===p.id);if(i<0){U.push({n:p.display_name||p.username||'User',u:String(p.username||'').replace(/^@+/,'').toLowerCase(),e:'👤',c:'#64748b,#8b5cf6',on:0,id:p.id,b:p.bio||'',r:'n',img:p.avatar_url||''});i=U.length-1}else{U[i].n=p.display_name||p.username||U[i].n;U[i].u=String(p.username||U[i].u||'').replace(/^@+/,'').toLowerCase();U[i].img=p.avatar_url||U[i].img||''}ix.set(p.id,i)}S.st=rows.map(x=>{const i=ix.get(x.user_id)??0,age=Math.max(0,Math.floor((Date.now()-new Date(x.created_at).getTime())/3600000)),txt=x.media_type==='text/plain';return{u:i,k:txt?'txt':(x.media_type||'').startsWith('video/')?'vid':'img',src:x.media_url||'',t:txt?(x.caption||''):'',c:txt?'':(x.caption||''),bg:x.bg||BG[0],ago:age,pr:x.privacy||'Everyone',seen:0,serverId:x.id,serverUserId:x.user_id}});R()}catch(e){console.warn('Stories load failed',e);toast('Stories load failed: '+(e.message||'Error'))}}
@@ -279,7 +292,7 @@ async function loadRealInbox(){
   const unique=[...new Set(ids)];let profiles=[];
   if(unique.length){const r=await supabaseClient.from('profiles').select('id,username,display_name,avatar_url,bio').in('id',unique);if(r.error)throw r.error;profiles=r.data||[]}
   const map=new Map(profiles.map(p=>[p.id,p]));
-  REAL_FRIENDS=(ar.data||[]).map(x=>map.get(x.sender_id===user.id?x.receiver_id:x.sender_id)).filter(Boolean);
+  REAL_FRIENDS=[...new Map((ar.data||[]).map(x=>map.get(x.sender_id===user.id?x.receiver_id:x.sender_id)).filter(Boolean).map(x=>[x.id,x])).values()];
   REAL_INCOMING=(ir.data||[]).map(x=>({...x,profile:map.get(x.sender_id)})).filter(x=>x.profile);
   if(S.scr==='msg')R();
  }catch(e){toast('Inbox: '+(e.message||'Load failed'))}
@@ -414,7 +427,9 @@ function realWorldB(){
  if(!WORLD_MESSAGES.length)return '<p class="m" style="text-align:center;padding:60px 10px">🌍 No world messages yet. Start the conversation!</p>';
  return WORLD_MESSAGES.map(m=>{
   const me=m.user_id===U[0]?.id,tm=new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),name=m.profile?.display_name||m.profile?.username||'User';
-  return '<div class="mg '+(me?'me':'')+'">'+(me?'':'<span>👤</span>')+'<div class="bw">'+(me?'':'<small>'+esc(name)+' · '+tm+'</small><br>')+'<div class="bb">'+esc(m.body)+chatImg(m)+'</div><br><small>'+tm+'</small></div></div>';
+  const avatar=m.profile?.avatar_url;
+      const profile='<span data-a="realProfile" data-v="'+esc(m.user_id)+'" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px">'+(avatar?'<img src="'+esc(avatar)+'" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover">':'👤')+'<b>'+esc(name)+'</b></span>';
+      return '<div class="mg '+(me?'me':'')+'">'+(me?'':profile)+'<div class="bw">'+(me?'':'<small>'+tm+'</small><br>')+'<div class="bb">'+esc(m.body)+chatImg(m)+'</div><br><small>'+tm+'</small></div></div>';
  }).join('');
 }
 function chatB(){if(S.scr==="world")return realWorldB();
