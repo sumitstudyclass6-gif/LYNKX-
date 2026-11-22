@@ -495,6 +495,12 @@ function ibH(){if(S.realGroup)return '<div class="ib"><div class="g bar"><input 
 
 function discB(){return stB()+`<div class="g sr"><span>🔎</span><input data-in="q" placeholder="Search name, @username or #ID" value="${esc(S.q)}"></div><div class="chips">${[['Suggested','✨'],['Online','🟢'],['New','🆕'],['Friends','🤝'],['Requests','📨']].map(([c,e])=>`<span class="ch ${S.chip==c?'on':''}" data-a="chip" data-v="${c}">${e} ${c}</span>`).join('')}</div><div id="lst">${lst()}</div>`}
 
+function msgB(){
+ const requests=REAL_INCOMING.map(x=>'<div class="g row"><div class="fx"><b>👤 '+esc(x.profile.display_name||x.profile.username)+'</b><br><small>@'+esc(x.profile.username||'')+' · Friend request</small></div><button class="bt" data-a="acceptReal" data-v="'+x.id+'">Accept</button><button class="bt gh" data-a="rejectReal" data-v="'+x.id+'">Decline</button></div>').join('');
+ const friends=REAL_FRIENDS.map(x=>'<div class="g row" data-a="dmReal" data-v="'+x.id+'"><span>👤</span><div class="fx"><b>'+esc(x.display_name||x.username||'User')+'</b><br><small>@'+esc(x.username||'')+'</small></div><span>💬</span></div>').join('');
+ return stB()+(requests?'<h3>Friend requests</h3>'+requests:'')+'<h3>Friends</h3>'+(friends||'<p class="m" style="padding:20px">No online friends yet. Find people in Discover.</p>');
+}
+
 let REAL_GROUPS_LOADED=false,REAL_GROUPS_LOADING=false;
 async function loadRealGroups(force=false){
  if(REAL_GROUPS_LOADING||(!force&&REAL_GROUPS_LOADED))return;
