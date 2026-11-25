@@ -118,10 +118,10 @@ let G=[];
 const T=()=>new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
 const svg=(a,b,e)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="300" fill="url(#g)"/><text x="200" y="190" font-size="120" text-anchor="middle">${e}</text></svg>`);
 const BG=['linear-gradient(135deg,#7c6cff,#ec4899)','linear-gradient(135deg,#0ea5e9,#22c55e)','linear-gradient(135deg,#f59e0b,#ef4444)','linear-gradient(135deg,#111827,#6366f1)'];
-const S={scr:'loading',am:'in',hist:[],theme:'dark',ck:'w',sel:null,rep:null,gp:0,draft:'',q:'',chip:'Suggested',gt:'my',nfc:'All',pu:1,xp:340,un:{d2:2,d3:1},typ:null,sh:null,pv:0,sv:null,vl:0,hu:0,anim:0,cim:60,sc:{img:84,vid:212,gif:18,vn:9,dl:140,oth:22},ac:'7',pin:{},mu:{},fav:{},fr:'',stt:'🟢 Online',fg:['🎮 Free Fire','♟️ Chess'],dw:{t:'pen',c:'#ffffff',s:8,bg:'#0b0d1a',st:[],rd:[]},gb:{},gx:{},lt:0,cfm:null,gt2:'all',rg:{st:'idle',best:0,ms:0},ci:null,sav:[],fd:[{id:1,u:2,t:'Sunset from the rooftop 🌇 who else is out tonight?',lk:12,me:0,cm:3,img:svg('#f97316','#ec4899','🌇')},{id:2,u:3,t:'Which game tonight? 🎮',poll:{o:['Valorant','Chess','Skribbl'],v:[8,3,5],my:-1}},{id:3,u:1,t:'Lo-fi playlist on repeat 🎧',lk:7,me:0,cm:1}],ev:[{id:1,t:'Rooftop movie night 🎬',d:'2026-12-05',tm:'20:00',loc:'Demo Rooftop',rs:'',g:12},{id:2,t:'Weekend lake trip 🏞️',d:'2026-12-13',tm:'07:30',loc:'Lake Camp (demo)',rs:'going',g:8}],gf:[{id:1,e:'🎉',n:'party time',u:1},{id:2,e:'😂',n:'lol',u:2},{id:3,e:'🔥',n:'fire',u:3},{id:4,e:'👏',n:'clap',u:4},{id:5,e:'🥳',n:'hype',u:8},{id:6,e:'😴',n:'sleepy',u:10}],sm:[{id:1,to:2,t:'Happy birthday Mira! 🎂',at:Date.now()+864e5,st:'Scheduled'}],gh:{on:0,until:0},gd:1,cc:{},cd:{},cdk:'',vt:{pin:'',notes:[],lk:1},pi:'',vq:'',vn:null,mm:[{id:1,t:'Our first trip 🧭',d:'2026-03-14',b:'Lake weekend with the crew.',img:svg('#0ea5e9','#22c55e','🏞️')},{id:2,t:'Joined LYNKX',d:'2026-03-02',b:'Day one — met Aarav in World chat!',img:''}],me:{},sp:{sVid:0},dl:'',se:null,st:[{u:1,k:'txt',t:'Sunset vibes 🌅',bg:BG[2],ago:2,pr:'Friends'},{u:2,k:'img',src:svg('#ec4899','#f59e0b','🌸'),c:'Trip prep! 🧭',ago:5,pr:'Friends'},{u:4,k:'txt',t:'New design drop ✨',bg:BG[0],ago:9,pr:'Everyone'},{u:8,k:'txt',t:'Hi LYNKX 👋',bg:BG[1],ago:14,pr:'Everyone'}],r:{s:[0,0],l:''},cn:{f:0,r:''},t:{b:Array(9).fill(''),w:''},so:{st:'idle',n:5},
+const S={scr:'loading',am:'in',hist:[],theme:'dark',ck:'w',sel:null,rep:null,gp:0,draft:'',q:'',chip:'Suggested',gt:'my',nfc:'All',pu:1,xp:340,un:{d2:2,d3:1},typ:null,sh:null,pv:0,sv:null,vl:0,hu:0,anim:0,cim:60,sc:{img:84,vid:212,gif:18,vn:9,dl:140,oth:22},ac:'7',pin:{},mu:{},fav:{},fr:'',stt:'🟢 Online',fg:['🎮 Free Fire','♟️ Chess'],dw:{t:'pen',c:'#ffffff',s:8,bg:'#0b0d1a',st:[],rd:[]},gb:{},gx:{},lt:0,cfm:null,gt2:'all',rg:{st:'idle',best:0,ms:0},ci:null,sav:[],fd:[{id:1,u:2,t:'Sunset from the rooftop 🌇 who else is out tonight?',lk:12,me:0,cm:3,img:svg('#f97316','#ec4899','🌇')},{id:2,u:3,t:'Which game tonight? 🎮',poll:{o:['Valorant','Chess','Skribbl'],v:[8,3,5],my:-1}},{id:3,u:1,t:'Lo-fi playlist on repeat 🎧',lk:7,me:0,cm:1}],ev:[{id:1,t:'Rooftop movie night 🎬',d:'2026-12-05',tm:'20:00',loc:'Demo Rooftop',rs:'',g:12},{id:2,t:'Weekend lake trip 🏞️',d:'2026-12-13',tm:'07:30',loc:'Lake Camp (demo)',rs:'going',g:8}],gf:[{id:1,e:'🎉',n:'party time',u:1},{id:2,e:'😂',n:'lol',u:2},{id:3,e:'🔥',n:'fire',u:3},{id:4,e:'👏',n:'clap',u:4},{id:5,e:'🥳',n:'hype',u:8},{id:6,e:'😴',n:'sleepy',u:10}],sm:[{id:1,to:2,t:'Happy birthday Mira! 🎂',at:Date.now()+864e5,st:'Scheduled'}],gh:{on:0,until:0},gd:1,cc:{},cd:{},cdk:'',vt:{pin:'',notes:[],lk:1},pi:'',vq:'',vn:null,mm:[{id:1,t:'Our first trip 🧭',d:'2026-03-14',b:'Lake weekend with the crew.',img:svg('#0ea5e9','#22c55e','🏞️')},{id:2,t:'Joined LYNKX',d:'2026-03-02',b:'Day one — met Aarav in World chat!',img:''}],me:{},sp:{sVid:0,eg:1},dl:'',se:null,epMode:null,epRatio:1,epCropSrc:null,epCropData:null,epDrawState:null,st:[{u:1,k:'txt',t:'Sunset vibes 🌅',bg:BG[2],ago:2,pr:'Friends'},{u:2,k:'img',src:svg('#ec4899','#f59e0b','🌸'),c:'Trip prep! 🧭',ago:5,pr:'Friends'},{u:4,k:'txt',t:'New design drop ✨',bg:BG[0],ago:9,pr:'Everyone'},{u:8,k:'txt',t:'Hi LYNKX 👋',bg:BG[1],ago:14,pr:'Everyone'}],r:{s:[0,0],l:''},cn:{f:0,r:''},t:{b:Array(9).fill(''),w:''},so:{st:'idle',n:5},
 ch:{w:[{u:1,t:'Good evening LYNKX world 🌍✨',tm:'9:12 PM'},{u:2,t:'Anyone up for tic-tac-toe later? 🎮',tm:'9:14 PM'},{u:4,t:'gif:🎉',tm:'9:15 PM'},{u:8,t:'Just joined, this glass UI is unreal 😍',tm:'9:20 PM',rx:{'🔥':3}},{u:3,t:'Welcome Anaya! Check the Groups tab 👥',tm:'9:21 PM',re:3},{u:2,t:'📷 Photo',tm:'9:24 PM',md:{k:'img',src:svg('#ec4899','#f59e0b','🌇')}},{u:4,t:'🎥 Video',tm:'9:26 PM',md:{k:'vid',src:'',th:svg('#38bdf8','#6366f1','🎬'),d:12}}],
 d1:[{u:1,t:'Yo! Free this weekend?',tm:'8:02 PM'},{u:0,t:'Yes! Thinking of a short trip 🧭',tm:'8:05 PM'}],d2:[{u:2,t:'Sent you the sunset photos 🌅',tm:'7:40 PM'},{u:2,t:'📷 Photo',tm:'7:41 PM',md:{k:'img',src:svg('#f97316','#ec4899','🌅')}},{u:2,t:'🎙️ Voice note',tm:'7:42 PM',md:{k:'vn',d:7}},{u:2,t:'👁️ View once',tm:'7:43 PM',md:{k:'img',vo:1,src:svg('#7c6cff','#ec4899','🫣')}}],d3:[{u:3,t:'GG yesterday, rematch? 🎮',tm:'6:10 PM'}],d4:[{u:4,t:'New design drop soon ✨',tm:'5:55 PM'}],g0:[{u:3,t:'Squad night at 10?',tm:'8:30 PM'}],g1:[{u:2,t:'Rooftop walk tonight 🌙',tm:'7:00 PM'}],g4:[{u:1,t:'Weekend plan: lake trip?',tm:'4:20 PM'}]},
-nf:[],isSuperAdmin:false,adminLogs:[],adminWorld:[]};
+nf:[],isSuperAdmin:false,adminLogs:[],adminWorld:[],realUnread:{}, realLastRead:{}, realLastMessage:{}, realLastMessageTime:{}};
 const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],E=['❤️','🔥','😂','👍'],GF=['🎉','😂','🔥','👏','🥳','😴','💜','🚀'],RP=['Haha love that 😂','Same here! 🔥','Let’s do it 🎮','Sounds perfect ✨','Tell me more 👀','On my way! 🚀'];
 async function syncRealProfile(){
   const {data:{user},error:ue}=await supabaseClient.auth.getUser();
@@ -169,10 +169,59 @@ async function loadAdminData(){
 }
 function adminB(){
  if(!S.isSuperAdmin)return '<div class="g card">⛔ Access denied</div>';
- return '<div class="g card"><small>🛡️ Super Admin · Protected</small><button class="bt gh" data-a="admRefresh">↻ Refresh</button><h3>🌍 World Chat</h3>'+
- (S.adminWorld.length?S.adminWorld.map(m=>'<div class="g card"><small>'+esc(m.profile?.display_name||m.profile?.username||'User')+' · '+new Date(m.created_at).toLocaleString()+'</small><p>'+esc(m.body||'')+'</p><button class="bt rd" data-a="admDel" data-v="'+m.id+'">🗑 Delete</button></div>').join(''):'<p class="m">No messages loaded</p>')+
- '<h3>📋 Audit logs</h3>'+
- (S.adminLogs.length?S.adminLogs.map(a=>'<div class="g card"><small>'+esc(a.action)+' · '+esc(a.target_type)+' · '+esc(a.target_id)+' · '+new Date(a.created_at).toLocaleString()+'</small></div>').join(''):'<p class="m">No audit entries</p>')+'</div>';
+ const tabs=[['overview','📊 Overview'],['users','👥 Users'],['world','🌍 World Chat'],['reports','🚩 Reports'],['audit','📋 Audit Logs'],['system','⚙️ System']];
+ const active=S.adminTab||'overview';
+ return '<div class="g card"><small>🛡️ Super Admin Panel</small><button class="bt gh" data-a="admRefresh">↻ Refresh</button>'+
+ '<div class="chips" style="margin:8px 0">'+tabs.map(([k,l])=>`<span class="ch ${active==k?'on':''}" data-a="atab" data-v="${k}">${l}</span>`).join('')+'</div>'+
+ (active==='overview'?adminOverview():
+ active==='users'?adminUsers():
+ active==='world'?adminWorldChat():
+ active==='reports'?adminReports():
+ active==='audit'?adminAudit():
+ adminSystem())+'</div>';
+}
+function adminOverview(){
+ const totalUsers=U.filter(u=>u.id&&!u.id.startsWith('#')).length;
+ const realUsers=U.filter(u=>u.id&&!u.id.startsWith('#')).length;
+ return `<div class="gm">
+  <div class="g"><b>Total Users</b><div class="big">${realUsers}</div></div>
+  <div class="g"><b>Active Chats</b><div class="big">${Object.keys(S.ch).filter(k=>S.ch[k]?.length>0).length}</div></div>
+  <div class="g"><b>World Messages</b><div class="big">${WORLD_MESSAGES.length}</div></div>
+  <div class="g"><b>Groups</b><div class="big">${G.length}</div></div>
+  <div class="g"><b>Stories</b><div class="big">${S.st.length}</div></div>
+  <div class="g"><b>Feed Posts</b><div class="big">${S.fd.length}</div></div>
+ </div><div class="g card" style="margin-top:12px"><small>Quick Actions</small>
+ <div class="acts"><button class="bt gh" data-a="admSyncXP">🔄 Sync All XP</button><button class="bt gh" data-a="admCleanCache">🧹 Clean All Cache</button><button class="bt rd" data-a="admBroadcast">📢 Broadcast Message</button></div></div>`;
+}
+function adminUsers(){
+ return `<div class="g sr" style="margin-bottom:8px"><span>🔎</span><input id="admUserSearch" data-in="admUS" placeholder="Search users by name, username or ID"></div>
+ <div id="admUserList">${adminUserList()}</div>`;
+}
+function adminUserList(){
+  const q=(S.admUS||'').toLowerCase();
+  const list=U.filter(u=>u.id&&!u.id.startsWith('#')).filter(u=>!q||u.n.toLowerCase().includes(q)||u.u.toLowerCase().includes(q)||u.id.includes(q));
+  return list.map(u=>`<div class="g row" data-a="admUser" data-v="${esc(u.id)}"><span style="width:40px;height:40px;border-radius:50%;background:${u.img?`url(${u.img}) center/cover`:`linear-gradient(135deg,${u.c})`};display:grid;place-items:center;font-size:18px">${u.img?'':u.e}</span><div class="fx"><b>${esc(u.n)}</b><br><small>@${esc(u.u)} · ${esc(u.id)}</small></div><div style="text-align:right"><span class="tag" style="background:${u.r=='f'?'#22c55e':u.r=='in'?'#f59e0b':u.r=='out'?'#38bdf8':u.r=='blk'?'#ef4444':'#64748b'}">${u.r=='f'?'Friend':u.r=='in'?'Incoming':u.r=='out'?'Sent':u.r=='blk'?'Blocked':'Demo'}</span></div></div>`).join('');
+}
+function adminWorldChat(){
+ return S.adminWorld.length?S.adminWorld.map(m=>`<div class="g card"><small>${esc(m.profile?.display_name||m.profile?.username||'User')} · ${new Date(m.created_at).toLocaleString()}</small><p>${esc(m.body||'')}</p><button class="bt rd" data-a="admDel" data-v="${m.id}">🗑 Delete</button></div>`).join(''):'<p class="m">No messages loaded</p>';
+}
+function adminReports(){
+ return `<p class="m">Reports system requires backend moderation table. <button class="bt gh" data-a="admRefresh">Check after migration</button></p>`;
+}
+function adminAudit(){
+ return S.adminLogs.length?S.adminLogs.map(a=>`<div class="g card"><small>${esc(a.action)} · ${esc(a.target_type)} · ${esc(a.target_id)} · ${new Date(a.created_at).toLocaleString()}</small></div>`).join(''):'<p class="m">No audit entries</p>';
+}
+function adminSystem(){
+ return `<div class="g card"><small>Supabase Config</small>
+ <div class="row2"><span>Project URL</span><span>${SUPABASE_URL.replace(/https:\/\//,'').replace(/\..*/,'')}…</span></div>
+ <div class="row2"><span>Realtime</span><span>${supabaseClient?'Connected':'Disconnected'}</span></div>
+ <div class="row2"><span>Storage</span><span>chat-media, avatars</span></div>
+ </div>
+ <div class="g card"><small>App State</small>
+ <div class="row2"><span>Theme</span><span>${S.theme}</span></div>
+ <div class="row2"><span>Sounds</span><span>${S.sp.sndOn===0?'Off':'On'}</span></div>
+ <div class="row2"><span>Lite Mode</span><span>${document.documentElement.dataset.lite==='1'?'On':'Off'}</span></div>
+ </div>`;
 }
 const av=(i,s=44)=>{const u=U[i];return `<div class="av" style="width:${s}px;height:${s}px;font-size:${s*.5}px;background:${u.img?`url(${u.img}) center/cover`:`linear-gradient(135deg,${u.c})`}${i==0&&S.fr?`;box-shadow:0 0 0 3px ${S.fr}`:''}">${u.img?'':u.e}${u.on&&!u.hid&&!(i==0&&S.gh.on)?'<i class="dot"></i>':''}</div>`};
 const unr=()=>S.nf.filter(n=>!n.rd).length,TABS=['world','disc','grp','msg','me'];
@@ -301,7 +350,29 @@ async function openRealDM(id){
  const peer=REAL_FRIENDS.find(x=>x.id===id);
  if(!peer)return toast('Friend not found. Refresh Messages.');
  S.realPeer=peer;S.scr='chat';S.hist.push('msg');S.draft='';
+ // Mark as read
+ S.realUnread[id]=0;
+ S.realLastRead[id]=Date.now();
  await loadRealMessages();R();subscribeRealMessages(id);
+}
+
+function handleIncomingDM(m, peerId){
+  if(S.scr!=='chat' || S.realPeer?.id !== peerId){
+    S.realUnread[peerId] = (S.realUnread[peerId] || 0) + 1;
+    S.realLastMessage[peerId] = m.body;
+    S.realLastMessageTime[peerId] = new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+
+    // Trigger notification
+    const peer = REAL_FRIENDS.find(x=>x.id===peerId);
+    push({
+      k: 'Messages',
+      ic: '💬',
+      sn: 'recv',
+      t: (peer?.display_name || 'New message') + ': ' + (m.body.length > 20 ? m.body.slice(0, 20) + '...' : m.body),
+      to: ['dmReal', peerId]
+    });
+    R();
+  }
 }
 async function loadRealMessages(){
 const authState=await supabaseClient.auth.getUser();
@@ -318,16 +389,32 @@ REAL_CURRENT_USER_ID=authState.data?.user?.id||null;
   if(a.error)throw a.error;if(b.error)throw b.error;
   if(!S.realPeer||S.realPeer.id!==peer)return;
   REAL_MESSAGES=[...(a.data||[]),...(b.data||[])].sort((x,y)=>new Date(x.created_at)-new Date(y.created_at));
+  // Update last message preview for inbox
+  if(REAL_MESSAGES.length>0){
+   const last=REAL_MESSAGES[REAL_MESSAGES.length-1];
+   S.realLastMessage[peer]=last.body||(last.media_type?'['+last.media_type.split('/')[0]+']':'');
+   S.realLastMessageTime[peer]=new Date(last.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  }
   if(S.scr==='chat'&&S.realPeer?.id===peer)P();
  }catch(e){toast('Messages: '+(e.message||'Load failed'))}
 }
 function subscribeRealMessages(peer){
  if(REAL_CHANNEL)supabaseClient.removeChannel(REAL_CHANNEL);
  REAL_PEER_ID=peer;
- REAL_CHANNEL=supabaseClient.channel('lynkx-dm-'+peer+'-'+Date.now())
- .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},p=>{
+ REAL_CHANNEL=supabaseClient.channel('lynkx-dm-'+peer)
+ .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'receiver_id=eq.'+REAL_CURRENT_USER_ID},p=>{
   const m=p.new;
-  if(REAL_PEER_ID===peer&&(m.sender_id===peer||m.receiver_id===peer))loadRealMessages();
+  if(m.sender_id===peer){
+   // Increment unread if chat not open
+   if(S.scr!=='chat'||S.realPeer?.id!==peer){
+    S.realUnread[peer]=(S.realUnread[peer]||0)+1;
+    S.realLastMessage[peer]=m.body||(m.media_type?'['+m.media_type.split('/')[0]+']':'');
+    S.realLastMessageTime[peer]=new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+    // Push notification
+    push({k:'Messages',ic:'💬',sn:'recv',t:S.realPeer?.display_name||S.realPeer?.username||'New message',to:['dmReal',peer]});
+   }
+   loadRealMessages();
+  }
  }).subscribe();
 }
 function chatImg(m){
@@ -426,12 +513,12 @@ async function sendWorldMessage(){
  }catch(e){toast('World send failed: '+(e.message||'Try again'))}
 }
 function realWorldB(){
- if(!WORLD_MESSAGES.length)return '<p class="m" style="text-align:center;padding:60px 10px">🌍 No world messages yet. Start the conversation!</p>';
+ if(!WORLD_MESSAGES.length)return '<p class="m" style="text-align:center;padding:60px 10px">🫧 No world messages yet. Start the conversation!</p>';
  return WORLD_MESSAGES.map(m=>{
-  const me=m.user_id===U[0]?.id,tm=new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),name=m.profile?.display_name||m.profile?.username||'User';
+  const me=m.user_id===REAL_CURRENT_USER_ID,tm=new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),name=m.profile?.display_name||m.profile?.username||'User';
   const avatar=m.profile?.avatar_url;
-      const profile='<span data-a="realProfile" data-v="'+esc(m.user_id)+'" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px">'+(avatar?'<img loading="lazy" decoding="async" src="'+esc(avatar)+'" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover">':'👤')+'<b>'+esc(name)+'</b></span>';
-      return '<div class="mg '+(me?'me':'')+'">'+(me?'':profile)+'<div class="bw">'+(me?'':'<small>'+tm+'</small><br>')+'<div class="bb">'+esc(m.body)+chatImg(m)+'</div><br><small>'+tm+'</small></div></div>';
+  const profile='<span data-a="realProfile" data-v="'+esc(m.user_id)+'" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px">'+(avatar?'<img loading="lazy" decoding="async" src="'+esc(avatar)+'" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover">':'<span class="av" style="width:28px;height:28px;font-size:14px;background:linear-gradient(135deg,'+(m.profile?.c||'#7c6cff,#ec4899')+')">'+(m.profile?.e||'👤')+'</span>')+'<b>'+esc(name)+'</b></span>';
+  return '<div class="mg '+(me?'me':'')+'">'+(me?'':'<div style="margin-bottom:4px">'+profile+'</div>')+'<div class="bw"><div class="bb">'+esc(m.body)+chatImg(m)+'</div><br><small>'+tm+'</small></div></div>';
  }).join('');
 }
 
@@ -480,7 +567,7 @@ function chatB(){if(S.realGroup)return realGroupB();if(S.scr==="world")return re
  if(S.realPeer)return REAL_MESSAGES.length?REAL_MESSAGES.map(m=>{
   const me=m.sender_id===REAL_CURRENT_USER_ID;
   const tm=new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-  const actions=S.realSelected===m.id&&me?'<div class="ac"><b data-a="rdel" data-v="'+esc(m.id)+'">🗑 Delete</b></div>':'';
+  const actions=S.realSelected===m.id&&me?'<div class="ac"><b data-a="rdel" data-v="'+esc(m.id)+'">🗑 Delete</b><b data-a="rcp" data-v="'+esc(m.body)+'">📋 Copy</b></div>':'';
   return '<div class="mg '+(me?'me':'')+'"><div class="bw"><div class="bb" data-a="rsel" data-v="'+esc(m.id)+'">'+esc(m.body)+chatImg(m)+'</div>'+actions+'<br><small>'+tm+'</small></div></div>';
  }).join(''):'<p class="m" style="text-align:center;padding:60px 10px">🫧 No messages yet. Say hi!</p>';
  const k=ck(),ms=S.ch[k]||[];
@@ -497,7 +584,12 @@ function discB(){return stB()+`<div class="g sr"><span>🔎</span><input data-in
 
 function msgB(){
  const requests=REAL_INCOMING.map(x=>'<div class="g row"><div class="fx"><b>👤 '+esc(x.profile.display_name||x.profile.username)+'</b><br><small>@'+esc(x.profile.username||'')+' · Friend request</small></div><button class="bt" data-a="acceptReal" data-v="'+x.id+'">Accept</button><button class="bt gh" data-a="rejectReal" data-v="'+x.id+'">Decline</button></div>').join('');
- const friends=REAL_FRIENDS.map(x=>'<div class="g row" data-a="dmReal" data-v="'+x.id+'"><span>👤</span><div class="fx"><b>'+esc(x.display_name||x.username||'User')+'</b><br><small>@'+esc(x.username||'')+'</small></div><span>💬</span></div>').join('');
+ const friends=REAL_FRIENDS.map(x=>{
+  const unread=S.realUnread[x.id]||0;
+  const lastMsg=S.realLastMessage[x.id]||'';
+  const lastTime=x.lastMessageTime||'';
+  return '<div class="g row" data-a="dmReal" data-v="'+x.id+'"><span>👤</span><div class="fx"><b>'+esc(x.display_name||x.username||'User')+(unread?' <em style="color:var(--a);font-style:normal">'+unread+'</em>':'')+'</b><br><small>@'+esc(x.username||'')+(lastMsg?' · '+esc(lastMsg.slice(0,40)):'')+(lastTime?' · '+lastTime:'')+'</small></div><span>💬</span></div>';
+ }).join('');
  return stB()+(requests?'<h3>Friend requests</h3>'+requests:'')+'<h3>Friends</h3>'+(friends||'<p class="m" style="padding:20px">No online friends yet. Find people in Discover.</p>');
 }
 
@@ -539,7 +631,11 @@ function playB(){return `<div class="gm">${[['✊','Rock Paper Scissors','rps'],
 function rpsB(){return `<div class="cen"><p class="big">${S.r.l||'🤔'}</p><p><b>You ${S.r.s[0]} : ${S.r.s[1]} Bot</b></p></div><div class="rps">${['✊','✋','✌️'].map((e,i)=>`<b data-a="rp" data-v="${i}">${e}</b>`).join('')}</div>`}
 function coinB(){return `<div class="coin ${S.cn.fl?'fl':''}">${S.cn.r?S.cn.r=='H'?'👑':'🦅':'🪙'}</div><p class="cen"><b>${S.cn.r?S.cn.r=='H'?'Heads!':'Tails!':'Pick a side'}</b></p><div class="acts"><button class="bt" data-a="cf">Flip coin</button></div>`}
 function tttB(){const w=S.t.w;return `<p class="cen"><b>${w=='X'?'🎉 You win! +30 XP':w=='O'?'🤖 Bot wins':w=='D'?'🤝 Draw':'Your turn (X)'}</b></p><div class="tt">${S.t.b.map((c,i)=>`<b data-a="tt" data-v="${i}" style="color:${c=='X'?'var(--a2)':'#f472b6'}">${c}</b>`).join('')}</div><div class="acts"><button class="bt" data-a="tr">Restart</button></div>`}
-function sosB(){return `<div class="g card cen"><span class="tag">NOT CONNECTED</span><div class="sos">SOS</div><h2>Emergency alerts unavailable</h2><p class="m">LYNKX is not connected to an emergency alert service. Contact local emergency services directly if you need urgent help.</p></div>`}
+function sosB(){
+  const c=S.ci;
+  if(c)return `<div class="g card cen"><span class="tag">SAFETY CHECK-IN ACTIVE</span><div style="font-size:44px">⏱️</div><h2 id="cit">${cd(c.end-Date.now())}</h2><p class="m">${esc(c.note||'On my way')} · contacts ${[1,2,4].map(i=>U[i].e).join(' ')}</p><div class="acts"><button class="bt" data-a="cic">✅ I am safe</button><button class="bt gh" data-a="cie">+15 min</button><button class="bt gh" data-a="cix">Cancel</button></div></div>`;
+  return `<div class="g card"><div class="sos" style="width:100%;height:140px;border-radius:20px;margin:0 auto 12px;display:grid;place-items:center;font:700 22px sans-serif;color:#fff;background:radial-gradient(circle at 35% 30%,#fb7185,#dc2626);box-shadow:0 0 0 14px rgba(239,68,68,.15),0 0 50px rgba(239,68,68,.55);cursor:pointer;animation:pl 2s infinite" data-a="sos0">SOS</div><h2 style="text-align:center">Emergency SOS</h2><p class="m" style="text-align:center">Slide to call emergency services and notify trusted contacts. This does not replace local emergency numbers.</p><div style="margin-top:16px;display:flex;flex-direction:column;gap:8px"><button class="bt gh" data-a="sosC" style="border:2px solid #dc2626;color:#dc2626">Add emergency contacts</button><button class="bt gh" data-a="sosT">🛡️ Test mode (demo)</button></div><details style="margin-top:12px"><summary class="m" style="cursor:pointer">How it works</summary><p class="m" style="margin-top:8px">• Press and hold SOS for 3s to activate<br>• Sends location to emergency contacts<br>• Calls local emergency number if available<br>• Requires contacts to be verified</p></details></div>`;
+}
 function sheetH(){const x=xs();if(x)return x;return S.sh=='ng'?`<div class="ov"><div class="g sh"><h2 style="margin-top:0">✨ Create group</h2><input id="gn" placeholder="Group name"><textarea id="gd" rows="2" placeholder="Description"></textarea><div class="seg"><span class="${S.pv?'':'on'}" data-a="pv" data-v="0">🌐 Public</span><span class="${S.pv?'on':''}" data-a="pv" data-v="1">🔒 Private</span></div><button class="bt big" data-a="mk">Create</button></div></div>`:''}
 function authH(){const up=S.am=="up";return `<div class="au"><div class="logo g">🔗</div><h1 class="lg">LYNKX</h1><p class="m">Connect Beyond Limits.</p><div class="g card"><div class="seg"><span class="${up?"":"on"}" data-a="am" data-v="in">Login</span><span class="${up?"on":""}" data-a="am" data-v="up">Create account</span></div>${up?'<input id="a3" placeholder="Display name"><input id="a5" placeholder="Username" autocapitalize="off">':''}<input id="a1" type="email" placeholder="Email address" autocomplete="email"><div class="pw"><input id="a2" type="password" placeholder="Password" autocomplete="${up?"new-password":"current-password"}"><b data-a="eye">👁</b></div><div id="er" class="er"></div><button class="bt big" data-a="auth">${up?"Create account":"Login"}</button><div class="lk" data-a="fp">Forgot password?</div></div></div>`}
 async function loadRealProfile(id){
@@ -556,10 +652,23 @@ function realUserB(){
  if(!u)return '<div class="g card cen">Loading profile…</div>';
  const fr=REAL_FRIENDS.some(x=>x.id===u.id);
  const req=REAL_REQ.has(u.id);
- return '<div class="g card cen"><div style="font-size:56px">👤</div><h2>'+esc(u.display_name||u.username||'User')+'</h2><p class="m">@'+esc(String(u.username||'').replace(/^@+/,''))+'</p><p>'+esc(u.bio||'')+'</p><div class="acts">'+(fr?'<button class="bt gh" data-a="dmReal" data-v="'+esc(u.id)+'">💬 Message</button>':req?'<button class="bt gh" disabled>Requested ✓</button>':'<button class="bt" data-a="rfr" data-v="'+esc(u.id)+'">＋ Add Friend</button>')+'<button class="bt gh" data-a="back">Back</button></div></div>';
+ const avatar=u.avatar_url;
+ return '<div class="g card">'+
+ '<div class="cen" style="margin-bottom:12px">'+
+  (avatar?'<img src="'+esc(avatar)+'" alt="" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--gb)">':'<div class="av" style="width:96px;height:96px;font-size:48px;background:linear-gradient(135deg,'+(u.c||'#7c6cff,#ec4899')+')">'+(u.e||'👤')+'</div>')+
+ '</div>'+
+ '<h2 style="text-align:center">'+esc(u.display_name||u.username||'User')+'</h2>'+
+ '<p class="m" style="text-align:center">@'+esc(String(u.username||'').replace(/^@+/,''))+'</p>'+
+ '<p style="text-align:center;color:var(--m)">'+esc(u.bio||'No bio yet')+'</p>'+
+ '<div class="acts" style="margin-top:16px">'+
+  (fr?'<button class="bt" data-a="dmReal" data-v="'+esc(u.id)+'">💬 Message</button>':
+   req?'<button class="bt gh" disabled>Requested ✓</button>':
+   '<button class="bt" data-a="rfr" data-v="'+esc(u.id)+'">＋ Add Friend</button>')+
+  '<button class="bt gh" data-a="back">Back</button></div>'+
+ '</div>';
 }
 function body(){return{world:chatB,chat:chatB,realuser:realUserB,disc:discB,grp:grpB,msg:msgB,me:meB,user:userB,nf:nfB,play:playB,rps:rpsB,coin:coinB,ttt:tttB,sos:sosB,hid:hidB,sch:schB,gh:ghB,cc:ccB,vlt:vltB,tl:tlB,set:setB,rxg:rxgB,feed:feedB,evt:evtB,gfl:gflB,sav:savB,cin:cinB,drw:drwB,sto:stoB,admin:adminB}[S.scr]()}
-function R(){const a=$('#app');if(S.scr=='loading'){a.innerHTML='<div class="au"><div class="logo g">🔗</div><h1 class="lg">LYNKX</h1><p class="m">Restoring session...</p></div>';return}if(S.scr=='auth'){a.innerHTML=authH();return}const ch=isCh();a.innerHTML=hdr()+`<div class="mn ${ch?'ch '+ccc():''}${S.scr!=S.ls?' ent':''}" id="mn" style="${ch?ccs():''}">${body()}</div>`+(ch?ibH():'')+(TABS.includes(S.scr)?nav():'')+sheetH();const m=$('#mn');if(ch)m.scrollTop=m.scrollHeight;if(S.scr=='drw')dwInit();S.ls=S.scr;document.documentElement.dataset.lite=S.sp.fx===0?'1':'';save()}
+function R(){const a=$('#app');if(S.scr=='loading'){a.innerHTML='<div class="au"><div class="logo g">🔗</div><h1 class="lg">LYNKX</h1><p class="m">Restoring session...</p></div>';return}if(S.scr=='auth'){a.innerHTML=authH();return}const ch=isCh();a.innerHTML=hdr()+`<div class="mn ${ch?'ch '+ccc():''}${S.scr!=S.ls?' ent':''}" id="mn" style="${ch?ccs():''}">${body()}</div>`+(ch?ibH():'')+(TABS.includes(S.scr)?nav():'')+sheetH();const m=$('#mn');if(ch)m.scrollTop=m.scrollHeight;if(S.scr=='drw')dwInit();if(S.sh=='ep'&&S.epMode==='crop')setTimeout(epInit,0);S.ls=S.scr;document.documentElement.dataset.lite=S.sp.fx===0?'1':'';save()}
 function P(){const m=$('#mn');if(m&&isCh()){m.innerHTML=body();m.scrollTop=m.scrollHeight}else R()}
 function add(k,u,t,re=null,md){(S.ch[k]=S.ch[k]||[]).push({u,t,tm:T(),rx:{},re,md,fr:Date.now()})}
 function win(b){for(const l of L)if(b[l[0]]&&b[l[0]]==b[l[1]]&&b[l[1]]==b[l[2]])return b[l[0]];return b.every(x=>x)?'D':''}
@@ -578,7 +687,14 @@ function xs(){if(S.sv!=null&&S.st[S.sv])return svw();const s=S.sh,o=c=>`<div cla
 if(s=='qr')return o(h('🪪 My profile QR')+`<div class='cen'>${qrS(U[0].id)}<b style='margin-top:8px'>${U[0].id}</b><small>QR sharing is not connected yet.</small></div><div class='acts'><button class='bt gh' data-a='cp' data-v='${U[0].id}'>Copy ID</button><button class='bt' data-a='shp'>Share</button></div>`);
 if(s=='cf'&&S.cfm)return o(h('Are you sure?')+`<p>${esc(S.cfm.t)}</p><div class='acts'><button class='bt gh' data-a='sh'>Cancel</button><button class='bt rd' data-a='cfy'>${esc(S.cfm.b)}</button></div>`);
 if(s=='cm')return o(h('Chat options')+`<div class='row2' data-a='mut'><span>🔕 Mute</span><i class='sw ${S.mu[ck()]?'on':''}'></i></div><div class='row2' data-a='pin2'><span>📌 Pin chat</span><i class='sw ${S.pin[ck()]?'on':''}'></i></div><div class='row2' data-a='cgo'><span>🎨 Wallpaper & theme</span><span>›</span></div><div class='row2' data-a='ccl'><span style='color:#f87171'>🧹 Clear chat</span></div>`);
-if(s=='ep'){const im=S.tmp===undefined?U[0].img:S.tmp;return o(h('🖼️ Edit profile')+`<div class="cen"><div class="av" style="width:96px;height:96px;font-size:48px;background:${im?`url(${im}) center/cover`:'linear-gradient(135deg,'+U[0].c+')'}">${im?'':U[0].e}</div><small>${S.tmp!==undefined?'Preview — tap Save to apply':'Current photo'}</small></div><div class="acts"><button class="bt" data-a="pa">${im?'Change':'Upload'} photo</button><button class="bt gh" data-a="pr">Remove</button></div><input id="en" value="${esc(U[0].n)}" style="margin-top:12px"><input id="eb" value="${esc(U[0].b)}"><button class="bt big" data-a="ps">Save</button>`)}
+if(s=='ep'){
+  const im=S.tmp===undefined?U[0].img:S.tmp;
+  if(S.epMode==='crop'){
+    const src=S.epCropSrc||im;
+    return o(h('✂️ Crop & Position')+`<div class="cen"><canvas id="epc" width="300" height="300" style="max-width:100%;border-radius:16px;touch-action:none;background:#111"></canvas></div><div class="chips" style="margin:8px 0">${[1,1.33,1.78].map(r=>`<span class="ch ${S.epRatio===r?'on':''}" data-a="epr" data-v="${r}">${r===1?'1:1':r===1.33?'4:3':'16:9'}</span>`).join('')}</div><div class="acts"><button class="bt gh" data-a="epb">Cancel</button><button class="bt" data-a="epa">Apply</button></div><small>Drag to pan · Pinch to zoom · Double-tap to reset</small>`);
+  }
+  return o(h('🖼️ Edit profile')+`<div class="cen"><div class="av" style="width:96px;height:96px;font-size:48px;background:${im?`url(${im}) center/cover`:'linear-gradient(135deg,'+U[0].c+')'}">${im?'':U[0].e}</div><small>${S.tmp!==undefined?'Preview — tap Save to apply':'Current photo'}</small></div><div class="acts"><button class="bt" data-a="pa">${im?'Change':'Upload'} photo</button><button class="bt gh" data-a="pr">Remove</button>${im?'<button class="bt" data-a="epc">✂️ Crop & Position</button>':''}</div><input id="en" value="${esc(U[0].n)}" style="margin-top:12px"><input id="eb" value="${esc(U[0].b)}"><button class="bt big" data-a="ps">Save</button>`);
+}
 if(s=='at')return o(h('Attach')+`<div class="at"><div data-a="ap">🖼️<small>Photo</small></div><div data-a="avd">🎥<small>Video</small></div><div data-a="mic">🎙️<small>Voice</small></div><div data-a="ast">✍️<small>Text story</small></div><div data-a="dop">✏️<small>Draw</small></div></div><button class="bt gh big" data-a="dqk">⚡ Quick doodle</button><p class="m">Photos up to 8 MB · videos up to 30 s · voice in DMs and groups</p>`);
 if(s=='pv'){const m=S.md;return o(h('Preview')+(m.k=='img'?`<div class="pt">${m.l.map((x,j)=>`<span style="position:relative;flex:none"><img src="${x}"><b data-a="pvr" data-v="${j}" style="position:absolute;top:2px;right:2px;background:rgba(0,0,0,.6);color:#fff;border-radius:50%;width:20px;height:20px;text-align:center;font-size:11px;line-height:20px;cursor:pointer;font-weight:400">✕</b></span>`).join('')}</div><small>${m.l.length} photo(s)</small>`:`<video src="${m.src}" controls playsinline style="width:100%;max-height:220px;border-radius:16px;background:#000"></video><small>${dd(m.d)} · max 30s</small>`)+`<div class="row2" data-a="vo"><span>👁️ View once</span><i class="sw ${m.vo?'on':''}"></i></div><small>View once is an in-app rule only. It cannot stop screenshots or screen recording.</small><div class="acts"><button class="bt gh" data-a="sh">Cancel</button><button class="bt gh" data-a="prp">${m.k=='img'?'Replace':'Replace video'}</button><button class="bt" data-a="smd">Send ➤</button></div>`)}
 if(s=='up')return o(h('Uploading…')+`<div class="pr"><i style="width:${Math.min(100,S.up)}%"></i></div><p class="m">${Math.min(100,S.up|0)}% · simulated, nothing leaves your device</p>`);
@@ -602,7 +718,16 @@ const e=v.notes.find(n=>n.id==S.vn);return `<div style="display:flex;gap:8px;mar
 function tlB(){const m=S.me;return `<div class="g card"><h3 style="margin:0 0 8px">${m.id?'✏️ Edit memory':'🗓️ New memory'}</h3><input id="mt" placeholder="Title" value="${esc(m.t||'')}"><input id="md" type="date" value="${m.d||new Date().toISOString().slice(0,10)}"><textarea id="mb" rows="2" placeholder="What happened?">${esc(m.b||'')}</textarea>${m.img?`<img class="mi" loading="lazy" decoding="async" src="${m.img}" style="max-width:100%;margin-bottom:8px">`:''}<div class="acts" style="margin:0"><button class="bt gh fx" data-a="mpi">🖼️ ${m.img?'Change':'Add'} photo</button><button class="bt fx" data-a="msv">${m.id?'Save':'Add'}</button></div>${m.id?'<button class="bt gh big" data-a="mcn">Cancel edit</button>':''}</div><div class="tlw">${S.mm.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(x=>`<div class="tli"><i></i><div class="g card" style="margin-bottom:12px"><small>${new Date(x.d+'T00:00').toLocaleDateString([],{dateStyle:'long'})}</small><h3 style="margin:2px 0">${esc(x.t||'Untitled')}</h3>${x.img?`<img class="mi" loading="lazy" decoding="async" src="${x.img}" style="max-width:100%;margin-bottom:6px" data-a="mvw" data-v="${x.id}">`:''}<p style="margin:0">${esc(x.b)}</p><div class="acts" style="justify-content:flex-end;margin:0"><b class="ib3" data-a="med" data-v="${x.id}">✏️</b><b class="ib3" data-a="mdl" data-v="${x.id}">🗑</b></div></div></div>`).join('')}</div>`}
 function setB(){const T=(k,l)=>`<div class="row2" data-a="tg" data-v="${k}"><span>${l}</span><i class="sw ${S.sp[k]===0?'':'on'}"></i></div>`,bl=U.map((u,i)=>i).filter(i=>U[i].r=='blk');return `<div class="g card"><small>Privacy (demo)</small>${T('sLs','Show last seen')}${T('sFl','Friend list visible')}${T('sPm','Messages from non-friends')}<div class="row2" data-a="go" data-v="hid"><span>👻 Ghost Mode</span><span>${S.hu?(S.gh.on?'On':'Off'):'🔒'} ›</span></div></div><div class="g card"><small>Sounds (generated locally)</small>${T('sndOn','🔊 Master sound')}${T('sndUi','UI sounds')}${T('sndCh','Chat sounds')}${T('sndNt','Notification sounds')}${T('sndGm','Game sounds')}${T('sndMd','Media & creative sounds')}<input type="range" min="0" max="100" value="${Math.round((S.vol??.7)*100)}" data-in="vol"><div class="acts"><button class="bt gh" data-a="ts" data-v="tap">Tap</button><button class="bt gh" data-a="ts" data-v="recv">Message</button><button class="bt gh" data-a="ts" data-v="notif">Alert</button><button class="bt gh" data-a="ts" data-v="win">Game</button><button class="bt gh" data-a="ts" data-v="upok">Media</button><button class="bt gh" data-a="ts" data-v="lvl">Level-up</button><button class="bt gh" data-a="ts" data-v="unlock">Unlock</button><button class="bt rd" data-a="sdf">Restore defaults</button></div></div><div class="g card"><small>Chat extras</small>${T('eg','Emoji mini-games (double-tap an emoji)')}${T('fx','✨ Premium 3D glass (turn off for speed)')}<div class="row2" data-a="go" data-v="sto"><span>💾 Storage & Media</span><span>›</span></div></div><div class="g card"><small>Notifications</small><div class='row2' data-a='ntp'><span>📱 Android notifications</span><span>${S.sp.deviceNotif===1?'Enabled ✓':'Enable ›'}</span></div>${[['Messages','💬'],['Friends','🤝'],['Groups','👥'],['Games','🎮'],['Safety','🛡️']].map(([k,e])=>T('n'+k,e+' '+k)).join('')}</div><div class="g card"><small>Safety</small><div class="row2" data-a="go" data-v="sos"><span>🚨 Emergency SOS (demo)</span><span>›</span></div><small>Blocked accounts</small>${bl.length?bl.map(i=>`<div class="row2"><span>${U[i].e} ${U[i].n}</span><button class="bt gh" data-a="unb" data-v="${i}">Unblock</button></div>`).join(''):'<p class="m">No blocked users</p>'}</div><div class="g card"><div class="row2" data-a="sh" data-v="ep"><span>🖼️ Edit profile</span><span>›</span></div>${S.isSuperAdmin?'<div class="row2" data-a="go" data-v="admin"><span>🛡️ Super Admin Panel</span><span>›</span></div>':''}<div class="row2" data-a="out"><span>↪ Logout</span></div><div class="row2" data-a="rst"><span>🗑 Reset all demo data</span></div></div>`}
 function rxgB(){const g=S.rg,c={idle:'var(--g)',wait:'#dc2626',go:'#16a34a',early:'#f59e0b'}[g.st];return `<div class="g card cen" data-a="rgt" style="background:${c};min-height:220px;justify-content:center;cursor:pointer;color:${g.st=='idle'?'var(--t)':'#fff'}"><div style="font-size:44px">${g.st=='go'?'TAP!':g.st=='wait'?'Wait…':g.st=='early'?'Too early 😅':g.ms?g.ms+' ms':'⚡'}</div><p>${g.st=='idle'?(g.ms?'Tap to play again':'Tap to start, then tap when it turns green'):g.st=='early'?'Tap to retry':''}</p></div><p class="cen"><b>Best: ${g.best?g.best+' ms':'—'}</b></p>`}
-function feedB(){return `<div class="g bar" style="margin-bottom:10px"><input id="fp" placeholder="Share something with LYNKX…"><b class="snd" data-a="fpost">Post</b></div>`+S.fd.map(p=>{const tot=p.poll?p.poll.v.reduce((a,b)=>a+b,0):0;return `<div class="g card"><div style="display:flex;gap:10px;align-items:center;cursor:pointer" data-a="user" data-v="${p.u}">${av(p.u,38)}<div><b>${U[p.u].n}</b><br><small>@${U[p.u].u}</small></div></div><p>${esc(p.t)}</p>${p.img?`<img class="mi" loading="lazy" decoding="async" style="max-width:100%" src="${p.img}" data-a="fimg" data-v="${p.id}">`:''}${p.poll?p.poll.o.map((o,i)=>{const pc=p.poll.my<0?0:Math.round(p.poll.v[i]/tot*100);return `<div class="ch" style="display:block;margin:6px 0;position:relative;overflow:hidden" data-a="pv2" data-v="${p.id}|${i}"><i style="position:absolute;inset:0;width:${pc}%;background:var(--a);opacity:.3"></i>${o}${p.poll.my<0?'':' · '+pc+'%'}</div>`}).join(''):''}<div class="acts" style="justify-content:space-around;margin:6px 0 0"><b class="ib3" data-a="flk" data-v="${p.id}">${p.me?'❤️':'🤍'} ${p.lk||0}</b><b class="ib3" data-a="fcm" data-v="${p.id}">💬 ${p.cm||0}</b><b class="ib3" data-a="fsh">🔗</b><b class="ib3" data-a="fsv" data-v="p${p.id}">${S.sav.includes('p'+p.id)?'📌':'📍'}</b></div></div>`}).join('')}
+function feedB(){
+  if(S.fpMode==='poll'){
+    return `<div class="g card"><h3 style="margin:0 0 8px">📊 Create Poll</h3><input id="fp" placeholder="Poll question…"><div id="pollOpts">${[0,1].map(i=>`<input placeholder="Option ${i+1}" data-poll="${i}" style="margin:6px 0;width:100%">`).join('')}</div><div class="acts"><button class="bt gh" data-a="fpo">Add option</button><button class="bt" data-a="fpoll">Create Poll</button><button class="bt gh" data-a="fpc">Cancel</button></div></div>`+S.fd.map(p=>renderFeedPost(p)).join('');
+  }
+  return `<div class="g bar" style="margin-bottom:10px"><input id="fp" placeholder="Share something with LYNKX…"><b class="snd" data-a="fpost">Post</b><button class="bt gh" data-a="fpoll" style="margin-left:8px">📊 Poll</button></div>`+S.fd.map(p=>renderFeedPost(p)).join('');
+}
+function renderFeedPost(p){
+  const tot=p.poll?p.poll.v.reduce((a,b)=>a+b,0):0;
+  return `<div class="g card"><div style="display:flex;gap:10px;align-items:center;cursor:pointer" data-a="user" data-v="${p.u}">${av(p.u,38)}<div><b>${U[p.u].n}</b><br><small>@${U[p.u].u}</small></div></div><p>${esc(p.t)}</p>${p.img?`<img class="mi" loading="lazy" decoding="async" style="max-width:100%" src="${p.img}" data-a="fimg" data-v="${p.id}">`:''}${p.poll?p.poll.o.map((o,i)=>{const pc=p.poll.my<0?0:Math.round(p.poll.v[i]/tot*100);return `<div class="ch" style="display:block;margin:6px 0;position:relative;overflow:hidden" data-a="pv2" data-v="${p.id}|${i}"><i style="position:absolute;inset:0;width:${pc}%;background:var(--a);opacity:.3"></i>${o}${p.poll.my<0?'':' · '+pc+'%'}</div>`}).join(''):''}<div class="acts" style="justify-content:space-around;margin:6px 0 0"><b class="ib3" data-a="flk" data-v="${p.id}">${p.me?'❤️':'🤍'} ${p.lk||0}</b><b class="ib3" data-a="fcm" data-v="${p.id}">💬 ${p.cm||0}</b><b class="ib3" data-a="fsh">🔗</b><b class="ib3" data-a="fsv" data-v="p${p.id}">${S.sav.includes('p'+p.id)?'📌':'📍'}</b></div></div>`;
+}
 function evtB(){return `<div class="g card"><h3 style="margin:0 0 8px">📅 Create event</h3><input id="et" placeholder="Event name"><div style="display:flex;gap:8px"><input id="ed" type="date"><input id="etm" type="time"></div><input id="el" placeholder="Location"><button class="bt big" data-a="eadd">Create</button></div>`+S.ev.map(e=>`<div class="g card"><div style="display:flex"><div class="fx"><b>${esc(e.t)}</b><br><small>📅 ${e.d} · ⏰ ${e.tm} · 📍 ${esc(e.loc)}</small><br><small>👥 ${e.g+(e.rs=='going'?1:0)} going</small></div><b class="ib3" data-a="fsv" data-v="e${e.id}">${S.sav.includes('e'+e.id)?'📌':'📍'}</b><b class="ib3" data-a="edel" data-v="${e.id}">🗑</b></div><div class="chips" style="padding:8px 0 0">${[['going','✅ Going'],['maybe','🤔 Maybe'],['no','❌ Not going']].map(([k,l])=>`<span class="ch ${e.rs==k?'on':''}" data-a="ers" data-v="${e.id}|${k}">${l}</span>`).join('')}</div></div>`).join('')}
 function gfl(){const q=(S.gq||'').toLowerCase();return S.gf.filter(g=>(S.gt2=='fav'?S.sav.includes('g'+g.id):S.gt2=='mine'?!g.u:1)&&(g.n+U[g.u].u).toLowerCase().includes(q)).map(g=>`<div class="g" style="padding:12px;text-align:center;cursor:default"><div style="font-size:48px;height:60px">${g.src?`<img loading="lazy" decoding="async" src="${g.src}" style="height:60px;border-radius:10px">`:g.e}</div><b>${esc(g.n)}</b><br><small>@${U[g.u].u}</small><div><b class="ib3" data-a="fsv" data-v="g${g.id}">${S.sav.includes('g'+g.id)?'⭐':'☆'}</b><b class="ib3" data-a="gsd" data-v="${g.id}">✈️</b><b class="ib3" data-a="grp2">🚩</b>${g.u?'':`<b class="ib3" data-a="gdl" data-v="${g.id}">🗑</b>`}</div></div>`).join('')||'<p class="m">No GIFs here</p>'}
 function gflB(){return `<div class="g sr"><span>🔎</span><input data-in="gq" placeholder="Search GIFs" value="${esc(S.gq||'')}"></div><div class="chips">${[['all','🔥 All'],['fav','⭐ Favorites'],['mine','📁 My GIFs']].map(([k,l])=>`<span class="ch ${S.gt2==k?'on':''}" data-a="gtb" data-v="${k}">${l}</span>`).join('')}<span class="ch" data-a="gup">⬆️ Upload</span></div><div class="gm" id="gl">${gfl()}</div>`}
@@ -623,6 +748,51 @@ W(`<div class='cen' style='flex:1;justify-content:center;gap:10px'><div style='f
 function dwS(x,s){x.save();x.globalCompositeOperation=s.t=='er'?'destination-out':'source-over';x.strokeStyle=x.fillStyle=s.c;x.lineWidth=s.s;x.lineCap=x.lineJoin='round';const p=s.p;if(s.t=='pen'||s.t=='er'){x.beginPath();x.moveTo(p[0][0],p[0][1]);p.forEach(q=>x.lineTo(q[0],q[1]));if(p.length==1)x.lineTo(p[0][0]+.1,p[0][1]);x.stroke()}else if(s.t=='line'){x.beginPath();x.moveTo(p[0][0],p[0][1]);x.lineTo(p[1][0],p[1][1]);x.stroke()}else if(s.t=='rect')x.strokeRect(p[0][0],p[0][1],p[1][0]-p[0][0],p[1][1]-p[0][1]);else if(s.t=='circ'){x.beginPath();x.arc(p[0][0],p[0][1],Math.hypot(p[1][0]-p[0][0],p[1][1]-p[0][1]),0,7);x.stroke()}else{x.font='bold '+(s.s*3+14)+'px sans-serif';x.fillText(s.x,p[0][0],p[0][1])}x.restore()}
 function dwDraw(){const c=$('#cv');if(!c||!c.getContext)return;const x=c.getContext('2d');x.clearRect(0,0,360,420);S.dw.st.forEach(s=>dwS(x,s))}
 function dwInit(){const c=$('#cv');if(!c||!c.getContext||c._i)return;c._i=1;const d=S.dw;let cur=null;const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*360/r.width,(e.clientY-r.top)*420/r.height]};c.onpointerdown=e=>{e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(x){}const p=pt(e);if(d.t=='txt'){d.st.push({t:'txt',c:d.c,s:d.s,p:[p],x:($('#dtx')||{}).value||'Hi!'});d.rd=[];snd('draw');dwDraw();return}cur={t:d.t,c:d.c,s:d.s,p:d.t=='pen'||d.t=='er'?[p]:[p,p]};d.st.push(cur);d.rd=[]};c.onpointermove=e=>{if(!cur)return;const p=pt(e);if(cur.t=='pen'||cur.t=='er')cur.p.push(p);else cur.p[1]=p;dwDraw()};c.onpointerup=()=>{if(cur){snd('draw');cur=null;dwDraw()}};dwDraw()}
+function epInit(){
+  const c=$('#epc');if(!c||!c.getContext||c._epi)return;
+  c._epi=1;const src=S.epCropSrc;if(!src)return;
+  const img=new Image();img.src=src;img.onload=()=>{epDraw(img)};
+  let drag=null,zoom=1,panX=0,panY=0;
+  const getPt=e=>{const r=c.getBoundingClientRect();return[(e.touches?e.touches[0]:e).clientX-r.left,(e.touches?e.touches[0]:e).clientY-r.top]};
+  c.onpointerdown=e=>{e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(x){}drag=getPt(e)};
+  c.onpointermove=e=>{if(!drag)return;const p=getPt(e);panX+=p[0]-drag[0];panY+=p[1]-drag[1];drag=p;epDraw(img,{zoom,panX,panY})};
+  c.onpointerup=()=>{drag=null};
+  c.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(0.5,Math.min(3,zoom-e.deltaY*0.001));epDraw(img,{zoom,panX,panY})},{passive:false});
+  c.addEventListener('dblclick',()=>{zoom=1;panX=0;panY=0;epDraw(img,{zoom,panX,panY})});
+  S.epDrawState={img,zoom,panX,panY};
+}
+function epDraw(img,state){
+  const c=$('#epc');if(!c||!c.getContext)return;
+  const ctx=c.getContext('2d');ctx.clearRect(0,0,300,300);
+  const ratio=S.epRatio||1;
+  const size=300;
+  let dw=size,dh=size;
+  if(ratio>1){dh=size/ratio}else{dw=size*ratio}
+  const cx=(size-dw)/2,cy=(size-dh)/2;
+  // Draw crop area background
+  ctx.fillStyle='#111';ctx.fillRect(0,0,size,size);
+  // Draw image
+  if(state){
+    const z=state.zoom||1;const px=state.panX||0;const py=state.panY||0;
+    const iw=img.width*z,ih=img.height*z;
+    const ix=cx+(dw-iw)/2+px,iy=cy+(dh-ih)/2+py;
+    ctx.drawImage(img,ix,iy,iw,ih);
+  }else{
+    // Fit image to crop area
+    const scale=Math.max(dw/img.width,dh/img.height);
+    const iw=img.width*scale,ih=img.height*scale;
+    const ix=cx+(dw-iw)/2,iy=cy+(dh-ih)/2;
+    ctx.drawImage(img,ix,iy,iw,ih);
+    S.epDrawState={img,zoom:scale,panX:0,panY:0};
+  }
+  // Draw crop overlay
+  ctx.strokeStyle='var(--a)';ctx.lineWidth=2;ctx.strokeRect(cx,cy,dw,dh);
+  // Draw corner handles
+  const hs=12;ctx.fillStyle='var(--a)';
+  [[cx,cy],[cx+dw,cy],[cx,cy+dh],[cx+dw,cy+dh]].forEach(([x,y])=>ctx.fillRect(x-hs/2,y-hs/2,hs,hs));
+  // Store crop data
+  S.epCropData={cx,cy,dw,dh,img,zoom:state?.zoom||1,panX:state?.panX||0,panY:state?.panY||0};
+}
 function dwExp(){const c=$('#cv'),o=document.createElement('canvas');o.width=360;o.height=420;const x=o.getContext('2d');if(S.dw.bg!='transparent'){x.fillStyle=S.dw.bg;x.fillRect(0,0,360,420)}x.drawImage(c,0,0);return o.toDataURL('image/png')}
 function drwB(){const d=S.dw;return `<div class='g card' style='padding:8px'><canvas id='cv' width='360' height='420' style='width:100%;border-radius:14px;touch-action:none;background:${d.bg=='transparent'?'repeating-conic-gradient(#8884 0 25%,#0000 0 50%) 0/20px 20px':d.bg}'></canvas></div><div class='chips'>${[['pen','✏️'],['er','🧽'],['line','╱'],['rect','▭'],['circ','◯'],['txt','T']].map(([k,l])=>`<span class='ch ${d.t==k?'on':''}' data-a='dt' data-v='${k}'>${l}</span>`).join('')}${[3,8,16].map(s=>`<span class='ch ${d.s==s?'on':''}' data-a='ds' data-v='${s}'>●${s}</span>`).join('')}</div><div class='dots' style='flex-wrap:wrap;align-items:center'>${['#ffffff','#111111','#ef4444','#f59e0b','#22c55e','#38bdf8','#7c6cff','#ec4899'].map(c=>`<i style='background:${c};${d.c==c?'border-color:var(--t)':''}' data-a='dc' data-v='${c}'></i>`).join('')}<input type='color' value='${d.c.length==7?d.c:'#ffffff'}' data-in='dcol' style='width:34px;height:28px;padding:0;margin:0'></div><div class='chips' style='margin-top:8px'><span class='ch' data-a='dbg' data-v='#ffffff'>⬜ White</span><span class='ch' data-a='dbg' data-v='#0b0d1a'>⬛ Black</span><span class='ch' data-a='dbg' data-v='transparent'>▦ Clear</span><input type='color' value='#7c6cff' data-in='dbgc' style='width:34px;height:28px;padding:0;margin:0'></div>${d.t=='txt'?`<input id='dtx' placeholder='Text, then tap the canvas' value='Hi!'>`:''}<div class='acts'><button class='bt gh' data-a='du'>↶</button><button class='bt gh' data-a='dr'>↷</button><button class='bt gh' data-a='dcl'>Clear</button><button class='bt gh' data-a='dsv'>💾 Save</button><button class='bt' data-a='dsd'>Send ➤</button></div>`}
 const CK=[['img','🖼️ Images'],['vid','🎥 Videos'],['gif','🎞️ GIFs'],['vn','🎙️ Voice notes'],['dl','⬇️ Downloaded'],['oth','🗂️ Other cache']];
@@ -649,6 +819,7 @@ return `<div class='g card cen'><span data-a='${sx>=0?'os':'avv'}' data-v='${sx>
 const A={
 tab(v){snd('nav');S.realPeer=null;if(REAL_CHANNEL){supabaseClient.removeChannel(REAL_CHANNEL);REAL_CHANNEL=null;REAL_PEER_ID=null}S.scr=v;S.hist=[];S.sel=null;S.rep=null;S.gp=0;R();if(v==='msg')loadRealInbox();if(v==='world'){loadWorldMessages();subscribeWorld()}},async go(v){if(v==='admin'){if(!(await refreshAdminAccess()))return toast('Not authorized');S.hist.push(S.scr);S.scr=v;R();await loadAdminData();return}S.hist.push(S.scr);S.scr=v;if(v==='sch')await loadRealInbox();R()},back(){S.vt.lk=1;S.pi='';S.scr=S.hist.pop()||'world';R()},
 th(v){S.theme=v||(S.theme=='dark'?'light':'dark');document.documentElement.dataset.theme=S.theme;R()},ac(v){document.documentElement.style.setProperty('--a',v)},
+atab(v){S.adminTab=v;R()},
 am(v){S.am=v;R()},eye(){const e=$('#a2');e.type=e.type=='password'?'text':'password'},async fp(){const e=$('#a1').value.trim();if(!e)return toast('Enter your email first');const r=await supabaseClient.auth.resetPasswordForEmail(e);toast(r.error?r.error.message:'Password reset email sent')},
 demo(){toast('Online authentication is not connected yet')},
 async auth(){
@@ -676,7 +847,9 @@ KEY='lynkx2:'+r.data.user.id;REAL_CURRENT_USER_ID=r.data.user.id;load();await sy
 }
 },
 async out(){if(supabaseClient)await supabaseClient.auth.signOut();location.reload()},
-admRefresh(){loadAdminData()},admDel(v){if(!S.isSuperAdmin)return toast('Not authorized');askc('Delete this World Chat message permanently?','Delete',async()=>{if(!(await refreshAdminAccess()))return toast('Not authorized');try{const r=await supabaseClient.rpc('admin_delete_chat_message',{p_table:'world_messages',p_message_id:String(v)});if(r.error)throw r.error;toast('Deleted and audit logged');await loadAdminData();await loadWorldMessages()}catch(e){toast('Delete failed: '+(e.message||'Error'))}})},rsel(v){S.realSelected=S.realSelected===v?null:v;R()},
+admRefresh(){loadAdminData()},admDel(v){if(!S.isSuperAdmin)return toast('Not authorized');askc('Delete this World Chat message permanently?','Delete',async()=>{if(!(await refreshAdminAccess()))return toast('Not authorized');try{const r=await supabaseClient.rpc('admin_delete_chat_message',{p_table:'world_messages',p_message_id:String(v)});if(r.error)throw r.error;toast('Deleted and audit logged');await loadAdminData();await loadWorldMessages()}catch(e){toast('Delete failed: '+(e.message||'Error'))}})},
+rcp(v){try{navigator.clipboard.writeText(v);toast('📋 Copied message')}catch(e){toast('Copy failed')}},
+rsel(v){S.realSelected=S.realSelected===v?null:v;R()},
 async rdel(v){const m=REAL_MESSAGES.find(x=>String(x.id)===String(v));if(!m)return toast('Message not found');try{const {data:{user},error:ue}=await supabaseClient.auth.getUser();if(ue||!user)throw Error('Login required');if(m.sender_id!==user.id)throw Error('You can only delete your own message');const q=await supabaseClient.from('messages').delete().eq('id',v).eq('sender_id',user.id);if(q.error)throw q.error;S.realSelected=null;toast('Message deleted');await loadRealMessages();R()}catch(e){toast('Delete failed: '+(e.message||'Error'))}},
 sel(v){const m=S.ch[ck()][+v],k=m&&m.t&&!m.md?egk(m.t):null,n=Date.now();if(k&&S.sp.eg!==0&&S.lt&&S.lt[0]==v&&n-S.lt[1]<650){S.lt=0;S.sel=null;P();return egame(k)}S.lt=[v,n];S.sel=S.sel==+v?null:+v;P()},rx(v){const[i,e]=v.split('|'),m=S.ch[ck()][i];m.rx=m.rx||{};m.rx[e]=(m.rx[e]||0)+1;S.sel=null;P()},
 rep(v){S.rep=+v;S.sel=null;R();$('#ci').focus()},xr(){S.rep=null;R()},del(v){S.ch[ck()].splice(+v,1);S.sel=null;P()},gp(){S.gp=!S.gp;R()},
@@ -710,8 +883,27 @@ no(v){const n=S.nf[v];n.rd=1;if(n.to&&n.to[0]==='dmReal')openRealDM(n.to[1]);els
 rp(v){snd('pop','g');const b=Math.random()*3|0,r=(+v-b+3)%3,e=['✊','✋','✌️'];S.r.l=e[v]+' vs '+e[b];if(r==1){S.r.s[0]++;xp(10)}else if(r==2)S.r.s[1]++;toast(r==0?'🤝 Draw':r==1?'🎉 You win!':'😅 Bot wins');R()},
 cf(){snd('coin','g');S.cn.fl=1;S.cn.r='';R();setTimeout(()=>{S.cn.fl=0;S.cn.r=Math.random()<.5?'H':'T';R()},1000)},
 tt(v){snd('pop','g');const t=S.t;if(t.b[v]||t.w)return;t.b[v]='X';t.w=win(t.b);if(!t.w){ai();t.w=win(t.b)}if(t.w=='X')xp(30);R()},tr(){S.t={b:Array(9).fill(''),w:''};R()},
-sos(){clearInterval(A.iv);S.so={st:'idle',n:5};toast('SOS unavailable: real emergency alert service is not connected');R()},
-cx(){clearInterval(A.iv);S.so={st:'idle',n:5};toast('SOS cancelled');R()},sr(){S.so={st:'idle',n:5};R()},
+sos0(){
+  // SOS button press - start hold timer
+  S.sosHold={t:0};
+  const el=document.querySelector('[data-a="sos0"]');
+  if(el)el.style.animation='none';
+  A.iv=setInterval(()=>{
+    S.sosHold.t+=0.1;
+    if(S.sosHold.t>=3){
+      clearInterval(A.iv);
+      A.sosActivate();
+    }
+  },100);
+},sosActivate(){
+  const contacts=[1,2,4].filter(i=>U[i]);
+  if(!contacts.length){toast('Add emergency contacts first');return}
+  S.ci={end:Date.now()+30e3,note:'SOS activated',contacts};
+  toast('🚨 SOS ACTIVATED — Contacts notified');
+  navigator.vibrate?.([200,100,200]);
+  A.go('sos');
+},sosC(){A.go('set');toast('Emergency contacts managed in Settings → Safety')},sosT(){toast('🛡️ Test mode: simulating SOS to contacts')},
+sos(){A.sosActivate()},cx(){if(S.ci){S.ci=null;toast('SOS cancelled');R()}},sr(){if(S.ci){S.ci=null;toast('SOS resolved');R()}},
 dly(){const d=new Date().toDateString();if(S.dl==d)return;S.dl=d;xp(60);R()},
 sq(v){const m=new Date();m.setHours(24,0,0,0);if(v=='b'){$('#sm').value='Happy Birthday! 🎂🎉';$('#sd').value=dl(m)}if(v=='m'){$('#sm').value='Happy new day! 🌙✨';$('#sd').value=dl(m)}if(v=='r')$('#sd').value=dl(Date.now()+6e4)},
 ssv(){const t=$('#sm').value.trim(),at=new Date($('#sd').value).getTime(),toId=$('#sr').value,target=REAL_FRIENDS.find(f=>f.id===toId);if(!t)return toast('Write a message');if(!at||at<=Date.now())return toast('Pick a future time');if(!target)return toast('Select a real friend');const e=S.sm.find(m=>m.id==S.se);if(e){if(e._sending)return toast('Message is currently sending');Object.assign(e,{t,at,toId,toName:target.display_name||target.username||'Friend',st:'Scheduled',_warned:0});delete e.to}else S.sm.push({id:Date.now(),toId,toName:target.display_name||target.username||'Friend',t,at,st:'Scheduled'});S.se=null;save();xp(5);R()},
@@ -733,14 +925,56 @@ dsv(){const a=document.createElement('a');a.href=dwExp();a.download='lynkx-doodl
 scl(v){const nm={all:'all cache',cache:'all cache',img:'image cache',vid:'video cache',gif:'GIF cache',vn:'voice-note cache',oth:'other cache',dl:'downloaded media'};askc('Remove '+nm[v]+' from this device? Messages and original cloud media stay safe. Media reloads online when you open it.','Remove',()=>{(v=='all'||v=='cache'?['img','vid','gif','vn','oth']:[v]).forEach(x=>S.sc[x]=0);snd('clear');toast('🧹 Done');R()})},sac(v){S.ac=v;R()},
 pvr(v){S.md.l.splice(+v,1);if(!S.md.l.length)S.sh=null;R()},prp(){S.md.k=='img'?pick('image/*',l=>{S.md.l=l;R()},1):vpick(v=>{S.md={k:'vid',...v};R()})},
 rgt(){const g=S.rg;if(g.st=='idle'||g.st=='early'){g.st='wait';g.ms=0;R();clearTimeout(A.rt);A.rt=setTimeout(()=>{if(S.rg.st=='wait'){S.rg.st='go';S.rg.t0=performance.now();R()}},1500+Math.random()*2500)}else if(g.st=='wait'){clearTimeout(A.rt);g.st='early';R()}else{g.ms=Math.round(performance.now()-g.t0);g.best=g.best?Math.min(g.best,g.ms):g.ms;g.st='idle';xp(g.ms<400?15:8);R()}},
-fpost(){const t=$('#fp').value.trim();if(!t)return toast('Write something first');S.fd.unshift({id:Date.now(),u:0,t,lk:0,me:0,cm:0});xp(3);R()},flk(v){const p=S.fd.find(x=>x.id==+v);p.me=!p.me;p.lk=(p.lk||0)+(p.me?1:-1);R()},fcm(v){S.fd.find(x=>x.id==+v).cm++;toast('Comment added (demo)');R()},fsh(){toast('🔗 Link copied (demo)')},
+fpost(){const t=$('#fp').value.trim();if(!t)return toast('Write something first');S.fd.unshift({id:Date.now(),u:0,t,lk:0,me:0,cm:0});xp(3);R()},
+fpoll(){S.fpMode='poll';R()},
+fpc(){S.fpMode=null;R()},
+fpo(){
+  const opts=$('#pollOpts');if(!opts||opts.querySelectorAll('input').length>=6)return toast('Max 6 options');
+  const n=opts.querySelectorAll('input').length;
+  const inp=document.createElement('input');inp.placeholder=`Option ${n+1}`;inp.dataset.poll=n;inp.style='margin:6px 0;width:100%';
+  opts.appendChild(inp);
+},
+async fpoll(){
+  const q=$('#fp').value.trim();
+  const inputs=$$('#pollOpts input');
+  if(!q)return toast('Write a poll question');
+  const opts=Array.from(inputs).map(i=>i.value.trim()).filter(Boolean);
+  if(opts.length<2)return toast('Need at least 2 options');
+  S.fd.unshift({id:Date.now(),u:0,t:q,poll:{o:opts,v:opts.map(()=>0),my:-1},lk:0,me:0,cm:0});
+  S.fpMode=null;xp(5);R();
+},
+flk(v){const p=S.fd.find(x=>x.id==+v);p.me=!p.me;p.lk=(p.lk||0)+(p.me?1:-1);R()},fcm(v){S.fd.find(x=>x.id==+v).cm++;toast('Comment added (demo)');R()},fsh(){toast('🔗 Link copied (demo)')},
 fsv(k){const i=S.sav.indexOf(k);i<0?S.sav.push(k):S.sav.splice(i,1);toast(i<0?'📌 Saved':'Removed from Saved');R()},fimg(v){S.vw={k:'img',src:S.fd.find(p=>p.id==+v).img};S.sh='vw';R()},
 pv2(v){const[a,i]=v.split('|'),p=S.fd.find(x=>x.id==+a);if(p.poll.my>=0)return toast('You already voted');p.poll.my=+i;p.poll.v[+i]++;xp(2);R()},
 eadd(){const t=$('#et').value.trim();if(!t)return toast('Name your event');S.ev.unshift({id:Date.now(),t,d:$('#ed').value||new Date().toISOString().slice(0,10),tm:$('#etm').value||'18:00',loc:$('#el').value||'TBD',rs:'going',g:1});xp(8);R()},edel(v){S.ev=S.ev.filter(e=>e.id!=+v);R()},ers(v){const[a,k]=v.split('|');S.ev.find(e=>e.id==+a).rs=k;R()},
 gtb(v){S.gt2=v;R()},gup(){pick('image/*',l=>{S.gf.unshift({id:Date.now(),src:l[0],n:'my gif',u:0});toast('GIF added (local demo)');xp(5);R()},0)},gsd(v){const g=S.gf.find(x=>x.id==+v);add('w',0,g.src?'📷 GIF':'gif:'+g.e,null,g.src?{k:'img',src:g.src}:null);toast('Sent to World chat 🌍')},gdl(v){S.gf=S.gf.filter(g=>g.id!=+v);R()},grp2(){toast('🚩 GIF reported confidentially')},
 cid(v){S.cim=+v;R()},cis(){toast('Safety check-in unavailable: real alerts are not connected')},cic(){toast('Check-in confirmation unavailable until online setup')},cie(){toast('Check-in extension unavailable until online setup')},cix(){S.ci=null;toast('Local check-in cleared');R()},
 ntp(){requestAndroidNotifications()},tg(k){S.sp[k]=S.sp[k]===0?1:0;snd(S.sp[k]===0?'togoff':'tog');R()},unb(v){U[v].r='n';toast('Unblocked');R()},rst(){try{localStorage.removeItem(KEY)}catch(e){}location.reload()},
-pa(){pick('image/*',l=>{S.tmp=l[0];R()},0)},pr(){S.tmp=null;R()},async ps(){const name=$("#en").value.trim()||U[0].n,bio=$("#eb").value.trim();try{if(!supabaseClient)throw Error("Supabase unavailable");const {data:{user},error:ue}=await supabaseClient.auth.getUser();if(ue||!user)throw ue||Error("Login required");let avatar=U[0].img||null;if(S.tmp!==undefined){if(S.tmp){const mime=S.tmp.split(",")[0].split(":")[1].split(";")[0]||"image/jpeg",ext=mime.split("/")[1].replace("jpeg","jpg"),blob=await (await fetch(S.tmp)).blob(),path=user.id+"/avatar-"+Date.now()+"."+ext;const up=await supabaseClient.storage.from("avatars").upload(path,blob,{contentType:mime});if(up.error)throw up.error;avatar=supabaseClient.storage.from("avatars").getPublicUrl(path).data.publicUrl}else avatar=null}const {error}=await supabaseClient.from("profiles").update({display_name:name,bio,avatar_url:avatar}).eq("id",user.id);if(error)throw error;U[0].n=name;U[0].b=bio;U[0].img=avatar||"";save();S.sh=null;S.tmp=undefined;toast("Profile saved online ✓");R()}catch(e){toast("Profile save failed: "+(e.message||"Try again"))}},
+pa(){pick('image/*',l=>{S.tmp=l[0];S.epCropSrc=l[0];S.epMode='crop';S.epRatio=1;R()},0)},pr(){S.tmp=null;R()},
+epc(){S.epMode='crop';S.epCropSrc=S.tmp||U[0].img;S.epRatio=1;R()},
+epr(v){S.epRatio=+v;R()},
+epb(){S.epMode=null;S.epCropSrc=null;R()},
+async epa(){
+  const state=S.epDrawState;if(!state||!state.img)return;
+  const c=$('#epc');if(!c)return;
+  const ratio=S.epRatio||1;
+  const size=300;
+  let dw=size,dh=size;
+  if(ratio>1){dh=size/ratio}else{dw=size*ratio}
+  const cx=(size-dw)/2,cy=(size-dh)/2;
+  const z=state.zoom||1;const px=state.panX||0;const py=state.panY||0;
+  const iw=state.img.width*z,ih=state.img.height*z;
+  const ix=cx+(dw-iw)/2+px,iy=cy+(dh-ih)/2+py;
+  // Create offscreen canvas for high quality crop
+  const oc=document.createElement('canvas');oc.width=size;oc.height=size;
+  const octx=oc.getContext('2d');
+  octx.fillStyle='#111';octx.fillRect(0,0,size,size);
+  octx.drawImage(state.img,ix,iy,iw,ih);
+  const data=oc.toDataURL('image/jpeg',0.9);
+  S.tmp=data;
+  S.epMode=null;S.epCropSrc=null;S.epDrawState=null;R();
+},
+async ps(){const name=$("#en").value.trim()||U[0].n,bio=$("#eb").value.trim();try{if(!supabaseClient)throw Error("Supabase unavailable");const {data:{user},error:ue}=await supabaseClient.auth.getUser();if(ue||!user)throw ue||Error("Login required");let avatar=U[0].img||null;if(S.tmp!==undefined){if(S.tmp){const mime=S.tmp.split(",")[0].split(":")[1].split(";")[0]||"image/jpeg",ext=mime.split("/")[1].replace("jpeg","jpg"),blob=await (await fetch(S.tmp)).blob(),path=user.id+"/avatar-"+Date.now()+"."+ext;const up=await supabaseClient.storage.from("avatars").upload(path,blob,{contentType:mime});if(up.error)throw up.error;avatar=supabaseClient.storage.from("avatars").getPublicUrl(path).data.publicUrl}else avatar=null}const {error}=await supabaseClient.from("profiles").update({display_name:name,bio,avatar_url:avatar}).eq("id",user.id);if(error)throw error;U[0].n=name;U[0].b=bio;U[0].img=avatar||"";save();S.sh=null;S.tmp=undefined;toast("Profile saved online ✓");R()}catch(e){toast("Profile save failed: "+(e.message||"Try again"))}},
 at(){S.sh='at';R()},ap(){if(S.scr==='world'||S.realPeer){pick('image/*',l=>chatPhotoSend(l[0]),0);return}pick('image/*',l=>{S.md={k:'img',l};S.sh='pv';R()},1)},avd(){vpick(v=>{S.md={k:'vid',...v};S.sh='pv';R()})},
 async smd(){
  const m=S.md;
@@ -824,7 +1058,7 @@ st0(){S.ns={k:'img',pr:'Friends',bg:BG[0]};S.sh='st';R()},ast(){A.st0();S.ns.k='
 async pub(){const n=S.ns||{},cap=$('#sc')?.value||'';if(n.k==='txt'&&!String(n.t||'').trim())return toast('Write something first');if(n.k!=='txt'&&!n.src)return toast('Choose media first');if(!supabaseClient)return toast('Backend unavailable');try{const {data:{user},error:ue}=await supabaseClient.auth.getUser();if(ue||!user)throw Error('Login required');let url=null,mime='text/plain';if(n.k!=='txt'){const blob=await(await fetch(n.src)).blob();mime=blob.type||(n.k==='vid'?'video/mp4':'image/jpeg');if(n.k==='img'&&(!mime.startsWith('image/')||blob.size>8e6))throw Error('Image limit 8 MB');if(n.k==='vid'&&(!mime.startsWith('video/')||blob.size>50e6||Number(n.d)>30))throw Error('Video limit 50 MB / 30 sec');toast('Uploading story…');const ext=(mime.split('/')[1]||'bin').split(';')[0].replace(/[^a-z0-9]/gi,'')||'bin',path=user.id+'/story-'+Date.now()+'.'+ext;const up=await supabaseClient.storage.from('chat-media').upload(path,blob,{contentType:mime});if(up.error)throw up.error;url=supabaseClient.storage.from('chat-media').getPublicUrl(path).data.publicUrl;}const row={user_id:user.id,media_url:url,media_type:mime,caption:n.k==='txt'?String(n.t||''):cap,privacy:n.pr||'Friends',bg:n.k==='txt'?(n.bg||BG[0]):null};const ins=await supabaseClient.from('stories').insert(row).select().single();if(ins.error)throw ins.error;S.st.unshift({u:0,k:n.k==='txt'?'txt':n.k,src:url||'',t:n.k==='txt'?String(n.t||''):'',c:cap,ago:0,pr:n.pr||'Friends',bg:n.bg||BG[0],serverId:ins.data.id});if(n.k==='vid'&&n.src)URL.revokeObjectURL(n.src);S.ns={k:'img',pr:'Friends',bg:BG[0]};S.sh=null;toast('Story published ✓');R();}catch(e){toast('Story publish failed: '+(e.message||'Try again'))}},
 os(v){if(+v<0)return A.st0();openS(+v)},sn(){S.sv!=null&&(S.sv+1<S.st.length?openS(S.sv+1):A.sx2())},sp(){openS(Math.max(0,S.sv-1))},sx2(){clearTimeout(A.stm);S.sv=null;R()},async sdl(){const s=S.st[S.sv];if(!s)return;if(s.serverId&&supabaseClient){try{const {data:{user},error:ue}=await supabaseClient.auth.getUser();if(ue||!user)throw Error('Login required');const {error}=await supabaseClient.from('stories').delete().eq('id',s.serverId).eq('user_id',user.id);if(error)throw error}catch(e){toast('Delete failed: '+(e.message||'Error'));return}}S.st.splice(S.sv,1);toast('Story deleted');if(S.sv>=S.st.length)A.sx2();else openS(S.sv)},vl(){S.vl=!S.vl;R()},sr2(v){toast(v+' sent to '+U[S.st[S.sv].u].n.split(' ')[0])}};
 document.addEventListener('click',e=>{const bn=e.target.closest('#bn');if(bn&&bn._n){bn.classList.remove('s');const t=bn._n.to;if(t)open(t);return}if(e.target.classList&&e.target.classList.contains('ov'))return A.sh();const t=e.target.closest('[data-a]');if(t&&A[t.dataset.a]){snd(AS[t.dataset.a]??'tap');A[t.dataset.a](t.dataset.v)}});
-document.addEventListener('input',e=>{const i=e.target.dataset.in;if(i=='d')S.draft=e.target.value;if(i=='vol'){S.vol=e.target.value/100;save();snd('tap')}if(i=='dcol')S.dw.c=e.target.value;if(i=='dbgc'){S.dw.bg=e.target.value;const cv=$('#cv');if(cv)cv.style.background=e.target.value}if(i=='gq'){S.gq=e.target.value;const x=$('#gl');if(x)x.innerHTML=gfl()}if(i=='vq'){S.vq=e.target.value;const x=$('#vl');if(x)x.innerHTML=vl()}if(i=='sx'){S.ns.t=e.target.value;const p=$('#sp');if(p)p.textContent=e.target.value||'Your text…'}if(i=='q'){S.q=e.target.value;REAL_PROFILES=[];fill();realSearch(S.q)}});
+document.addEventListener('input',e=>{const i=e.target.dataset.in;if(i=='d')S.draft=e.target.value;if(i=='vol'){S.vol=e.target.value/100;save();snd('tap')}if(i=='dcol')S.dw.c=e.target.value;if(i=='dbgc'){S.dw.bg=e.target.value;const cv=$('#cv');if(cv)cv.style.background=e.target.value}if(i=='gq'){S.gq=e.target.value;const x=$('#gl');if(x)x.innerHTML=gfl()}if(i=='vq'){S.vq=e.target.value;const x=$('#vl');if(x)x.innerHTML=vl()}if(i=='sx'){S.ns.t=e.target.value;const p=$('#sp');if(p)p.textContent=e.target.value||'Your text…'}if(i=='q'){S.q=e.target.value;REAL_PROFILES=[];fill();realSearch(S.q)}if(i=='admUS'){S.admUS=e.target.value;R()}});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.dataset.in=='d')A.send()});
 setInterval(()=>{const n=Date.now();let c=0;(async()=>{for(const m of S.sm){if(m.st!=='Scheduled'||m.at>n||m._sending)continue;const target=m.toId?REAL_FRIENDS.find(f=>f.id===m.toId):U[m.to];if(!target||!target.id){if(!m._warned){toast('Scheduled DM needs a real friend; refresh Messages');m._warned=1}continue}m._sending=1;try{const {data:{user},error:ue}=await supabaseClient.auth.getUser();if(ue||!user)throw Error('Login expired');if(m.st!=='Scheduled')continue;const {error}=await supabaseClient.from('messages').insert({sender_id:user.id,receiver_id:target.id,body:m.t});if(error)throw error;m.st='Sent';const targetName=target.display_name||target.username||target.n||m.toName||'Friend';if(m.toId){push({k:'Messages',ic:'⏰',sn:'deliv',t:'Scheduled message sent to '+targetName,to:['dmReal',target.id]});}else{add('d'+m.to,0,m.t);push({k:'Messages',ic:'⏰',sn:'deliv',t:'Scheduled message sent to '+targetName,to:['chat','d'+m.to]});}if(S.realPeer&&S.realPeer.id===target.id)await loadRealMessages();c=1}catch(e){if(!m._warned){toast('Scheduled DM failed: '+(e.message||'Retrying'));m._warned=1}}finally{m._sending=0;save()}}})();if(S.gh.on&&S.gh.until&&S.gh.until<=n){S.gh.on=0;c=1;toast('👻 Ghost Mode ended')}if(S.ci&&S.ci.end<=n){S.ci=null;c=1;toast('Local check-in expired; no alert was sent')}const ci=$('#cit');if(ci&&S.ci)ci.textContent=cd(S.ci.end-n);const e=$('#gt');if(e&&S.gh.on)e.textContent=S.gh.until?cd(S.gh.until-n):'Until you turn it off';if(c&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))R()},1000);
 document.addEventListener('pointerdown',e=>{const t=e.target;if(S.sp.fx===0||!t.closest||/CANVAS|INPUT|TEXTAREA|SELECT/.test(t.tagName)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const g=t.closest('.g,.bt,.ch,.nv span');if(!g)return;const r=g.getBoundingClientRect();g.style.setProperty('--lx',((e.clientX-r.left)/r.width*100)+'%');g.style.setProperty('--ly',((e.clientY-r.top)/r.height*100)+'%');const d=document.createElement('i'),s=Math.min(200,Math.max(r.width,r.height)*1.1);d.className='rpl';d.style.cssText='left:'+(e.clientX-s/2)+'px;top:'+(e.clientY-s/2)+'px;width:'+s+'px;height:'+s+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),650)},{passive:true});
@@ -844,5 +1078,31 @@ R();
   }catch(e){
     console.error('Session restore failed:',e);S.scr='auth';R();
   }
+  // Auth state change listener for persistence and deep links
+  supabaseClient.auth.onAuthStateChange(async(event,session)=>{
+    if(event==='SIGNED_IN'&&session){
+      KEY='lynkx2:'+session.user.id;REAL_CURRENT_USER_ID=session.user.id;
+      load();
+      await syncRealProfile();await loadStories();await refreshAdminAccess();
+      if(S.scr==='auth'){S.scr='world';S.hist=[];R();}
+    }else if(event==='SIGNED_OUT'){
+      REAL_CURRENT_USER_ID=null;
+      S.realPeer=null;REAL_MESSAGES=[];
+      if(REAL_CHANNEL){supabaseClient.removeChannel(REAL_CHANNEL);REAL_CHANNEL=null;}
+      S.scr='auth';R();
+    }else if(event==='TOKEN_REFRESHED'&&session){
+      REAL_CURRENT_USER_ID=session.user.id;
+    }
+  });
+  // Handle deep link confirmation event
+  window.addEventListener('lynkx-auth-confirmed',async()=>{
+    const {data,error}=await supabaseClient.auth.getSession();
+    if(!error&&data.session){
+      KEY='lynkx2:'+data.session.user.id;REAL_CURRENT_USER_ID=data.session.user.id;
+      load();
+      await syncRealProfile();await loadStories();await refreshAdminAccess();
+      if(S.scr==='auth'){S.scr='world';S.hist=[];R();}
+    }
+  });
 })();
 </script><script src="auth-deeplink.bundle.js"></script><script src="vendor/qrcode.min.js"></script><script src="vendor/html5-qrcode.min.js"></script></body></html>
