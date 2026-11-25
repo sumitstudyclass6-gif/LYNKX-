@@ -121,12 +121,13 @@ const BG=['linear-gradient(135deg,#7c6cff,#ec4899)','linear-gradient(135deg,#0ea
 const S={scr:'loading',am:'in',hist:[],theme:'dark',ck:'w',sel:null,rep:null,gp:0,draft:'',q:'',chip:'Suggested',gt:'my',nfc:'All',pu:1,xp:340,un:{d2:2,d3:1},typ:null,sh:null,pv:0,sv:null,vl:0,hu:0,anim:0,cim:60,sc:{img:84,vid:212,gif:18,vn:9,dl:140,oth:22},ac:'7',pin:{},mu:{},fav:{},fr:'',stt:'🟢 Online',fg:['🎮 Free Fire','♟️ Chess'],dw:{t:'pen',c:'#ffffff',s:8,bg:'#0b0d1a',st:[],rd:[]},gb:{},gx:{},lt:0,cfm:null,gt2:'all',rg:{st:'idle',best:0,ms:0},ci:null,sav:[],fd:[{id:1,u:2,t:'Sunset from the rooftop 🌇 who else is out tonight?',lk:12,me:0,cm:3,img:svg('#f97316','#ec4899','🌇')},{id:2,u:3,t:'Which game tonight? 🎮',poll:{o:['Valorant','Chess','Skribbl'],v:[8,3,5],my:-1}},{id:3,u:1,t:'Lo-fi playlist on repeat 🎧',lk:7,me:0,cm:1}],ev:[{id:1,t:'Rooftop movie night 🎬',d:'2026-12-05',tm:'20:00',loc:'Demo Rooftop',rs:'',g:12},{id:2,t:'Weekend lake trip 🏞️',d:'2026-12-13',tm:'07:30',loc:'Lake Camp (demo)',rs:'going',g:8}],gf:[{id:1,e:'🎉',n:'party time',u:1},{id:2,e:'😂',n:'lol',u:2},{id:3,e:'🔥',n:'fire',u:3},{id:4,e:'👏',n:'clap',u:4},{id:5,e:'🥳',n:'hype',u:8},{id:6,e:'😴',n:'sleepy',u:10}],sm:[{id:1,to:2,t:'Happy birthday Mira! 🎂',at:Date.now()+864e5,st:'Scheduled'}],gh:{on:0,until:0},gd:1,cc:{},cd:{},cdk:'',vt:{pin:'',notes:[],lk:1},pi:'',vq:'',vn:null,mm:[{id:1,t:'Our first trip 🧭',d:'2026-03-14',b:'Lake weekend with the crew.',img:svg('#0ea5e9','#22c55e','🏞️')},{id:2,t:'Joined LYNKX',d:'2026-03-02',b:'Day one — met Aarav in World chat!',img:''}],me:{},sp:{sVid:0,eg:1},dl:'',se:null,epMode:null,epRatio:1,epCropSrc:null,epCropData:null,epDrawState:null,st:[{u:1,k:'txt',t:'Sunset vibes 🌅',bg:BG[2],ago:2,pr:'Friends'},{u:2,k:'img',src:svg('#ec4899','#f59e0b','🌸'),c:'Trip prep! 🧭',ago:5,pr:'Friends'},{u:4,k:'txt',t:'New design drop ✨',bg:BG[0],ago:9,pr:'Everyone'},{u:8,k:'txt',t:'Hi LYNKX 👋',bg:BG[1],ago:14,pr:'Everyone'}],r:{s:[0,0],l:''},cn:{f:0,r:''},t:{b:Array(9).fill(''),w:''},so:{st:'idle',n:5},
 ch:{w:[{u:1,t:'Good evening LYNKX world 🌍✨',tm:'9:12 PM'},{u:2,t:'Anyone up for tic-tac-toe later? 🎮',tm:'9:14 PM'},{u:4,t:'gif:🎉',tm:'9:15 PM'},{u:8,t:'Just joined, this glass UI is unreal 😍',tm:'9:20 PM',rx:{'🔥':3}},{u:3,t:'Welcome Anaya! Check the Groups tab 👥',tm:'9:21 PM',re:3},{u:2,t:'📷 Photo',tm:'9:24 PM',md:{k:'img',src:svg('#ec4899','#f59e0b','🌇')}},{u:4,t:'🎥 Video',tm:'9:26 PM',md:{k:'vid',src:'',th:svg('#38bdf8','#6366f1','🎬'),d:12}}],
 d1:[{u:1,t:'Yo! Free this weekend?',tm:'8:02 PM'},{u:0,t:'Yes! Thinking of a short trip 🧭',tm:'8:05 PM'}],d2:[{u:2,t:'Sent you the sunset photos 🌅',tm:'7:40 PM'},{u:2,t:'📷 Photo',tm:'7:41 PM',md:{k:'img',src:svg('#f97316','#ec4899','🌅')}},{u:2,t:'🎙️ Voice note',tm:'7:42 PM',md:{k:'vn',d:7}},{u:2,t:'👁️ View once',tm:'7:43 PM',md:{k:'img',vo:1,src:svg('#7c6cff','#ec4899','🫣')}}],d3:[{u:3,t:'GG yesterday, rematch? 🎮',tm:'6:10 PM'}],d4:[{u:4,t:'New design drop soon ✨',tm:'5:55 PM'}],g0:[{u:3,t:'Squad night at 10?',tm:'8:30 PM'}],g1:[{u:2,t:'Rooftop walk tonight 🌙',tm:'7:00 PM'}],g4:[{u:1,t:'Weekend plan: lake trip?',tm:'4:20 PM'}]},
-nf:[],isSuperAdmin:false,adminLogs:[],adminWorld:[],realUnread:{}, realLastRead:{}, realLastMessage:{}, realLastMessageTime:{}};
+nf:[],isSuperAdmin:false,adminLogs:[],adminWorld:[],realUnread:{}, realLastRead:{}, realLastMessage:{}, realLastMessageTime:{},
+adminTab:'overview',admUS:'',featureSettings:{},userBans:[],announcements:[],usernameReservations:[]};
 const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],E=['❤️','🔥','😂','👍'],GF=['🎉','😂','🔥','👏','🥳','😴','💜','🚀'],RP=['Haha love that 😂','Same here! 🔥','Let’s do it 🎮','Sounds perfect ✨','Tell me more 👀','On my way! 🚀'];
 async function syncRealProfile(){
   const {data:{user},error:ue}=await supabaseClient.auth.getUser();
   if(ue||!user)throw ue||Error("Login required");
-  const {data,error}=await supabaseClient.from("profiles").select("id,username,display_name,avatar_url,bio").eq("id",user.id).maybeSingle();
+  const {data,error}=await supabaseClient.from("profiles").select("id,username,display_name,avatar_url,bio,is_super_admin").eq("id",user.id).maybeSingle();
   if(error)throw error;
   const meta=user.user_metadata||{},p=data||{};
   U[0].n=p.display_name||meta.display_name||(user.email||"You").split("@")[0];
@@ -140,6 +141,16 @@ async function refreshAdminAccess(){
  S.isSuperAdmin=false;
  if(!supabaseClient)return false;
  try{
+  const {data:{user}}=await supabaseClient.auth.getUser();
+  if(!user)return false;
+  // Check owner UUID directly for security (not just RPC)
+  if(user.id==='6ab72b0f-1db7-418d-9fa5-8fb499849b35'){
+    S.isSuperAdmin=true;
+    // Also update profile with is_super_admin=true if not set
+    await supabaseClient.from('profiles').update({is_super_admin:true}).eq('id',user.id).neq('is_super_admin',true);
+    return true;
+  }
+  // Fallback to RPC check
   const {data,error}=await supabaseClient.rpc('is_super_admin');
   if(error)throw error;
   S.isSuperAdmin=data===true;
@@ -169,7 +180,7 @@ async function loadAdminData(){
 }
 function adminB(){
  if(!S.isSuperAdmin)return '<div class="g card">⛔ Access denied</div>';
- const tabs=[['overview','📊 Overview'],['users','👥 Users'],['world','🌍 World Chat'],['reports','🚩 Reports'],['audit','📋 Audit Logs'],['system','⚙️ System']];
+ const tabs=[['overview','📊 Overview'],['users','👥 Users'],['world','🌍 World Chat'],['reports','🚩 Reports'],['audit','📋 Audit Logs'],['announcements','📢 Announcements'],['features','🎛️ Feature Flags'],['system','⚙️ System']];
  const active=S.adminTab||'overview';
  return '<div class="g card"><small>🛡️ Super Admin Panel</small><button class="bt gh" data-a="admRefresh">↻ Refresh</button>'+
  '<div class="chips" style="margin:8px 0">'+tabs.map(([k,l])=>`<span class="ch ${active==k?'on':''}" data-a="atab" data-v="${k}">${l}</span>`).join('')+'</div>'+
@@ -178,6 +189,8 @@ function adminB(){
  active==='world'?adminWorldChat():
  active==='reports'?adminReports():
  active==='audit'?adminAudit():
+ active==='announcements'?adminAnnouncements():
+ active==='features'?adminFeatures():
  adminSystem())+'</div>';
 }
 function adminOverview(){
@@ -195,21 +208,49 @@ function adminOverview(){
 }
 function adminUsers(){
  return `<div class="g sr" style="margin-bottom:8px"><span>🔎</span><input id="admUserSearch" data-in="admUS" placeholder="Search users by name, username or ID"></div>
- <div id="admUserList">${adminUserList()}</div>`;
+ <div class="g card"><small>User Management</small>
+ <div class="chips">${[['ban','🚫 Ban'],['suspend','⏸️ Suspend'],['restore','✅ Restore']].map(([k,l])=>`<span class="ch" data-a="admUserAction" data-v="${k}">${l}</span>`).join('')}</div>
+ <div id="admUserList">${adminUserList()}</div></div>`;
 }
 function adminUserList(){
   const q=(S.admUS||'').toLowerCase();
   const list=U.filter(u=>u.id&&!u.id.startsWith('#')).filter(u=>!q||u.n.toLowerCase().includes(q)||u.u.toLowerCase().includes(q)||u.id.includes(q));
-  return list.map(u=>`<div class="g row" data-a="admUser" data-v="${esc(u.id)}"><span style="width:40px;height:40px;border-radius:50%;background:${u.img?`url(${u.img}) center/cover`:`linear-gradient(135deg,${u.c})`};display:grid;place-items:center;font-size:18px">${u.img?'':u.e}</span><div class="fx"><b>${esc(u.n)}</b><br><small>@${esc(u.u)} · ${esc(u.id)}</small></div><div style="text-align:right"><span class="tag" style="background:${u.r=='f'?'#22c55e':u.r=='in'?'#f59e0b':u.r=='out'?'#38bdf8':u.r=='blk'?'#ef4444':'#64748b'}">${u.r=='f'?'Friend':u.r=='in'?'Incoming':u.r=='out'?'Sent':u.r=='blk'?'Blocked':'Demo'}</span></div></div>`).join('');
+  return list.map(u=>`<div class="g row" data-a="admUserSelect" data-v="${esc(u.id)}"><span style="width:40px;height:40px;border-radius:50%;background:${u.img?`url(${u.img}) center/cover`:`linear-gradient(135deg,${u.c})`};display:grid;place-items:center;font-size:18px">${u.img?'':u.e}</span><div class="fx"><b>${esc(u.n)}</b><br><small>@${esc(u.u)} · ${esc(u.id)}</small></div><div style="text-align:right"><span class="tag" style="background:${u.r=='f'?'#22c55e':u.r=='in'?'#f59e0b':u.r=='out'?'#38bdf8':u.r=='blk'?'#ef4444':'#64748b'}">${u.r=='f'?'Friend':u.r=='in'?'Incoming':u.r=='out'?'Sent':u.r=='blk'?'Blocked':'Demo'}</span></div></div>`).join('');
 }
 function adminWorldChat(){
  return S.adminWorld.length?S.adminWorld.map(m=>`<div class="g card"><small>${esc(m.profile?.display_name||m.profile?.username||'User')} · ${new Date(m.created_at).toLocaleString()}</small><p>${esc(m.body||'')}</p><button class="bt rd" data-a="admDel" data-v="${m.id}">🗑 Delete</button></div>`).join(''):'<p class="m">No messages loaded</p>';
 }
 function adminReports(){
- return `<p class="m">Reports system requires backend moderation table. <button class="bt gh" data-a="admRefresh">Check after migration</button></p>`;
+ return `<div class="g card"><small>Reports & Moderation</small>
+ <div class="g sr" style="margin-bottom:8px"><span>🔎</span><input id="admReportSearch" data-in="admRS" placeholder="Search reports..."></div>
+ <div id="admReportList">${adminReportList()}</div></div>`;
+}
+function adminReportList(){
+  return '<p class="m">Reports table not yet migrated. Run the Super Admin migration first.</p>';
 }
 function adminAudit(){
  return S.adminLogs.length?S.adminLogs.map(a=>`<div class="g card"><small>${esc(a.action)} · ${esc(a.target_type)} · ${esc(a.target_id)} · ${new Date(a.created_at).toLocaleString()}</small></div>`).join(''):'<p class="m">No audit entries</p>';
+}
+function adminAnnouncements(){
+ return `<div class="g card"><small>📢 Announcements / Broadcast</small>
+ <div class="g card"><h3 style="margin:0 0 8px">Create Announcement</h3>
+ <input id="annTitle" placeholder="Title (required)">
+ <textarea id="annContent" rows="3" placeholder="Message content..."></textarea>
+ <div class="seg"><span class="on" data-a="annTarget" data-v="all">🌍 All Users</span><span data-a="annTarget" data-v="online">🟢 Online Only</span><span data-a="annTarget" data-v="recent">📅 Active 7d</span></div>
+ <button class="bt big" data-a="annCreate">Send Broadcast</button></div>
+ <div class="g card"><small>Recent Announcements</small>
+ ${S.announcements.length?S.announcements.slice().reverse().map(a=>`<div class="g row" style="cursor:default"><div class="fx"><b>${esc(a.title)}</b><br><small>${esc(a.content.slice(0,80))}...</small><br><small>Target: ${a.target} · ${new Date(a.created_at).toLocaleString()} ${a.sent_at?'· Sent: '+new Date(a.sent_at).toLocaleString():'· Pending'}</small></div><button class="bt rd" data-a="annDelete" data-v="${a.id}">🗑</button></div>`).join(''):'<p class="m">No announcements sent yet</p>'}</div>`;
+}
+function adminFeatures(){
+ const features=['voice_rooms','friends_map','trips','safety_center','hidden_features','world_chat','stories','groups','feed','draw_studio'];
+ const userId=S.admSelectedUser||'';
+ return `<div class="g card"><small>🎛️ Feature Flags</small>
+ ${userId?`<div class="g card"><small>User: ${U.find(u=>u.id===userId)?.n||userId}</small>
+ ${features.map(f=>`<div class="row2" data-a="featToggle" data-v="${userId}|${f}"><span>${f.replace(/_/g,' ').replace(/\b\w/g,l=>l.toUpperCase())}</span><i class="sw ${S.featureSettings[userId]?.[f]===false?'':'on'}"></i></div>`).join('')}</div>`:
+ `<div class="g card"><small>Global Defaults</small>
+ ${features.map(f=>`<div class="row2" data-a="featGlobalToggle" data-v="${f}"><span>${f.replace(/_/g,' ').replace(/\b\w/g,l=>l.toUpperCase())}</span><i class="sw ${S.featureSettings.global?.[f]===false?'':'on'}"></i></div>`).join('')}</div>`}
+ ${!userId?`<div class="g card"><small>User-Specific Overrides</small>
+ ${REAL_FRIENDS.map(u=>`<div class="row2" data-a="featUserSelect" data-v="${u.id}"><span>${u.e} ${u.display_name||u.username}</span><span>Manage</span></div>`).join('')}</div>`:'<button class="bt gh" data-a="featUserBack">← Back to Global</button>'}</div>`;
 }
 function adminSystem(){
  return `<div class="g card"><small>Supabase Config</small>
@@ -224,7 +265,7 @@ function adminSystem(){
  </div>`;
 }
 const av=(i,s=44)=>{const u=U[i];return `<div class="av" style="width:${s}px;height:${s}px;font-size:${s*.5}px;background:${u.img?`url(${u.img}) center/cover`:`linear-gradient(135deg,${u.c})`}${i==0&&S.fr?`;box-shadow:0 0 0 3px ${S.fr}`:''}">${u.img?'':u.e}${u.on&&!u.hid&&!(i==0&&S.gh.on)?'<i class="dot"></i>':''}</div>`};
-const unr=()=>S.nf.filter(n=>!n.rd).length,TABS=['world','disc','grp','msg','me'];
+const unr=()=>S.nf.filter(n=>!n.rd).length,TABS=['world','disc','grp','msg','me'],FEATURE_TABS=['vrm','map','trp','sft'];
 const isCh=()=>S.scr=='chat'||S.scr=='world';
 function ck(){return S.scr=='world'?'w':S.ck}
 function toast(t){const e=$('#ts');e.textContent=t;e.classList.add('s');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('s'),2000)}
@@ -267,7 +308,7 @@ async function cloudXP(loadCloud=false){
  }catch(e){console.warn('LYNKX XP cloud sync:',e.message)}
 }
 function xp(n){const l0=S.xp/200|0;S.xp+=n;save();cloudXP();snd((S.xp/200|0)>l0?'lvl':'xp');toast('+'+n+' XP ⚡');if(!S.hu&&S.xp>=500){S.hu=1;S.anim=1;snd('unlock');push({k:'Games',ic:'🔓',sn:'none',t:'Hidden Features unlocked! Open Profile → Hidden Features',to:['hid']})}}
-function hdr(){const tab=TABS.includes(S.scr),k=ck();const ct=S.scr=='chat'?(S.realPeer?(S.realPeer.display_name||S.realPeer.username):(k[0]=='d'?U[+k.slice(1)].n:G[+k.slice(1)].n)):'';const Ti={world:'🌍 World',disc:'🔎 Discover',grp:'👥 Groups',msg:'💬 Messages',me:'👤 Profile',nf:'🔔 Notifications',play:'🎮 Play',rps:'✊ Rock Paper Scissors',coin:'🪙 Coin Toss',ttt:'❌ Tic-Tac-Toe',sos:'🚨 SOS',hid:'🔓 Hidden Features',sch:'⏰ Time Message',gh:'👻 Ghost Mode',cc:'🎨 Chat Customizer',vlt:'🔐 Secret Vault',tl:'🗓️ Memory Timeline',set:'⚙️ Settings',user:'Profile',rxg:'⚡ Reaction Game',feed:'📰 Community',evt:'📅 Events',gfl:'🎞️ GIF Library',sav:'📌 Saved',cin:'⏱️ Check-in',drw:'🎨 Draw Studio',sto:'💾 Storage & Media',admin:'🛡️ Super Admin',chat:ct}[S.scr];
+function hdr(){const tab=TABS.includes(S.scr),k=ck();const ct=S.scr=='chat'?(S.realPeer?(S.realPeer.display_name||S.realPeer.username):(k[0]=='d'?U[+k.slice(1)].n:G[+k.slice(1)].n)):'';const Ti={world:'🌍 World',disc:'🔎 Discover',grp:'👥 Groups',msg:'💬 Messages',me:'👤 Profile',nf:'🔔 Notifications',play:'🎮 Play',rps:'✊ Rock Paper Scissors',coin:'🪙 Coin Toss',ttt:'❌ Tic-Tac-Toe',sos:'🚨 SOS',hid:'🔓 Hidden Features',sch:'⏰ Time Message',gh:'👻 Ghost Mode',cc:'🎨 Chat Customizer',vlt:'🔐 Secret Vault',tl:'🗓️ Memory Timeline',set:'⚙️ Settings',user:'Profile',rxg:'⚡ Reaction Game',feed:'📰 Community',evt:'📅 Events',gfl:'🎞️ GIF Library',sav:'📌 Saved',cin:'⏱️ Check-in',drw:'🎨 Draw Studio',sto:'💾 Storage & Media',admin:'🛡️ Super Admin',chat:ct,vrm:'🎙️ Voice Rooms',vrmRoom:'🎙️ Voice Room',map:'🗺️ Friends Map',trp:'🧭 Trips',trpDetail:'🧭 Trip Details',sft:'🛡️ Safety Center'}[S.scr];
 return `<div class="hd">${tab?'':'<b class="ib2 g" data-a="back">‹</b>'}<div class="fx"><h1>${Ti}</h1>${S.scr=='world'?'<small>Online count unavailable</small>':''}</div>${tab?`<b class="ib2 g" data-a="th">${S.theme=='dark'?'☀️':'🌙'}</b>`:''}${S.scr=='chat'?'<b class="ib2 g" data-a="cm">⋮</b>':''}<b class="ib2 g" data-a="go" data-v="nf">🔔${unr()?`<em>${unr()}</em>`:''}</b></div>`}
 function nav(){const t=[['world','🌍','World'],['disc','🔎','Discover'],['grp','👥','Groups'],['msg','💬','Chats'],['me','👤','Me']],un=Object.values(S.un).reduce((a,b)=>a+b,0);const ix=t.findIndex(x=>x[0]==S.scr),pv=S.nvp==null?ix:S.nvp;S.nvp=ix;return `<div class="nv g" style="--i:${ix};--p:${pv}"><i class="ind"></i>${t.map(([k,i,l])=>`<span class="${S.scr==k?'on':''}" data-a="tab" data-v="${k}"><i>${i}</i><small>${l}</small>${k=='msg'&&un?`<em>${un}</em>`:''}</span>`).join('')}</div>`}
 function btn(i){const r=U[i].r;return r=='n'?`<button class="bt" data-a="fr" data-v="${i}">＋ Add</button>`:r=='out'?`<button class="bt gh" data-a="fr" data-v="${i}">Requested ✓</button>`:r=='in'?`<span><button class="bt" data-a="acc" data-v="${i}">Accept</button> <button class="bt gh" data-a="rej" data-v="${i}">✕</button></span>`:r=='f'?`<button class="bt gh" data-a="dm" data-v="${i}">💬</button>`:''}
@@ -625,7 +666,7 @@ function grpB(){
 }function meB(){const lv=1+(S.xp/200|0),p=S.xp%200/2;return `<div class="g card cen"><span data-a="sh" data-v="ep" style="cursor:pointer">${av(0,84)}</span><small>Tap photo to change</small><h2>${U[0].n}</h2><p class="m">@${U[0].u} · ${U[0].id} <span data-a="cp" data-v="${U[0].id}" style="cursor:pointer">📋</span></p><span class="ch on">${S.stt}</span><p>${U[0].b}</p><p class="m">Joined Nov 2026 · ${U.filter((u,i)=>i&&u.r=='f').length} friends</p><div style="width:100%;text-align:left"><small>Level ${lv} · ${S.xp} XP</small><div class="xp"><i style="width:${p}%"></i></div></div></div>
 ${idnB()}<div class="g card"><div class="seg"><span class="${S.theme=='dark'?'on':''}" data-a="th" data-v="dark">🌙 Dark</span><span class="${S.theme=='light'?'on':''}" data-a="th" data-v="light">☀️ Light</span></div><small>Accent</small><div class="dots">${['#7c6cff','#ec4899','#22c55e','#f59e0b'].map(c=>`<i style="background:${c}" data-a="ac" data-v="${c}"></i>`).join('')}</div></div>
 <div class="g card"><div class="row2" data-a="go" data-v="hid"><span>🔓 Hidden Features</span><span>${S.hu?'Unlocked':'🔒 '+S.xp+'/500 XP'} ›</span></div><div class="row2" data-a="go" data-v="set"><span>⚙️ Settings & Safety</span><span>›</span></div><div class="row2" data-a="sh" data-v="ep"><span>🖼️ Edit profile & photo</span><span>›</span></div><div class="row2" data-a="st0"><span>🌟 Add story</span><span>›</span></div><div class="row2" data-a="go" data-v="nf"><span>🔔 Notifications</span><span>${unr()||''} ›</span></div><div class="row2" data-a="go" data-v="play"><span>🎮 Play</span><span>›</span></div><div class="row2" data-a="go" data-v="sos"><span>🚨 Emergency SOS</span><span>›</span></div><div class="row2" data-a="out"><span>↪ Logout</span></div></div>
-<div class="g card"><small>More from LYNKX</small>${['⏱️ Check-in Timer','🎨 Draw Studio','📰 Feed','🎙️ Voice Rooms','🗺️ Friends Map','🧭 Trips','📅 Events','🎞️ GIF Library','📌 Saved','🛡️ Safety Center','⚙️ Full Settings'].filter(x=>!/Safety|Full Settings/.test(x)).map(x=>{const k={Feed:'feed',Events:'evt','GIF Library':'gfl',Saved:'sav','Check-in Timer':'cin','Draw Studio':'drw'}[x.replace(/^\S+\s/,'')];return k?`<div class="row2" data-a="go" data-v="${k}"><span>${x}</span><span>›</span></div>`:`<div class="row2 dis">${x}<span>Soon</span></div>`}).join('')}</div>`}
+<div class="g card"><small>More from LYNKX</small>${['⏱️ Check-in Timer','🎨 Draw Studio','📰 Feed','🎙️ Voice Rooms','🗺️ Friends Map','🧭 Trips','📅 Events','🎞️ GIF Library','📌 Saved','🛡️ Safety Center','⚙️ Full Settings'].map(x=>{const k={Feed:'feed',Events:'evt','GIF Library':'gfl',Saved:'sav','Check-in Timer':'cin','Draw Studio':'drw','Voice Rooms':'vrm','Friends Map':'map','Trips':'trp','Safety Center':'sft'}[x.replace(/^\S+\s/,'')];return `<div class="row2" data-a="go" data-v="${k}"><span>${x}</span><span>›</span></div>`}).join('')}</div>`}
 function userB_old(){const i=S.pu,u=U[i];return `<div class="g card cen">${av(i,86)}<h2>${u.n}</h2><p class="m">@${u.u} · ${u.id}</p><p>${u.b}</p><p class="m">${u.on?'🟢 Online':'⚪ Last seen 2h ago'} · Joined Mar 2026 · ${6+i*7} friends · ${i%4+1} mutual</p><div class="acts">${btn(i)}</div></div><div class="g card"><div class="row2" data-a="cp" data-v="${u.id}">📋 Copy ID ${u.id}</div><div class="row2" data-a="blk" data-v="${i}">🚫 Block user</div><div class="row2" data-a="rpt" data-v="${i}">🚩 Report (confidential)</div></div>`}
 function nfB(){const cs=['All','Friends','Messages','Groups','Games','Safety'],l=S.nf.filter(n=>S.nfc=='All'||n.k==S.nfc);return `<div style="display:flex;gap:8px;margin-bottom:8px"><button class="bt gh fx" data-a="mr">✓ Mark all read</button><button class="bt gh fx" data-a="cl">🗑 Clear all</button></div><div class="chips">${cs.map(c=>`<span class="ch ${S.nfc==c?'on':''}" data-a="nc" data-v="${c}">${c}</span>`).join('')}</div>`+(l.length?l.map(n=>`<div class="g nfi ${n.rd?'':'un'}" data-a="no" data-v="${S.nf.indexOf(n)}"><div class="ic">${n.ic}</div><div class="fx"><b style="font-weight:${n.rd?500:700}">${esc(n.t)}</b><br><small>${n.k} · ${n.tm}</small></div></div>`).join(''):'<p class="m" style="text-align:center;padding:40px">🔕 All caught up!</p>')}
 function playB(){return `<div class="gm">${[['✊','Rock Paper Scissors','rps'],['🪙','Coin Toss','coin'],['❌','Tic-Tac-Toe','ttt'],['⚡','Reaction Game','rxg']].map(([e,n,k])=>`<div class="g" ${k?`data-a="go" data-v="${k}"`:'style="opacity:.4"'}><span>${e}</span><b>${n}</b></div>`).join('')}</div><p class="m" style="text-align:center;margin-top:16px">Win games to earn XP ⚡</p>`}
@@ -668,13 +709,13 @@ function realUserB(){
   '<button class="bt gh" data-a="back">Back</button></div>'+
  '</div>';
 }
-function body(){return{world:chatB,chat:chatB,realuser:realUserB,disc:discB,grp:grpB,msg:msgB,me:meB,user:userB,nf:nfB,play:playB,rps:rpsB,coin:coinB,ttt:tttB,sos:sosB,hid:hidB,sch:schB,gh:ghB,cc:ccB,vlt:vltB,tl:tlB,set:setB,rxg:rxgB,feed:feedB,evt:evtB,gfl:gflB,sav:savB,cin:cinB,drw:drwB,sto:stoB,admin:adminB}[S.scr]()}
+function body(){return{world:chatB,chat:chatB,realuser:realUserB,disc:discB,grp:grpB,msg:msgB,me:meB,user:userB,nf:nfB,play:playB,rps:rpsB,coin:coinB,ttt:tttB,sos:sosB,hid:hidB,sch:schB,gh:ghB,cc:ccB,vlt:vltB,tl:tlB,set:setB,rxg:rxgB,feed:feedB,evt:evtB,gfl:gflB,sav:savB,cin:cinB,drw:drwB,sto:stoB,admin:adminB,vrm:vrmB,vrmRoom:vrmRoomB,map:mapB,trp:trpB,trpDetail:trpDetailB,sft:sftB}[S.scr]()}
 function R(){const a=$('#app');if(S.scr=='loading'){a.innerHTML='<div class="au"><div class="logo g">🔗</div><h1 class="lg">LYNKX</h1><p class="m">Restoring session...</p></div>';return}if(S.scr=='auth'){a.innerHTML=authH();return}const ch=isCh();a.innerHTML=hdr()+`<div class="mn ${ch?'ch '+ccc():''}${S.scr!=S.ls?' ent':''}" id="mn" style="${ch?ccs():''}">${body()}</div>`+(ch?ibH():'')+(TABS.includes(S.scr)?nav():'')+sheetH();const m=$('#mn');if(ch)m.scrollTop=m.scrollHeight;if(S.scr=='drw')dwInit();if(S.sh=='ep'&&S.epMode==='crop')setTimeout(epInit,0);S.ls=S.scr;document.documentElement.dataset.lite=S.sp.fx===0?'1':'';save()}
 function P(){const m=$('#mn');if(m&&isCh()){m.innerHTML=body();m.scrollTop=m.scrollHeight}else R()}
 function add(k,u,t,re=null,md){(S.ch[k]=S.ch[k]||[]).push({u,t,tm:T(),rx:{},re,md,fr:Date.now()})}
 function win(b){for(const l of L)if(b[l[0]]&&b[l[0]]==b[l[1]]&&b[l[1]]==b[l[2]])return b[l[0]];return b.every(x=>x)?'D':''}
 function ai(){const b=S.t.b,f=p=>{for(const l of L){const c=l.map(i=>b[i]);if(c.filter(x=>x==p).length==2&&c.includes(''))return l[c.indexOf('')]}return-1};let m=f('O');if(m<0)m=f('X');if(m<0&&!b[4])m=4;if(m<0){const e=b.map((x,i)=>x?-1:i).filter(i=>i>=0);m=e[Math.random()*e.length|0]}b[m]='O'}
-function open(t){const[s,v]=t;if(s=='chat'){S.ck=v;S.un[v]=0}if(s=='user')S.pu=+v;if(s!='chat'||true){S.hist.push(S.scr=='world'||TABS.includes(S.scr)||true?S.scr:'world');S.scr=s}R()}
+function open(t){const[s,v]=t;if(s=='chat'){S.ck=v;S.un[v]=0}if(s=='user')S.pu=+v;const isMain=TABS.includes(S.scr)||FEATURE_TABS.includes(S.scr)||S.scr=='world';if(s!='chat'||true){S.hist.push(isMain?S.scr:'world');S.scr=s}R()}
 function pick(acc,cb,multi){const i=document.createElement('input');i.type='file';i.accept=acc;i.style.cssText='position:fixed;left:-999px;opacity:0';document.body.appendChild(i);i.multiple=!!multi;i.onchange=()=>{const fs=[...i.files];if(!fs.length)return;const ok=fs.filter(f=>f.type.startsWith('image/')&&f.size<8e6);if(ok.length<fs.length)toast('⚠️ Images only, up to 8 MB');if(!ok.length)return;Promise.all(ok.slice(0,6).map(f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(f)}))).then(cb)};i.click()}
 function vpick(cb){const i=document.createElement('input');i.type='file';i.accept='video/*';i.style.cssText='position:fixed;left:-999px;opacity:0';document.body.appendChild(i);i.onchange=()=>{const f=i.files[0];if(!f)return;if(!f.type.startsWith('video/')||f.size>50e6)return toast('⚠️ Video only, max 50 MB');const u=URL.createObjectURL(f),v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>v.duration>30?toast('⚠️ '+Math.round(v.duration)+'s video — max is 30s'):cb({src:u,d:Math.max(1,Math.ceil(v.duration))});v.onerror=()=>toast('Unsupported video');v.src=u};i.click()}
 function upl(done){toast('Media upload unavailable: online storage is not connected')}
@@ -818,7 +859,11 @@ function idnB(){const fc=U.filter((u,i)=>i&&u.r=='f').length,bd=[['🌱','Newcom
 function userB(){const i=S.pu,u=U[i];if(u.r=='blk')return `<div class='g card cen'>${av(i,86)}<h2>${u.n}</h2><p class='m'>You blocked this user. They cannot message you.</p><button class='bt big' data-a='unb' data-v='${i}'>Unblock</button></div>`;const sx=S.st.findIndex(s=>s.u==i),fr=u.r=='f',mf=U.map((x,j)=>j).filter(j=>j&&j!=i&&U[j].r=='f'&&(i+j)%3),dm=fr||!u.dmf;
 return `<div class='g card cen'><span data-a='${sx>=0?'os':'avv'}' data-v='${sx>=0?sx:i}' style='cursor:pointer'><span class='rg2 ${sx>=0&&!S.st[sx].seen?'':'sn'}'><div>${av(i,86)}</div></span></span><h2>${u.n}</h2><p class='m'>@${u.u} · ${u.id} <span data-a='cp' data-v='${u.id}' style='cursor:pointer'>📋</span></p><span class='ch on'>${u.hid?'⚪ Status hidden':u.on?(i%3?'🟢 Online':'🎮 Gaming'):'⚪ Last seen 2h ago'}</span><p>${esc(u.b)}</p><p class='m'>Joined Mar 2026 · ${6+i*7} friends · ${mf.length} mutual · Lv ${1+i%6}${sx>=0?' · 🌟 Active story':''}</p><div class='acts'>${btn(i)}${fr?'':dm?`<button class='bt gh' data-a='dm' data-v='${i}'>💬 Message</button>`:`<button class='bt gh' style='opacity:.5' data-a='dmx'>🔒 Friends only</button>`}</div></div><div class='g card'><small>Favorite games</small><div class='chips'>${[FG[(i*3)%8],FG[(i*5+1)%8],FG[(i+4)%8]].filter((x,j,a)=>a.indexOf(x)==j).map(x=>`<span class='ch'>${x}</span>`).join('')}</div><small>Mutual friends</small>${u.hf?`<p class='m'>🔒 Friend list is private</p>`:`<div class='chips' style='gap:10px'>${mf.slice(0,5).map(j=>`<span data-a='user' data-v='${j}'>${av(j,40)}</span>`).join('')||'<span class="m">None yet</span>'}</div>`}</div><div class='g card'>${fr?`<div class='row2' data-a='fav' data-v='${i}'><span>⭐ Favorite friend</span><i class='sw ${S.fav[i]?'on':''}'></i></div><div class='row2' data-a='mf' data-v='${i}'><span>🔕 Mute friend</span><i class='sw ${S.mu['d'+i]?'on':''}'></i></div><div class='row2' data-a='rmf' data-v='${i}'><span style='color:#f87171'>💔 Remove friend</span></div>`:''}<div class='row2' data-a='cp' data-v='${u.id}'><span>📋 Copy ID ${u.id}</span></div><div class='row2' data-a='blk' data-v='${i}'><span>🚫 Block user</span></div><div class='row2' data-a='rpt' data-v='${i}'><span>🚩 Report (confidential)</span></div></div>`}
 const A={
-tab(v){snd('nav');S.realPeer=null;if(REAL_CHANNEL){supabaseClient.removeChannel(REAL_CHANNEL);REAL_CHANNEL=null;REAL_PEER_ID=null}if(WORLD_CHANNEL){supabaseClient.removeChannel(WORLD_CHANNEL);WORLD_CHANNEL=null}S.scr=v;S.hist=[];S.sel=null;S.rep=null;S.gp=0;R();if(v==='msg')loadRealInbox();if(v==='world'){loadWorldMessages();subscribeWorld()}},async go(v){if(v==='admin'){if(!(await refreshAdminAccess()))return toast('Not authorized');S.hist.push(S.scr);S.scr=v;R();await loadAdminData();return}S.hist.push(S.scr);S.scr=v;if(v==='sch')await loadRealInbox();R()},back(){S.vt.lk=1;S.pi='';S.scr=S.hist.pop()||'world';R()},
+tab(v){snd('nav');S.realPeer=null;if(REAL_CHANNEL){supabaseClient.removeChannel(REAL_CHANNEL);REAL_CHANNEL=null;REAL_PEER_ID=null}if(WORLD_CHANNEL){supabaseClient.removeChannel(WORLD_CHANNEL);WORLD_CHANNEL=null}S.scr=v;S.hist=[];S.sel=null;S.rep=null;S.gp=0;R();if(v==='msg')loadRealInbox();if(v==='world'){loadWorldMessages();subscribeWorld()}},async go(v){if(v==='admin'){if(!(await refreshAdminAccess()))return toast('Not authorized');S.hist.push(S.scr);S.scr=v;R();await loadAdminData();return}
+if(v==='vrm'){await loadVoiceRooms();}
+if(v==='map'){loadFriendLocations();}
+if(v==='trp'){await loadTrips();}
+S.hist.push(S.scr);S.scr=v;if(v==='sch')await loadRealInbox();R()},back(){S.vt.lk=1;S.pi='';S.scr=S.hist.pop()||'world';R()},
 th(v){S.theme=v||(S.theme=='dark'?'light':'dark');document.documentElement.dataset.theme=S.theme;R()},ac(v){document.documentElement.style.setProperty('--a',v)},
 atab(v){S.adminTab=v;R()},
 am(v){S.am=v;R()},eye(){const e=$('#a2');e.type=e.type=='password'?'text':'password'},async fp(){const e=$('#a1').value.trim();if(!e)return toast('Enter your email first');const r=await supabaseClient.auth.resetPasswordForEmail(e);toast(r.error?r.error.message:'Password reset email sent')},
@@ -832,7 +877,13 @@ if(S.am=='up'){
 const name=$('#a3').value.trim(),user=$('#a5').value.trim().replace(/^@+/,'').toLowerCase();
 if(!name)return er.textContent='Enter display name';
 if(!/^[a-z0-9_]{3,20}$/.test(user))return er.textContent='Username: 3-20 letters, numbers or underscore';
+// Check if username is reserved (case-insensitive)
+if(user==='satyaprakash')return er.textContent='This username is reserved';
+// Check if username already exists (case-insensitive)
 try{
+const {data:existing}=await supabaseClient.from('profiles').select('id').ilike('username',user).limit(1);
+if(existing&&existing.length>0)return er.textContent='Username already taken';
+}catch(e){console.warn('Username check failed:',e)}
 er.textContent='Creating account...';
 const r=await supabaseClient.auth.signUp({email,password:p,options:{data:{display_name:name,username:user},emailRedirectTo:'lynkx://auth-callback'}});
 if(r.error)return er.textContent=r.error.message;
@@ -1057,7 +1108,410 @@ async vsd(){
 vw(v){const md=S.ch[ck()][v].md;if(md.vo){if(md.seen)return toast('Already viewed. View once media cannot be reopened.');md.seen=1;snd('view')}S.vw=md;S.sh='vw';R()},vp(v){const k=ck()+v;clearTimeout(A.pt);if(S.pl==k)S.pl=null;else{S.pl=k;A.pt=setTimeout(()=>{S.pl=null;P()},S.ch[ck()][v].md.d*1000)}P()},
 st0(){S.ns={k:'img',pr:'Friends',bg:BG[0]};S.sh='st';R()},ast(){A.st0();S.ns.k='txt';R()},nk(v){S.ns.k=v;S.ns.src=0;R()},np(){S.ns.k=='vid'?vpick(v=>{S.ns.src=v.src;S.ns.d=v.d;R()}):pick('image/*',l=>{S.ns.src=l[0];R()},0)},nb(v){S.ns.bg=BG[v];R()},npr(v){S.ns.pr=v;R()},
 async pub(){const n=S.ns||{},cap=$('#sc')?.value||'';if(n.k==='txt'&&!String(n.t||'').trim())return toast('Write something first');if(n.k!=='txt'&&!n.src)return toast('Choose media first');if(!supabaseClient)return toast('Backend unavailable');try{const {data:{user},error:ue}=await supabaseClient.auth.getUser();if(ue||!user)throw Error('Login required');let url=null,mime='text/plain';if(n.k!=='txt'){const blob=await(await fetch(n.src)).blob();mime=blob.type||(n.k==='vid'?'video/mp4':'image/jpeg');if(n.k==='img'&&(!mime.startsWith('image/')||blob.size>8e6))throw Error('Image limit 8 MB');if(n.k==='vid'&&(!mime.startsWith('video/')||blob.size>50e6||Number(n.d)>30))throw Error('Video limit 50 MB / 30 sec');toast('Uploading story…');const ext=(mime.split('/')[1]||'bin').split(';')[0].replace(/[^a-z0-9]/gi,'')||'bin',path=user.id+'/story-'+Date.now()+'.'+ext;const up=await supabaseClient.storage.from('chat-media').upload(path,blob,{contentType:mime});if(up.error)throw up.error;url=supabaseClient.storage.from('chat-media').getPublicUrl(path).data.publicUrl;}const row={user_id:user.id,media_url:url,media_type:mime,caption:n.k==='txt'?String(n.t||''):cap,privacy:n.pr||'Friends',bg:n.k==='txt'?(n.bg||BG[0]):null};const ins=await supabaseClient.from('stories').insert(row).select().single();if(ins.error)throw ins.error;S.st.unshift({u:0,k:n.k==='txt'?'txt':n.k,src:url||'',t:n.k==='txt'?String(n.t||''):'',c:cap,ago:0,pr:n.pr||'Friends',bg:n.bg||BG[0],serverId:ins.data.id});if(n.k==='vid'&&n.src)URL.revokeObjectURL(n.src);S.ns={k:'img',pr:'Friends',bg:BG[0]};S.sh=null;toast('Story published ✓');R();}catch(e){toast('Story publish failed: '+(e.message||'Try again'))}},
-os(v){if(+v<0)return A.st0();openS(+v)},sn(){S.sv!=null&&(S.sv+1<S.st.length?openS(S.sv+1):A.sx2())},sp(){openS(Math.max(0,S.sv-1))},sx2(){clearTimeout(A.stm);S.sv=null;R()},async sdl(){const s=S.st[S.sv];if(!s)return;if(s.serverId&&supabaseClient){try{const {data:{user},error:ue}=await supabaseClient.auth.getUser();if(ue||!user)throw Error('Login required');const {error}=await supabaseClient.from('stories').delete().eq('id',s.serverId).eq('user_id',user.id);if(error)throw error}catch(e){toast('Delete failed: '+(e.message||'Error'));return}}S.st.splice(S.sv,1);toast('Story deleted');if(S.sv>=S.st.length)A.sx2();else openS(S.sv)},vl(){S.vl=!S.vl;R()},sr2(v){toast(v+' sent to '+U[S.st[S.sv].u].n.split(' ')[0])}};
+os(v){if(+v<0)return A.st0();openS(+v)},sn(){S.sv!=null&&(S.sv+1<S.st.length?openS(S.sv+1):A.sx2())},sp(){openS(Math.max(0,S.sv-1))},sx2(){clearTimeout(A.stm);S.sv=null;R()},async sdl(){const s=S.st[S.sv];if(!s)return;if(s.serverId&&supabaseClient){try{const {data:{user},error:ue}=await supabaseClient.auth.getUser();if(ue||!user)throw Error('Login required');const {error}=await supabaseClient.from('stories').delete().eq('id',s.serverId).eq('user_id',user.id);if(error)throw error}catch(e){toast('Delete failed: '+(e.message||'Error'));return}}S.st.splice(S.sv,1);toast('Story deleted');if(S.sv>=S.st.length)A.sx2();else openS(S.sv)},vl(){S.vl=!S.vl;R()},sr2(v){toast(v+' sent to '+U[S.st[S.sv].u].n.split(' ')[0])},
+
+// ===== VOICE ROOMS =====
+let VR_ROOMS=[], VR_CHANNEL=null, VR_MY_ROOM=null, VR_PEERS=new Map(), VR_LOCAL_STREAM=null, VR_PC_MAP=new Map(), VR_AUDIO_CTX=null;
+async function loadVoiceRooms(){
+  try{
+    const {data:{user},error}=await supabaseClient.auth.getUser();
+    if(error||!user)throw error||Error('Login required');
+    const r=await supabaseClient.from('voice_rooms').select('id,name,description,host_id,is_private,max_participants,created_at,ended_at').is('ended_at',null).order('created_at',{ascending:false});
+    if(r.error)throw r.error;
+    VR_ROOMS=r.data||[];
+    if(S.scr==='vrm')R();
+  }catch(e){toast('Voice rooms load failed: '+(e.message||'Error'))}
+}
+function vrmB(){
+  const myRooms=VR_ROOMS.filter(r=>r.host_id===REAL_CURRENT_USER_ID);
+  const otherRooms=VR_ROOMS.filter(r=>r.host_id!==REAL_CURRENT_USER_ID);
+  return `<div class="g card"><h3 style="margin:0 0 8px">🎙️ Voice Rooms</h3><button class="bt" data-a="vrn">＋ Create Room</button></div>`+
+    (myRooms.length?`<div class="g card"><small>Your Rooms</small>${myRooms.map(r=>vrRoomCard(r,true)).join('')}</div>`:'')+
+    (otherRooms.length?`<div class="g card"><small>Open Rooms</small>${otherRooms.map(r=>vrRoomCard(r,false)).join('')}</div>`:
+     `<p class="m" style="text-align:center;padding:30px">No active voice rooms. Create one to start! 🎙️</p>`);
+}
+function vrRoomCard(r,isMine){
+  const host=U.find(u=>u.id===r.host_id);
+  return `<div class="g row"><div class="fx"><b>${esc(r.name)}</b><br><small>${esc(r.description||'No description')} · ${r.is_private?'🔒 Private':'🌐 Public'} · ${host?host.n:'Host'} · Max ${r.max_participants}</small></div>
+    ${isMine?`<button class="bt" data-a="vrj" data-v="${r.id}">Join</button><button class="bt gh" data-a="vre" data-v="${r.id}">End</button>`:
+     `<button class="bt" data-a="vrj" data-v="${r.id}">Join</button>`}</div>`;
+}
+function vrmRoomB(){
+  const room=VR_MY_ROOM;
+  if(!room)return '<div class="g card cen">Loading room…</div>';
+  const participants=[...VR_PEERS.values()];
+  const me=participants.find(p=>p.user_id===REAL_CURRENT_USER_ID);
+  const speakers=participants.filter(p=>p.role==='speaker');
+  const listeners=participants.filter(p=>p.role==='listener');
+  return `<div class="g card"><h3 style="margin:0 0 8px">${esc(room.name)}</h3>
+    <div class="row2"><span>${room.is_private?'🔒 Private':'🌐 Public'}</span><span>${participants.length}/${room.max_participants}</span></div>
+    <button class="bt rd big" data-a="vrl">Leave Room</button></div>
+    <div class="g card"><small>🎤 Speakers (${speakers.length})</small>${speakers.map(p=>vrParticipantRow(p,me)).join('')||'<p class="m">No speakers</p>'}</div>
+    <div class="g card"><small>👥 Listeners (${listeners.length})</small>${listeners.map(p=>vrParticipantRow(p,me)).join('')||'<p class="m">No listeners</p>'}</div>
+    ${me?.role==='host'?'':
+     `<div class="g card"><button class="bt big" data-a="vrr">🙋 Request to Speak</button></div>`}`;
+}
+function vrParticipantRow(p,me){
+  const u=U.find(x=>x.id===p.user_id)||{n:p.user_id.slice(0,8),e:'👤',c:'#7c6cff,#ec4899'};
+  const isMe=p.user_id===REAL_CURRENT_USER_ID;
+  return `<div class="g row"><span class="av" style="width:36px;height:36px;font-size:18px;background:linear-gradient(135deg,${u.c})">${u.e}</span>
+    <div class="fx"><b>${esc(u.n)}${isMe?' (You)':''}</b><br><small>${p.role}${p.is_muted?' · 🔇 Muted':''}${p.hand_raised?' · 🙋 Hand raised':''}</small></div>
+    ${isMe?`<div class="chips"><span class="ch ${p.is_muted?'':'on'}" data-a="vrmt" data-v="${p.user_id}">${p.is_muted?'🔇 Unmute':'🎤 Mute'}</span>${p.role==='listener'?`<span class="ch" data-a="vrr" data-v="${p.user_id}">🙋 Raise Hand</span>`:''}</div>`:
+     me?.role==='host'?`<div><button class="bt gh" data-a="vrsp" data-v="${p.user_id}">${p.role==='speaker'?'👤 Make Listener':'🎤 Make Speaker'}</button>
+       ${p.hand_raised?`<button class="bt" data-a="vrapp" data-v="${p.user_id}">✅ Approve</button>`:''}
+       <button class="bt rd" data-a="vrk" data-v="${p.user_id}">👢 Remove</button></div>`:''}</div>`;
+}
+async function vrCreate(){
+  const name=prompt('Room name:');if(!name)return;
+  const desc=prompt('Description (optional):')||'';
+  const isPrivate=confirm('Private room? (only invited friends can join)');
+  try{
+    const {data:{user},error}=await supabaseClient.auth.getUser();
+    if(error||!user)throw error||Error('Login required');
+    const r=await supabaseClient.from('voice_rooms').insert({name,description:desc,host_id:user.id,is_private:isPrivate}).select().single();
+    if(r.error)throw r.error;
+    toast('Room created');await loadVoiceRooms();A.vrj(r.data.id);
+  }catch(e){toast('Create failed: '+(e.message||'Error'))}
+}
+async function vrJoin(id){
+  VR_MY_ROOM=VR_ROOMS.find(r=>r.id===id);
+  if(!VR_MY_ROOM){toast('Room not found');return}
+  S.hist.push('vrm');S.scr='vrmRoom';R();
+  await vrConnectRoom(id);
+}
+async function vrConnectRoom(roomId){
+  try{
+    const {data:{user},error}=await supabaseClient.auth.getUser();
+    if(error||!user)throw error||Error('Login required');
+    // Join as participant
+    const {error:je}=await supabaseClient.from('voice_room_participants').upsert({
+      room_id:roomId,user_id:user.id,role:'listener',is_muted:true
+    },{onConflict:'room_id,user_id'});
+    if(je)throw je;
+    // Get existing participants
+    const {data:parts,error:pe}=await supabaseClient.from('voice_room_participants')
+      .select('*').eq('room_id',roomId).is('left_at',null);
+    if(pe)throw pe;
+    VR_PEERS.clear();
+    (parts||[]).forEach(p=>VR_PEERS.set(p.user_id,p));
+    // Subscribe to participant changes
+    if(VR_CHANNEL)supabaseClient.removeChannel(VR_CHANNEL);
+    VR_CHANNEL=supabaseClient.channel('lynkx-vr-'+roomId)
+      .on('postgres_changes',{event:'INSERT',schema:'public',table:'voice_room_participants',filter:'room_id=eq.'+roomId},p=>{
+        const np=p.new;if(np.user_id!==user.id)VR_PEERS.set(np.user_id,np);R();
+      })
+      .on('postgres_changes',{event:'UPDATE',schema:'public',table:'voice_room_participants',filter:'room_id=eq.'+roomId},p=>{
+        const np=p.new;VR_PEERS.set(np.user_id,np);if(np.left_at)VR_PEERS.delete(np.user_id);R();
+      })
+      .on('postgres_changes',{event:'DELETE',schema:'public',table:'voice_room_participants',filter:'room_id=eq.'+roomId},p=>{
+        VR_PEERS.delete(p.old.user_id);R();
+      })
+      .subscribe();
+    // Start WebRTC
+    await vrStartWebRTC();
+  }catch(e){toast('Join failed: '+(e.message||'Error'))}
+}
+async function vrStartWebRTC(){
+  try{
+    VR_LOCAL_STREAM=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+    VR_LOCAL_STREAM.getAudioTracks()[0].enabled=false; // Start muted
+    // In a real app, connect to other peers via mesh or SFU
+    // This is a simplified demo - real implementation needs signaling server
+    toast('🎙️ Connected to voice room (demo mode)');
+  }catch(e){toast('Mic access failed: '+(e.message||'Error'))}
+}
+async function vrLeave(){
+  if(VR_MY_ROOM){
+    try{
+      const {data:{user},error}=await supabaseClient.auth.getUser();
+      if(!error&&user){
+        await supabaseClient.from('voice_room_participants').update({left_at:new Date().toISOString()})
+          .eq('room_id',VR_MY_ROOM.id).eq('user_id',user.id);
+      }
+    }catch(e){console.warn('Leave error:',e)}
+    VR_LOCAL_STREAM?.getTracks().forEach(t=>t.stop());
+    VR_LOCAL_STREAM=null;
+    VR_PC_MAP.forEach(pc=>pc.close());
+    VR_PC_MAP.clear();
+    if(VR_CHANNEL){supabaseClient.removeChannel(VR_CHANNEL);VR_CHANNEL=null;}
+    VR_MY_ROOM=null;VR_PEERS.clear();
+    S.scr='vrm';R();
+    toast('Left voice room');
+  }
+}
+async function vrEndRoom(id){
+  if(!confirm('End this room for everyone?'))return;
+  try{
+    const {data:{user},error}=await supabaseClient.auth.getUser();
+    if(error||!user)throw error||Error('Login required');
+    await supabaseClient.from('voice_rooms').update({ended_at:new Date().toISOString()}).eq('id',id).eq('host_id',user.id);
+    await supabaseClient.from('voice_room_participants').update({left_at:new Date().toISOString()}).eq('room_id',id).is('left_at',null);
+    toast('Room ended');await loadVoiceRooms();
+  }catch(e){toast('End failed: '+(e.message||'Error'))}
+}
+function vrMuteToggle(uid){
+  const p=VR_PEERS.get(uid);if(!p)return;
+  const newMuted=!p.is_muted;
+  if(uid===REAL_CURRENT_USER_ID){
+    VR_LOCAL_STREAM?.getAudioTracks().forEach(t=>t.enabled=!newMuted);
+  }
+  supabaseClient.from('voice_room_participants').update({is_muted:newMuted}).eq('room_id',VR_MY_ROOM.id).eq('user_id',uid);
+}
+async function vrRaiseHand(){
+  const {data:{user}}=await supabaseClient.auth.getUser();
+  if(!user||!VR_MY_ROOM)return;
+  await supabaseClient.from('voice_room_participants').update({hand_raised:true}).eq('room_id',VR_MY_ROOM.id).eq('user_id',user.id);
+}
+async function vrApproveSpeaker(uid){
+  await supabaseClient.from('voice_room_participants').update({role:'speaker',hand_raised:false}).eq('room_id',VR_MY_ROOM.id).eq('user_id',uid);
+}
+async function vrSetRole(uid,role){
+  await supabaseClient.from('voice_room_participants').update({role}).eq('room_id',VR_MY_ROOM.id).eq('user_id',uid);
+}
+async function vrKick(uid){
+  await supabaseClient.from('voice_room_participants').update({left_at:new Date().toISOString()}).eq('room_id',VR_MY_ROOM.id).eq('user_id',uid);
+}
+
+// ===== FRIENDS MAP =====
+let MAP_LOADED=false, MAP_INSTANCE=null, MAP_MARKERS={}, MAP_WATCH_ID=null;
+async function loadFriendLocations(){
+  try{
+    const {data:{user},error}=await supabaseClient.auth.getUser();
+    if(error||!user)throw error||Error('Login required');
+    const r=await supabaseClient.from('user_locations')
+      .select('*').eq('is_active',true).gt('share_until',new Date().toISOString());
+    if(r.error)throw r.error;
+    const friendIds=REAL_FRIENDS.map(f=>f.id);
+    S.mapLocations=(r.data||[]).filter(loc=>friendIds.includes(loc.user_id));
+    if(S.scr==='map')initMap();
+  }catch(e){console.warn('Map locations load failed:',e)}
+}
+function mapB(){
+  if(!MAP_LOADED){loadFriendLocations();MAP_LOADED=true}
+  const locs=S.mapLocations||[];
+  return `<div class="g card" style="padding:0;overflow:hidden;border-radius:16px">
+    <div id="map" style="width:100%;height:300px"></div>
+    <div style="padding:12px"><h3 style="margin:0 0 8px">🗺️ Friends Map</h3>
+    <div class="chips">${[['1h',1],['8h',8],['24h',24],['off',0]].map(([l,h])=>`<span class="ch ${S.mapShare===h?'on':''}" data-a="msh" data-v="${h}">${l=='off'?'Stop sharing':`Share for ${l}`}</span>`).join('')}</div>
+    <small>Your location: ${S.myLoc?`📍 ${S.myLoc.address||'Updating...'}`:'Not sharing'}</small>
+    <div style="margin-top:8px">${locs.length?locs.map(l=>`<div class="row2"><span>${getFriendEmoji(l.user_id)} ${getFriendName(l.user_id)}</span><span>📍 ${l.address||'Unknown'}</span></div>`).join(''):'<p class="m">No friends sharing location</p>'}</div></div></div>`;
+}
+function getFriendName(id){const f=REAL_FRIENDS.find(x=>x.id===id);return f?f.display_name||f.username:'Friend'}
+function getFriendEmoji(id){const f=REAL_FRIENDS.find(x=>x.id===id);return f?f.e:'👤'}
+function initMap(){
+  if(!window.maplibregl){
+    const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js';s.onload=()=>{const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css';document.head.appendChild(c);doInitMap()};document.head.appendChild(s);
+    return;
+  }
+  doInitMap();
+}
+function doInitMap(){
+  if(MAP_INSTANCE)return;
+  MAP_INSTANCE=new maplibregl.Map({container:'map',style:'https://demotiles.maplibre.org/style.json',center:[77.2090,28.6139],zoom:10});
+  MAP_INSTANCE.addControl(new maplibregl.NavigationControl());
+  updateMapMarkers();
+}
+function updateMapMarkers(){
+  if(!MAP_INSTANCE||!S.mapLocations)return;
+  const locs=S.mapLocations;
+  locs.forEach(loc=>{
+    if(MAP_MARKERS[loc.user_id])MAP_MARKERS[loc.user_id].remove();
+    const el=document.createElement('div');
+    el.innerHTML=`<div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#7c6cff,#ec4899);display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 2px 8px rgba(0,0,0,0.3);border:2px solid white">${getFriendEmoji(loc.user_id)}</div>`;
+    MAP_MARKERS[loc.user_id]=new maplibregl.Marker(el).setLngLat([loc.lng,loc.lat]).addTo(MAP_INSTANCE);
+  });
+}
+async function mapShare(durationHours){
+  try{
+    const {data:{user},error}=await supabaseClient.auth.getUser();
+    if(error||!user)throw error||Error('Login required');
+    if(durationHours===0){
+      await supabaseClient.from('user_locations').update({is_active:false,share_until:null}).eq('user_id',user.id);
+      if(MAP_WATCH_ID)navigator.geolocation.clearWatch(MAP_WATCH_ID);
+      S.myLoc=null;toast('Location sharing stopped');R();return;
+    }
+    const pos=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{enableHighAccuracy:true,timeout:10000,maximumAge:0}));
+    const {latitude,longitude,accuracy}=pos.coords;
+    const shareUntil=new Date(Date.now()+durationHours*36e5);
+    let address='';
+    try{const resp=await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`);const data=await resp.json();address=data.display_name||''}catch(e){}
+    await supabaseClient.from('user_locations').upsert({
+      user_id:user.id,lat:latitude,lng:longitude,accuracy,share_until:shareUntil.toISOString(),is_active:true,address,city:'',country:''
+    },{onConflict:'user_id'});
+    S.myLoc={lat:latitude,lng:longitude,address,shareUntil};
+    MAP_WATCH_ID=navigator.geolocation.watchPosition(p=>{
+      const {latitude,longitude,accuracy}=p.coords;
+      supabaseClient.from('user_locations').update({lat:latitude,lng:longitude,accuracy,updated_at:new Date().toISOString()}).eq('user_id',user.id);
+      if(MAP_MARKERS[user.id])MAP_MARKERS[user.id].setLngLat([longitude,latitude]);
+    },console.error,{enableHighAccuracy:true,maximumAge:30000});
+    toast(`Sharing location for ${durationHours}h`);R();
+  }catch(e){toast('Location share failed: '+(e.message||'Error'))}
+}
+function mapLocateMe(){
+  if(!S.myLoc)return toast('Start sharing location first');
+  MAP_INSTANCE?.flyTo({center:[S.myLoc.lng,S.myLoc.lat],zoom:15});
+}
+
+// ===== TRIPS =====
+let TRIPS=[], TRIP_DETAIL=null, TRIP_ITINERARY=[], TRIP_EXPENSES=[], TRIP_MEMBERS=[];
+async function loadTrips(force=false){
+  if(!force&&TRIPS.length)return;
+  try{
+    const {data:{user},error}=await supabaseClient.auth.getUser();
+    if(error||!user)throw error||Error('Login required');
+    const r=await supabaseClient.from('trips').select('*').order('created_at',{ascending:false});
+    if(r.error)throw r.error;
+    TRIPS=r.data||[];
+    if(S.scr==='trp')R();
+  }catch(e){toast('Trips load failed: '+(e.message||'Error'))}
+}
+function trpB(){
+  const mine=TRIPS.filter(t=>TRIP_MEMBERS.some(m=>m.trip_id===t.id&&m.user_id===REAL_CURRENT_USER_ID));
+  const discover=TRIPS.filter(t=>!t.is_private&&!TRIP_MEMBERS.some(m=>m.trip_id===t.id&&m.user_id===REAL_CURRENT_USER_ID));
+  return `<div style="display:flex;gap:8px;margin-bottom:12px"><div class="seg fx"><span class="on" data-a="trpt" data-v="mine">My Trips</span><span data-a="trpt" data-v="disc">Discover</span></div><button class="bt" data-a="trpn">＋ New Trip</button></div>`+
+    (S.trpt==='disc'?discover.map(t=>tripCard(t,false)).join('')||'<p class="m">No public trips</p>':
+     mine.map(t=>tripCard(t,true)).join('')||'<p class="m">No trips yet. Create one! 🧭</p>');
+}
+function tripCard(t,isMember){
+  const days=Math.ceil((new Date(t.end_date)-new Date(t.start_date))/(864e5))+1;
+  return `<div class="g row" data-a="trpd" data-v="${t.id}"><div class="fx"><b>${esc(t.name)}</b><br><small>${days} days · ${new Date(t.start_date).toLocaleDateString()} – ${new Date(t.end_date).toLocaleDateString()}</small></div>
+    ${isMember?`<button class="bt">Open</button>`:`<button class="bt" data-a="trpj" data-v="${t.id}">Join</button>`}</div>`;
+}
+async function loadTripDetail(id){
+  try{
+    const {data:{user},error}=await supabaseClient.auth.getUser();
+    if(error||!user)throw error||Error('Login required');
+    const [td,ti,te,tm]=await Promise.all([
+      supabaseClient.from('trips').select('*').eq('id',id).single(),
+      supabaseClient.from('trip_itinerary').select('*').eq('trip_id',id).order('day').order('start_time'),
+      supabaseClient.from('trip_expenses').select('*').eq('trip_id',id).order('created_at',{ascending:false}),
+      supabaseClient.from('trip_members').select('*').eq('trip_id',id)
+    ]);
+    if(td.error)throw td.error;if(ti.error)throw ti.error;if(te.error)throw te.error;if(tm.error)throw tm.error;
+    TRIP_DETAIL=td.data;TRIP_ITINERARY=ti.data||[];TRIP_EXPENSES=te.data||[];TRIP_MEMBERS=tm.data||[];
+    if(S.scr==='trpDetail')R();
+  }catch(e){toast('Trip detail load failed: '+(e.message||'Error'))}
+}
+function trpDetailB(){
+  const t=TRIP_DETAIL;if(!t)return '<div class="g card cen">Loading trip…</div>';
+  const isMember=TRIP_MEMBERS.some(m=>m.user_id===REAL_CURRENT_USER_ID);
+  const isAdmin=TRIP_MEMBERS.some(m=>m.user_id===REAL_CURRENT_USER_ID&&m.role!=='member');
+  const days=Math.ceil((new Date(t.end_date)-new Date(t.start_date))/(864e5))+1;
+  return `<div class="g card"><h3 style="margin:0 0 8px">${esc(t.name)}</h3><p class="m">${esc(t.description||'No description')}</p><p class="m">📅 ${days} days · ${new Date(t.start_date).toLocaleDateString()} – ${new Date(t.end_date).toLocaleDateString()}</p>
+    ${isAdmin?`<button class="bt" data-a="trpe">✏️ Edit Trip</button>`:''}${isMember?'':'<button class="bt" data-a="trpj" data-v="'+t.id+'">Join Trip</button>'}</div>
+    <div class="g card"><small>Itinerary</small>${TRIP_ITINERARY.length?TRIP_ITINERARY.map(i=>tripItineraryItem(i,isAdmin)).join(''):'<p class="m">No itinerary yet</p>'}${isMember?'<button class="bt" data-a="trpi">＋ Add Activity</button>':''}</div>
+    <div class="g card"><small>Expenses</small>${TRIP_EXPENSES.length?TRIP_EXPENSES.map(e=>tripExpenseItem(e,isAdmin)).join(''):'<p class="m">No expenses yet</p>'}${isMember?'<button class="bt" data-a="trpe2">＋ Add Expense</button>':''}</div>
+    <div class="g card"><small>Members (${TRIP_MEMBERS.length})</small>${TRIP_MEMBERS.map(m=>{const u=U.find(x=>x.id===m.user_id);return `<div class="row2"><span>${u?u.e+' '+u.n:m.user_id.slice(0,8)}</span><span>${m.role}${m.user_id===REAL_CURRENT_USER_ID?' (You)':''}</span></div>`}).join('')}</div>`;
+}
+function tripItineraryItem(i,isAdmin){
+  return `<div class="g row" style="cursor:default"><div class="fx"><b>Day ${i.day}: ${esc(i.title)}</b><br><small>${esc(i.location||'No location')} · ${i.start_time?new Date('1970-01-01T'+i.start_time).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):''} – ${i.end_time?new Date('1970-01-01T'+i.end_time).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):''}</small></div>
+    ${isAdmin?`<button class="bt gh" data-a="trpie" data-v="${i.id}">✏️</button><button class="bt rd" data-a="trpid" data-v="${i.id}">🗑</button>`:''}</div>`;
+}
+function tripExpenseItem(e,isAdmin){
+  const payer=U.find(u=>u.id===e.paid_by);
+  return `<div class="g row" style="cursor:default"><div class="fx"><b>${esc(e.description)}</b><br><small>${e.amount} ${e.currency} · ${e.category} · Paid by ${payer?payer.n:'Unknown'}</small></div>
+    ${isAdmin?`<button class="bt gh" data-a="trpee" data-v="${e.id}">✏️</button><button class="bt rd" data-a="trped" data-v="${e.id}">🗑</button>`:''}</div>`;
+}
+async function trpCreate(){
+  const name=prompt('Trip name:');if(!name)return;
+  const desc=prompt('Description:')||'';
+  const start=prompt('Start date (YYYY-MM-DD):',new Date().toISOString().slice(0,10));if(!start)return;
+  const end=prompt('End date (YYYY-MM-DD):',new Date(Date.now()+7*864e5).toISOString().slice(0,10));if(!end)return;
+  const isPrivate=confirm('Private trip?');
+  try{
+    const {data:{user},error}=await supabaseClient.auth.getUser();
+    if(error||!user)throw error||Error('Login required');
+    const r=await supabaseClient.from('trips').insert({name,description:desc,owner_id:user.id,start_date:start,end_date:end,is_private:isPrivate}).select().single();
+    if(r.error)throw r.error;
+    toast('Trip created');await loadTrips(true);A.trpd(r.data.id);
+  }catch(e){toast('Create failed: '+(e.message||'Error'))}
+}
+async function trpJoin(id){
+  try{
+    const {data:{user},error}=await supabaseClient.auth.getUser();
+    if(error||!user)throw error||Error('Login required');
+    await supabaseClient.from('trip_members').insert({trip_id:id,user_id:user.id,role:'member'});
+    toast('Joined trip');await loadTrips(true);A.trpd(id);
+  }catch(e){toast('Join failed: '+(e.message||'Error'))}
+}
+
+// ===== SAFETY CENTER =====
+function sftB(){
+  return `<div class="g card cen"><div style="font-size:48px">🛡️</div><h2>Safety Center</h2><p class="m">Your safety tools and resources in one place</p></div>
+    <div class="g card"><small>Emergency Tools</small>
+      <div class="row2" data-a="go" data-v="sos"><span>🚨 Emergency SOS</span><span>›</span></div>
+      <div class="row2" data-a="go" data-v="cin"><span>⏱️ Safety Check-in</span><span>›</span></div>
+    </div>
+    <div class="g card"><small>Emergency Contacts</small>
+      <div class="row2" data-a="sec"><span>👥 Manage Contacts</span><span>›</span></div>
+      <p class="m">Add trusted contacts who get notified during emergencies</p>
+    </div>
+    <div class="g card"><small>Privacy & Security</small>
+      <div class="row2" data-a="go" data-v="set"><span>🔒 Privacy Settings</span><span>›</span></div>
+      <div class="row2" data-a="go" data-v="set"><span>🚫 Blocked Users</span><span>›</span></div>
+      <div class="row2" data-a="go" data-v="set"><span>📱 Active Sessions</span><span>›</span></div>
+    </div>
+    <div class="g card"><small>Safety Resources</small>
+      <div class="row2"><span>📞 Crisis Helplines</span><span>›</span></div>
+      <div class="row2"><span>📖 Safety Guides</span><span>›</span></div>
+      <div class="row2"><span>🚩 Report Abuse</span><span>›</span></div>
+    </div>
+    <div class="g card"><small>Safety Checklist</small>
+      <div class="chips" style="flex-wrap:wrap">${[
+        ['✅ Profile visibility set to Friends','profile'],
+        ['✅ Ghost Mode available','ghost'],
+        ['✅ Emergency contacts added','contacts'],
+        ['✅ SOS configured','sos'],
+        ['✅ Check-in timer ready','checkin'],
+        ['✅ Two-factor authentication','2fa']
+      ].map(([t,k])=>`<span class="ch">${t}</span>`).join('')}</div>
+    </div>`;
+}
+
+// ===== FULL SETTINGS EXTENSIONS =====
+// Extended in setB() function
+
+// Action handlers for new features
+A.vrn=vrCreate;
+A.vrj=vrJoin;
+A.vrl=vrLeave;
+A.vre=vrEndRoom;
+A.vrmt=vrMuteToggle;
+A.vrr=vrRaiseHand;
+A.vrapp=vrApproveSpeaker;
+A.vrsp=vrSetRole;
+A.vrk=vrKick;
+A.msh=mapShare;
+A.trpt=v=>{S.trpt=v;R()};
+A.trpn=trpCreate;
+A.trpd=id=>{S.hist.push('trp');S.scr='trpDetail';R();loadTripDetail(id)};
+A.trpj=trpJoin;
+A.trpi=()=>{S.sh='trpi';R()};
+A.trpe=()=>{S.sh='trpe';R()};
+A.trpe2=()=>{S.sh='trpe2';R()};
+A.trpie=v=>{S.sh='trpie';S.tripEditId=v;R()};
+A.trpid=async v=>{if(confirm('Delete this activity?')){await supabaseClient.from('trip_itinerary').delete().eq('id',v);await loadTripDetail(TRIP_DETAIL.id);R()}};
+A.trpee=v=>{S.sh='trpee';S.tripEditId=v;R()};
+A.trped=async v=>{if(confirm('Delete this expense?')){await supabaseClient.from('trip_expenses').delete().eq('id',v);await loadTripDetail(TRIP_DETAIL.id);R()}};
+A.sec=A.go.bind(null,'set');
+
+// Super Admin Action Handlers
+A.admUserAction=v=>{S.admUserAction=v;R();};
+A.admUserSelect=v=>{S.admSelectedUser=v;S.admUserAction='ban';R();};
+A.admUserBan=async(v)=>{if(!S.isSuperAdmin)return toast('Not authorized');const action=S.admUserAction||'ban';if(!v)return toast('Select a user first');if(action==='restore'){await supabaseClient.from('user_bans').update({is_active:false,resolved_at:new Date().toISOString()}).eq('user_id',v).eq('is_active',true);toast('User restored');}else{const duration=prompt(`${action==='ban'?'Ban duration (days, empty=permanent)':'Suspend duration (days, empty=permanent)'}:`)||'';const expires=duration?new Date(Date.now()+parseInt(duration)*864e5).toISOString():null;await supabaseClient.from('user_bans').insert({user_id:v,admin_id:REAL_CURRENT_USER_ID,ban_type:action==='ban'?'ban':'suspend',reason:prompt('Reason:')||'Admin action',expires_at:expires});toast(`${action.charAt(0).toUpperCase()+action.slice(1)} applied`);}await loadAdminData();R();};
+A.admBroadcast=()=>{A.go('admin');S.adminTab='announcements';R();};
+A.annTarget=v=>{S.annTarget=v;R();};
+A.annCreate=async()=>{if(!S.isSuperAdmin)return toast('Not authorized');const title=$('#annTitle')?.value.trim();const content=$('#annContent')?.value.trim();if(!title||!content)return toast('Title and content required');const target=S.annTarget||'all';const {data:{user}}=await supabaseClient.auth.getUser();if(!user)return toast('Login required');await supabaseClient.from('announcements').insert({admin_id:user.id,title,content,target_type:target,target_filter:{},is_active:true});toast('Announcement sent');S.annTitle='';S.annContent='';await loadAdminData();R();};
+A.annDelete=async(v)=>{if(!S.isSuperAdmin)return toast('Not authorized');if(!confirm('Delete this announcement?'))return;await supabaseClient.from('announcements').delete().eq('id',v);toast('Deleted');await loadAdminData();R();};
+A.featGlobalToggle=v=>{S.featureSettings.global=S.featureSettings.global||{};S.featureSettings.global[v]=!S.featureSettings.global[v];save();R();};
+A.featUserSelect=v=>{S.admSelectedUser=v;R();};
+A.featUserBack=()=>{S.admSelectedUser=null;R();};
+A.featToggle=v=>{const [userId,feature]=v.split('|');S.featureSettings[userId]=S.featureSettings[userId]||{};S.featureSettings[userId][feature]=!S.featureSettings[userId][feature];save();R();};
+
+// Username reservation
+async function reserveSatyaprakash(){try{const r=await supabaseClient.from('username_reservations').upsert({username:'satyaprakash',reserved_by:'6ab72b0f-1db7-418d-9fa5-8fb499849b35',reason:'Owner reserved username'},{onConflict:'username'});if(r.error)console.warn('Reservation error:',r.error);}catch(e){console.warn('Reservation failed:',e)}}
+reserveSatyaprakash();
+
 document.addEventListener('click',e=>{const bn=e.target.closest('#bn');if(bn&&bn._n){bn.classList.remove('s');const t=bn._n.to;if(t)open(t);return}if(e.target.classList&&e.target.classList.contains('ov'))return A.sh();const t=e.target.closest('[data-a]');if(t&&A[t.dataset.a]){snd(AS[t.dataset.a]??'tap');A[t.dataset.a](t.dataset.v)}});
 document.addEventListener('input',e=>{const i=e.target.dataset.in;if(i=='d')S.draft=e.target.value;if(i=='vol'){S.vol=e.target.value/100;save();snd('tap')}if(i=='dcol')S.dw.c=e.target.value;if(i=='dbgc'){S.dw.bg=e.target.value;const cv=$('#cv');if(cv)cv.style.background=e.target.value}if(i=='gq'){S.gq=e.target.value;const x=$('#gl');if(x)x.innerHTML=gfl()}if(i=='vq'){S.vq=e.target.value;const x=$('#vl');if(x)x.innerHTML=vl()}if(i=='sx'){S.ns.t=e.target.value;const p=$('#sp');if(p)p.textContent=e.target.value||'Your text…'}if(i=='q'){S.q=e.target.value;REAL_PROFILES=[];fill();realSearch(S.q)}if(i=='admUS'){S.admUS=e.target.value;R()}});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.dataset.in=='d')A.send()});
