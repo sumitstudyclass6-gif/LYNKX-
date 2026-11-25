@@ -375,16 +375,16 @@ function handleIncomingDM(m, peerId){
   }
 }
 async function loadRealMessages(){
-const authState=await supabaseClient.auth.getUser();
-REAL_CURRENT_USER_ID=authState.data?.user?.id||null;
+ const authState=await supabaseClient.auth.getUser();
+ REAL_CURRENT_USER_ID=authState.data?.user?.id||null;
  if(!S.realPeer)return;
  try{
   const {data:{user},error:ue}=await supabaseClient.auth.getUser();
   if(ue||!user)throw Error('Please login again');
   const peer=S.realPeer.id;
   const [a,b]=await Promise.all([
-   supabaseClient.from('messages').select('id,sender_id,receiver_id,body,created_at,media_url,media_type').eq('sender_id',user.id).eq('receiver_id',peer).order('created_at'),
-   supabaseClient.from('messages').select('id,sender_id,receiver_id,body,created_at,media_url,media_type').eq('sender_id',peer).eq('receiver_id',user.id).order('created_at')
+   supabaseClient.from('messages').select('id,sender_id,receiver_id,body,created_at,media_url,media_type').eq('sender_id',user.id).eq('receiver_id',peer).order('created_at',{ascending:false}).limit(100),
+   supabaseClient.from('messages').select('id,sender_id,receiver_id,body,created_at,media_url,media_type').eq('sender_id',peer).eq('receiver_id',user.id).order('created_at',{ascending:false}).limit(100)
   ]);
   if(a.error)throw a.error;if(b.error)throw b.error;
   if(!S.realPeer||S.realPeer.id!==peer)return;
@@ -404,7 +404,8 @@ function subscribeRealMessages(peer){
  REAL_CHANNEL=supabaseClient.channel('lynkx-dm-'+peer)
  .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'receiver_id=eq.'+REAL_CURRENT_USER_ID},p=>{
   const m=p.new;
-  if(m.sender_id===peer){
+  // Only reload if message belongs to currently open peer AND logged-in user
+  if(m.sender_id===peer && m.receiver_id===REAL_CURRENT_USER_ID){
    // Increment unread if chat not open
    if(S.scr!=='chat'||S.realPeer?.id!==peer){
     S.realUnread[peer]=(S.realUnread[peer]||0)+1;
@@ -481,12 +482,12 @@ async function loadWorldMessages(){
  try{
   const {data:{user},error:ue}=await supabaseClient.auth.getUser();
   if(ue||!user)return;
-  const r=await supabaseClient.from('world_messages').select('id,user_id,body,created_at,media_url,media_type').order('created_at',{ascending:true}).limit(100);
+  const r=await supabaseClient.from('world_messages').select('id,user_id,body,created_at,media_url,media_type').order('created_at',{ascending:false}).limit(100);
   if(r.error)throw r.error;
   const rows=r.data||[],ids=[...new Set(rows.map(x=>x.user_id))];
   let profiles=[];
   if(ids.length){
-   const p=await supabaseClient.from('profiles').select('id,username,display_name').in('id',ids);
+   const p=await supabaseClient.from('profiles').select('id,username,display_name,avatar_url,bio').in('id',ids);
    if(p.error)throw p.error;
    profiles=p.data||[];
   }
@@ -539,15 +540,15 @@ async function loadRealGroupMessages(id){
   const {data:{user},error}=await supabaseClient.auth.getUser();
   if(error||!user)throw error||Error('Login required');
   S.realGroup.myId=user.id;
-  const q=await supabaseClient.from('group_messages').select('id,group_id,user_id,content,created_at').eq('group_id',id).order('created_at',{ascending:true}).limit(150);
+  const q=await supabaseClient.from('group_messages').select('id,group_id,user_id,content,created_at').eq('group_id',id).order('created_at',{ascending:false}).limit(150);
   if(q.error)throw q.error;
   const rows=q.data||[],ids=[...new Set(rows.map(m=>m.user_id))];
   let names={};
   if(ids.length){
-   const pr=await supabaseClient.from('profiles').select('id,username,display_name').in('id',ids);
+   const pr=await supabaseClient.from('profiles').select('id,username,display_name,avatar_url,bio').in('id',ids);
    if(!pr.error)(pr.data||[]).forEach(x=>names[x.id]=x.display_name||x.username||'Member');
   }
-  REAL_GROUP_MESSAGES=rows.map(m=>({...m,sender_name:names[m.user_id]||'Member'}));
+  REAL_GROUP_MESSAGES=rows.reverse().map(m=>({...m,sender_name:names[m.user_id]||'Member'}));
  }catch(e){toast('Group messages load failed: '+(e.message||'Error'))}
  finally{REAL_GROUP_MSG_LOADING=false;if(S.realGroup&&S.realGroup.id===id)R()}
 }
@@ -817,7 +818,7 @@ function idnB(){const fc=U.filter((u,i)=>i&&u.r=='f').length,bd=[['🌱','Newcom
 function userB(){const i=S.pu,u=U[i];if(u.r=='blk')return `<div class='g card cen'>${av(i,86)}<h2>${u.n}</h2><p class='m'>You blocked this user. They cannot message you.</p><button class='bt big' data-a='unb' data-v='${i}'>Unblock</button></div>`;const sx=S.st.findIndex(s=>s.u==i),fr=u.r=='f',mf=U.map((x,j)=>j).filter(j=>j&&j!=i&&U[j].r=='f'&&(i+j)%3),dm=fr||!u.dmf;
 return `<div class='g card cen'><span data-a='${sx>=0?'os':'avv'}' data-v='${sx>=0?sx:i}' style='cursor:pointer'><span class='rg2 ${sx>=0&&!S.st[sx].seen?'':'sn'}'><div>${av(i,86)}</div></span></span><h2>${u.n}</h2><p class='m'>@${u.u} · ${u.id} <span data-a='cp' data-v='${u.id}' style='cursor:pointer'>📋</span></p><span class='ch on'>${u.hid?'⚪ Status hidden':u.on?(i%3?'🟢 Online':'🎮 Gaming'):'⚪ Last seen 2h ago'}</span><p>${esc(u.b)}</p><p class='m'>Joined Mar 2026 · ${6+i*7} friends · ${mf.length} mutual · Lv ${1+i%6}${sx>=0?' · 🌟 Active story':''}</p><div class='acts'>${btn(i)}${fr?'':dm?`<button class='bt gh' data-a='dm' data-v='${i}'>💬 Message</button>`:`<button class='bt gh' style='opacity:.5' data-a='dmx'>🔒 Friends only</button>`}</div></div><div class='g card'><small>Favorite games</small><div class='chips'>${[FG[(i*3)%8],FG[(i*5+1)%8],FG[(i+4)%8]].filter((x,j,a)=>a.indexOf(x)==j).map(x=>`<span class='ch'>${x}</span>`).join('')}</div><small>Mutual friends</small>${u.hf?`<p class='m'>🔒 Friend list is private</p>`:`<div class='chips' style='gap:10px'>${mf.slice(0,5).map(j=>`<span data-a='user' data-v='${j}'>${av(j,40)}</span>`).join('')||'<span class="m">None yet</span>'}</div>`}</div><div class='g card'>${fr?`<div class='row2' data-a='fav' data-v='${i}'><span>⭐ Favorite friend</span><i class='sw ${S.fav[i]?'on':''}'></i></div><div class='row2' data-a='mf' data-v='${i}'><span>🔕 Mute friend</span><i class='sw ${S.mu['d'+i]?'on':''}'></i></div><div class='row2' data-a='rmf' data-v='${i}'><span style='color:#f87171'>💔 Remove friend</span></div>`:''}<div class='row2' data-a='cp' data-v='${u.id}'><span>📋 Copy ID ${u.id}</span></div><div class='row2' data-a='blk' data-v='${i}'><span>🚫 Block user</span></div><div class='row2' data-a='rpt' data-v='${i}'><span>🚩 Report (confidential)</span></div></div>`}
 const A={
-tab(v){snd('nav');S.realPeer=null;if(REAL_CHANNEL){supabaseClient.removeChannel(REAL_CHANNEL);REAL_CHANNEL=null;REAL_PEER_ID=null}S.scr=v;S.hist=[];S.sel=null;S.rep=null;S.gp=0;R();if(v==='msg')loadRealInbox();if(v==='world'){loadWorldMessages();subscribeWorld()}},async go(v){if(v==='admin'){if(!(await refreshAdminAccess()))return toast('Not authorized');S.hist.push(S.scr);S.scr=v;R();await loadAdminData();return}S.hist.push(S.scr);S.scr=v;if(v==='sch')await loadRealInbox();R()},back(){S.vt.lk=1;S.pi='';S.scr=S.hist.pop()||'world';R()},
+tab(v){snd('nav');S.realPeer=null;if(REAL_CHANNEL){supabaseClient.removeChannel(REAL_CHANNEL);REAL_CHANNEL=null;REAL_PEER_ID=null}if(WORLD_CHANNEL){supabaseClient.removeChannel(WORLD_CHANNEL);WORLD_CHANNEL=null}S.scr=v;S.hist=[];S.sel=null;S.rep=null;S.gp=0;R();if(v==='msg')loadRealInbox();if(v==='world'){loadWorldMessages();subscribeWorld()}},async go(v){if(v==='admin'){if(!(await refreshAdminAccess()))return toast('Not authorized');S.hist.push(S.scr);S.scr=v;R();await loadAdminData();return}S.hist.push(S.scr);S.scr=v;if(v==='sch')await loadRealInbox();R()},back(){S.vt.lk=1;S.pi='';S.scr=S.hist.pop()||'world';R()},
 th(v){S.theme=v||(S.theme=='dark'?'light':'dark');document.documentElement.dataset.theme=S.theme;R()},ac(v){document.documentElement.style.setProperty('--a',v)},
 atab(v){S.adminTab=v;R()},
 am(v){S.am=v;R()},eye(){const e=$('#a2');e.type=e.type=='password'?'text':'password'},async fp(){const e=$('#a1').value.trim();if(!e)return toast('Enter your email first');const r=await supabaseClient.auth.resetPasswordForEmail(e);toast(r.error?r.error.message:'Password reset email sent')},
